@@ -14,7 +14,7 @@
 export const PROFILE = {
   name: 'Kalin Stoev',
   role: 'Head of Engineering',
-  city: 'Sofia, Bulgaria',
+  city: 'Balchik, Bulgaria / Bangkok, Thailand',
   github: 'https://github.com/ddxkalin',
   linkedin: 'https://www.linkedin.com/in/kalinstoev9316/',
   email: 'kstoev9316@gmail.com',
@@ -27,8 +27,8 @@ export const SECTIONS = [
     id: 'cpu', slug: 'about', part: 'CPU', title: 'About',
     heading: 'Who is running this machine',
     blocks: [
-      { p: 'Born by the sea, raised in the city. I write software so I can work from anywhere, and so the things I build save people time — sometimes more than time.' },
-      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'AI-native products and supervised AI operations']] },
+      { p: 'This machine is run by Kalin Stoev. I focus on engineering dependable systems that connect AI with real workflows, business software, data and operational controls.' },
+      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'An AI health companion (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)']] },
     ],
   },
   {
