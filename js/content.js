@@ -56,7 +56,8 @@ export const SECTIONS = [
     blocks: [
       { stack: [
         ['DIMM 1 · Agents', 'Agentic AI, Hermes agents, harness building, MCP servers, LangGraph, LangChain, Flowise'],
-        ['DIMM 2 · Models', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX'],
+        ['DIMM 2 · Models', 'LLM APIs (Anthropic, OpenAI), open-weight SLMs and LLMs, multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
+        ['DIMM 2b · Retrieval', 'RAG patterns, vector databases'],
         ['DIMM 3 · Back end', 'Python, FastAPI, Pydantic, ASP.NET Core, C#, Go'],
         ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, Angular, DevExpress, terminal UIs (TUIs)'],
         ['Expansion slot · Mobile', 'iOS and Android apps with React Native'],
