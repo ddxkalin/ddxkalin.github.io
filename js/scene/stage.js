@@ -106,6 +106,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
         if (pick({ clientX: x, clientY: y }) === id) return { x, y };
       return null;
     };
+    window.__cam = (pos, look) => { rig.interrupt(); camera.position.set(...pos); controls.target.set(...look); controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; controls.minDistance = 1; };
     window.__elev = () => { const o = camera.position.clone().sub(controls.target); return o.y / o.length(); };
     window.__where = id => {
       const g = id === 'monitor' ? monitor?.mon : parts[id]; if (!g) return null;

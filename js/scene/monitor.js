@@ -28,7 +28,7 @@ export function buildMonitor(scene, shell, screenEl, stageEl) {
   box(head, 0.6, 0.6, 0.2, glow(0x3ddc68), 13.5, 2.2, 9.05);
   cyl(head, 0.9, 0.4, BEIGE2, 10.5, 2.2, 9.1).rotation.x = Math.PI / 2;
 
-  stickyNote(head, 'ESC\n= back', 11.5, 30.6);
+  stickyNote(head, 'go to\ngym!', 11.5, 30.6);
 
   const css = new CSS3DObject(screenEl);
   screenEl.classList.add('crt');

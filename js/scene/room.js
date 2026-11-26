@@ -90,22 +90,83 @@ export function buildRoom(scene, { flat }) {
   tube(win, [[17, 17, 0.8], [17.4, 2, 1.2], [17, -8, 1]], 0.12, 0xcfc6ad);                          // blind cord
 
   /* ------------------------------------------------------------------ poster */
-  const posterTex = paint(360, 500, (g, w, h) => {
-    g.fillStyle = '#0d0d2a'; g.fillRect(0, 0, w, h);
-    const sun = g.createLinearGradient(0, 120, 0, 300);
-    sun.addColorStop(0, '#ffd34d'); sun.addColorStop(1, '#ff4f7b');
-    g.fillStyle = sun; g.beginPath(); g.arc(w / 2, 230, 105, Math.PI, 0); g.fill();
-    g.fillStyle = '#0d0d2a'; for (let y = 160, s = 3; y < 232; y += 14, s += 1.5) g.fillRect(0, y, w, s);   // sunset stripes
-    g.strokeStyle = '#d14dff'; g.lineWidth = 2;                                                     // perspective grid
-    for (let i = -8; i <= 8; i++) { g.beginPath(); g.moveTo(w / 2 + i * 12, 232); g.lineTo(w / 2 + i * 60, h - 110); g.stroke(); }
-    for (let y = 236, d = 4; y < h - 110; y += d, d *= 1.35) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-    g.fillStyle = '#e9e4d6'; g.textAlign = 'center';
-    g.font = '64px VT323, monospace'; g.fillText('HELLO,', w / 2, h - 58);
-    g.fillText('WORLD', w / 2, h - 14);
-    g.font = '22px VT323, monospace'; g.fillStyle = '#ffd34d'; g.fillText('C:\\> RUN', w / 2, 60);
+  // An original vintage screen-print in the custom-motorcycle tradition: a café racer against a
+  // halftone sun. Lettering is set in system fonts; no brand logo is reproduced.
+  const posterTex = paint(720, 1000, (g, w, h) => {
+    const paper = '#ece2cb', ink = '#1d1a16', rust = '#b5472a', teal = '#2e6a66';
+    g.fillStyle = paper; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(90,70,40,${rand() * 0.08})`; g.fillRect(rand() * w, rand() * h, 1 + rand() * 2, 1 + rand() * 2); }
+    g.strokeStyle = ink; g.lineWidth = 6; g.strokeRect(24, 24, w - 48, h - 48);
+    g.lineWidth = 2; g.strokeRect(38, 38, w - 76, h - 76);
+
+    // lettering
+    const condensed = 'Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Narrow", sans-serif';
+    g.textAlign = 'center'; g.fillStyle = ink;
+    g.font = `118px ${condensed}`; g.fillText('DEUS EX', w / 2, 170);
+    g.font = `150px ${condensed}`; g.fillText('MACHINA', w / 2, 310);
+    g.fillStyle = rust; g.fillRect(70, 336, w - 140, 6);
+    g.fillStyle = ink; g.font = `600 26px "IBM Plex Sans", Arial, sans-serif`;
+    g.fillText('CUSTOM MOTORCYCLES  ·  CAFÉ RACERS', w / 2, 380);
+
+    // halftone sun
+    const sx = w / 2, sy = 600, sr = 205;
+    for (let y = sy - sr; y < sy + sr; y += 11) for (let x = sx - sr; x < sx + sr; x += 11) {
+      const d = Math.hypot(x - sx, y - sy) / sr;
+      if (d < 1) { g.fillStyle = rust; g.beginPath(); g.arc(x, y, 5.2 * (1 - d * 0.55), 0, 7); g.fill(); }
+    }
+    g.fillStyle = teal; g.fillRect(56, 742, w - 112, 10);                                        // road
+
+    // café racer, side view, facing right
+    g.save(); g.translate(0, 14); g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = 'round'; g.lineJoin = 'round';
+    const wheel = (cx, cy) => {
+      g.lineWidth = 30; g.beginPath(); g.arc(cx, cy, 88, 0, 7); g.stroke();                         // fat tyre
+      g.lineWidth = 2; g.strokeStyle = paper;
+      for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; g.beginPath(); g.moveTo(cx + Math.cos(a) * 80, cy + Math.sin(a) * 80); g.lineTo(cx + Math.cos(a) * 96, cy + Math.sin(a) * 96); g.stroke(); }   // tread
+      g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, 70, 0, 7); g.stroke();                          // rim
+      g.strokeStyle = ink; g.lineWidth = 1.8;
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; g.beginPath(); g.moveTo(cx + Math.cos(a) * 14, cy + Math.sin(a) * 14); g.lineTo(cx + Math.cos(a + 0.6) * 68, cy + Math.sin(a + 0.6) * 68); g.stroke(); }
+      g.beginPath(); g.arc(cx, cy, 18, 0, 7); g.fill();
+      g.fillStyle = paper; g.beginPath(); g.arc(cx, cy, 6, 0, 7); g.fill(); g.fillStyle = ink;
+    };
+    wheel(200, 636); wheel(530, 636);
+    // fenders
+    g.lineWidth = 9; g.beginPath(); g.arc(530, 636, 108, -Math.PI * 0.92, -Math.PI * 0.42); g.stroke();
+    g.beginPath(); g.arc(200, 636, 108, -Math.PI * 0.78, -Math.PI * 0.5); g.stroke();
+    // twin fork tubes and the frame
+    g.lineWidth = 11; g.beginPath(); g.moveTo(530, 636); g.lineTo(474, 418); g.stroke();
+    g.strokeStyle = paper; g.lineWidth = 3; g.beginPath(); g.moveTo(524, 610); g.lineTo(478, 432); g.stroke(); g.strokeStyle = ink;
+    g.lineWidth = 12; g.beginPath(); g.moveTo(200, 636); g.lineTo(336, 606); g.stroke();             // swingarm
+    g.lineWidth = 10; g.beginPath(); g.moveTo(236, 610); g.lineTo(262, 486); g.stroke();             // shock
+    g.lineWidth = 7; g.beginPath(); g.moveTo(262, 486); g.lineTo(474, 452); g.moveTo(470, 450); g.lineTo(426, 560); g.moveTo(336, 606); g.lineTo(426, 600); g.stroke();   // frame rails
+    // big finned engine: crankcase, tilted cylinder and head, carburettor
+    g.beginPath(); g.moveTo(312, 548); g.lineTo(440, 548); g.lineTo(450, 600); g.quadraticCurveTo(380, 640, 306, 604); g.closePath(); g.fill();
+    g.save(); g.translate(384, 528); g.rotate(-0.18);
+    g.fillRect(-46, -58, 92, 64);
+    g.strokeStyle = paper; g.lineWidth = 3.5; for (let y = -50; y < 4; y += 9) { g.beginPath(); g.moveTo(-52, y); g.lineTo(52, y); g.stroke(); }
+    g.restore();
+    g.beginPath(); g.ellipse(304, 520, 18, 13, 0, 0, 7); g.fill();                                   // carburettor
+    g.lineWidth = 6; g.beginPath(); g.moveTo(318, 522); g.lineTo(344, 524); g.stroke();
+    // upswept exhaust with a megaphone silencer
+    g.lineWidth = 15; g.beginPath(); g.moveTo(430, 536); g.quadraticCurveTo(470, 600, 380, 626); g.quadraticCurveTo(270, 648, 196, 560); g.stroke();
+    g.beginPath(); g.moveTo(206, 572); g.lineTo(150, 512); g.lineTo(130, 528); g.lineTo(186, 588); g.closePath(); g.fill();
+    // tank with stripe, café seat with hump
+    g.beginPath(); g.moveTo(292, 474); g.quadraticCurveTo(306, 404, 382, 400); g.quadraticCurveTo(462, 398, 474, 452); g.lineTo(292, 482); g.closePath(); g.fill();
+    g.fillStyle = rust; g.beginPath(); g.moveTo(320, 444); g.quadraticCurveTo(384, 418, 452, 428); g.lineTo(450, 444); g.quadraticCurveTo(384, 436, 322, 460); g.closePath(); g.fill();
+    g.fillStyle = paper; g.beginPath(); g.ellipse(424, 418, 6, 4, -0.2, 0, 7); g.fill(); g.fillStyle = ink;   // fuel cap
+    g.beginPath(); g.moveTo(292, 480); g.lineTo(206, 486); g.quadraticCurveTo(168, 480, 172, 438); g.quadraticCurveTo(196, 428, 226, 450); g.lineTo(292, 456); g.closePath(); g.fill();
+    // clip-on bar, mirror, round headlight with its bucket
+    g.lineWidth = 7; g.beginPath(); g.moveTo(474, 430); g.lineTo(436, 444); g.stroke();
+    g.lineWidth = 3; g.beginPath(); g.moveTo(468, 428); g.lineTo(456, 396); g.stroke(); g.beginPath(); g.ellipse(454, 392, 9, 6, 0, 0, 7); g.fill();
+    g.beginPath(); g.arc(500, 436, 27, 0, 7); g.fill();
+    g.fillStyle = paper; g.beginPath(); g.arc(508, 436, 16, 0, 7); g.fill();
+    g.fillStyle = ink; g.beginPath(); g.arc(512, 432, 5, 0, 7); g.fill();
+    g.restore();
+
+    g.fillStyle = ink; g.font = `64px ${condensed}`; g.fillText('RIDE IT LIKE YOU BUILT IT', w / 2, 870);
+    g.fillStyle = rust; g.font = `600 22px "IBM Plex Sans", Arial, sans-serif`; g.fillText('SHED · GARAGE · OPEN ROAD', w / 2, 918);
   });
-  const poster = new THREE.Group(); poster.position.set(-38, 28, -41.5); poster.rotation.z = 0.02; room.add(poster);
-  add(poster, new THREE.PlaneGeometry(22, 30.5), std({ map: posterTex, roughness: 0.7 }), 0, 0, 0).castShadow = false;
+  const poster = new THREE.Group(); poster.position.set(-38, 22.5, -41.5); poster.rotation.z = 0.02; poster.scale.setScalar(0.88); room.add(poster);
+  add(poster, new THREE.PlaneGeometry(22, 30.5), std({ map: posterTex, roughness: 0.8 }), 0, 0, 0).castShadow = false;
   [[-10, 14], [10, 14]].forEach(([x, y]) => add(poster, new THREE.SphereGeometry(0.5, 10, 8), 0xd23b3b, x, y, 0.3));
 
   /* -------------------------------------------------------------- desk lamp */
@@ -146,6 +207,48 @@ export function buildRoom(scene, { flat }) {
   for (let i = 0; i < 4; i++) box(strip, 1.8, 0.2, 1.4, 0x8d887a, -4 + i * 3.4, 1.65, 0);
   tube(room, [[16, 1.2, -20.2], [15, 1, -25], [17, 0.6, -33], [18.6, 1.6, -36]], 0.35, 0x24272a);   // PC
   tube(room, [[12, 1.2, -36], [0, 0.5, -38], [-20, 0.5, -40], [-60, 0.5, -41]], 0.35, 0x24272a);   // to the wall socket
+
+  /* --------------------------------- transparent "jellyfish" speaker set */
+  // Clear polycarbonate look: glass shells with the drivers and ribs visible inside. No logo.
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, transmission: 0.92, thickness: 1.2, roughness: 0.06, ior: 1.45,
+    metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, side: THREE.DoubleSide,
+  });
+  const driver = std({ color: 0x15171a, roughness: 0.45 });
+  const chrome = std({ color: 0xc9ced2, metalness: 0.9, roughness: 0.25 });
+  const clear = m => { m.castShadow = false; return m; };
+
+  // subwoofer: a clear dome on a ring, ribs and a down-firing woofer inside, faint light at the base
+  const sub = new THREE.Group(); sub.position.set(-38, 0, 2); room.add(sub);
+  const dome = clear(add(sub, new THREE.SphereGeometry(7, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.62), glass, 0, 4.2, 0));
+  dome.scale.set(1, 1.35, 1);
+  clear(add(sub, new THREE.CylinderGeometry(6.6, 7.2, 1.4, 40), glass, 0, 0.7, 0));
+  for (let i = 0; i < 8; i++) {                                                     // inner ribs
+    const r = box(sub, 0.25, 7.5, 3.2, std({ color: 0xd6dce0, transparent: true, opacity: 0.35 }), 0, 6, 0);
+    r.rotation.y = i / 8 * Math.PI; r.castShadow = false;
+  }
+  cyl(sub, 4, 1.6, driver, 0, 2.2, 0);                                              // woofer
+  cyl(sub, 1.4, 0.4, chrome, 0, 3.1, 0);
+  add(sub, new THREE.TorusGeometry(6.4, 0.18, 8, 48), glow(0x8fb8ff, 1.6), 0, 1.45, 0).rotation.x = Math.PI / 2;
+
+  // satellites: tall clear tubes with a column of small drivers, on clear stands
+  function satellite(x, z, rotY) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; room.add(g);
+    clear(cyl(g, 2.6, 0.5, glass, 0, 0.25, 0));                                     // stand foot
+    clear(add(g, new THREE.CylinderGeometry(0.25, 0.25, 3, 10), glass, 0, 2, -0.6)).rotation.x = 0.35;
+    clear(add(g, new THREE.CapsuleGeometry(1.5, 15, 8, 24), glass, 0, 11.5, 0));
+    for (let i = 0; i < 4; i++) {
+      const d = cyl(g, 1.1, 0.5, driver, 0, 6 + i * 3.4, 0.55); d.rotation.x = Math.PI / 2;
+      cyl(g, 0.4, 0.55, chrome, 0, 6 + i * 3.4, 0.6).rotation.x = Math.PI / 2;
+    }
+    return g;
+  }
+  if (!flat) {
+    satellite(27, -2, 0.25);
+    satellite(74, -6, -0.1);
+    tube(room, [[27, 0.3, -2], [30, 0.4, -20], [10, 0.4, -34], [-30, 0.4, -12], [-36, 0.4, -3]], 0.18, 0x2a2d30);
+    tube(room, [[74, 0.3, -6], [72, 0.4, -24], [40, 0.4, -36], [-20, 0.4, -36], [-38, 0.4, -4]], 0.18, 0x2a2d30);
+  }
 
   if (!flat) {
     // keyboard in front of the monitor
