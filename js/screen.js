@@ -83,7 +83,7 @@ export function createScreen(el) {
       else if (p.poster) media = `<img src="${esc(p.poster)}" alt="Screenshot of ${esc(p.name)}">`;
       else media = `<div class="ph">Preview of ${esc(p.name)}<br>coming soon</div>`;
 
-      const stack = p.stack?.length ? ` · ${esc(p.stack.join(', '))}` : '';
+      const facts = [p.role, p.status].filter(Boolean).map(esc).join(' · ');
       title.textContent = ''; part.textContent = ''; foot.innerHTML = '';
       body.innerHTML = `
         <div class="win" role="group" aria-label="${esc(p.name)}">
@@ -91,11 +91,21 @@ export function createScreen(el) {
             <button type="button" data-act="prev" aria-label="Previous project">◂</button><button type="button" data-act="next" aria-label="Next project">▸</button><a href="#/projects" aria-label="Close">×</a></span></div>
           <div class="win-addr"><span>Location:</span><span>${p.url ? esc(p.url) : `C:\\PROJECTS\\${esc(p.slug.toUpperCase())}`}</span></div>
           <div class="win-page">${media}</div>
-          <div class="win-info">
-            <p><b>${esc(p.name)}</b>${p.role ? ` — ${esc(p.role)}` : ''}${stack}<br>${p.summary ? esc(p.summary) : 'Description to be added.'}</p>
-            ${p.url ? `<a class="wbtn" href="${esc(p.url)}" target="_blank" rel="noopener">Open live site</a>` : ''}
+          <div class="win-readme" tabindex="0" aria-label="About ${esc(p.name)}">
+            <div class="readme-head">
+              <p><b>${esc(p.name)}</b>${facts ? `<br><span class="readme-facts">${facts}</span>` : ''}</p>
+              ${p.url ? `<a class="wbtn" href="${esc(p.url)}" target="_blank" rel="noopener">Open live site</a>` : ''}
+            </div>
+            <p class="readme-lead">${esc(p.summary || 'Description to be added.')}</p>
+            ${p.about ? `<p>${esc(p.about)}</p>` : ''}
+            ${p.did?.length ? `<h3>What I did</h3><ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+            ${p.stack?.length ? `<h3>Stack</h3><p class="readme-tags">${p.stack.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
           </div>
+          <div class="win-status"><span class="readme-more">Scroll for more ▼</span><span>README.TXT</span></div>
         </div>`;
+      const rd = body.querySelector('.win-readme'), st = body.querySelector('.win-status');
+      const more = () => st.classList.toggle('has-more', rd.scrollHeight - rd.clientHeight - rd.scrollTop > 6);
+      rd.addEventListener('scroll', more, { passive: true }); requestAnimationFrame(more);
       body.querySelector('video')?.play?.().catch(() => {});
     },
 

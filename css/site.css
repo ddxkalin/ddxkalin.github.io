@@ -157,7 +157,7 @@ html:not(.flat) body:not(.no-gl) main > .screen { visibility: hidden; position: 
 .win-bar button:focus-visible, .win-bar a:focus-visible, .win .wbtn:focus-visible { background: #dedede; outline: 1px dotted #000; outline-offset: -4px; }
 .win-addr { display: flex; gap: 8px; align-items: center; padding: 3px 4px; }
 .win-addr span:last-child { flex: 1; min-width: 0; background: #fff; border: 2px solid; border-color: #404040 #fff #fff #404040; padding: 0 6px 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.win-page { position: relative; flex: 1; min-height: 120px; background: #fff; border: 2px solid; border-color: #404040 #fff #fff #404040; overflow: hidden; }
+.win-page { position: relative; flex: 0 0 42%; min-height: 120px; background: #fff; border: 2px solid; border-color: #404040 #fff #fff #404040; overflow: hidden; }
 .win-page img, .win-page video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; background: #000; }
 .win-page video { object-fit: contain; }
 /* the live site renders at twice the size, scaled down, so it shows its desktop layout */
@@ -165,8 +165,21 @@ html:not(.flat) body:not(.no-gl) main > .screen { visibility: hidden; position: 
 .screen.crt .win-page iframe { pointer-events: none; }
 body.is-docked .screen.crt .win-page iframe { pointer-events: auto; }
 .win-page .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 10px; color: #404040; background: repeating-linear-gradient(45deg, #ececec 0 12px, #fff 12px 24px); }
-.win-info { display: flex; justify-content: space-between; align-items: end; gap: 10px; padding: 4px 4px 2px; }
-.win-info p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.win-readme { flex: 1; min-height: 0; overflow: auto; margin-top: 4px; padding: 6px 10px 8px; background: #fffff4; color: #111;
+  border: 2px solid; border-color: #404040 #fff #fff #404040; font-size: 19px; line-height: 1.1; }
+.win-readme:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.win-readme p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.win-readme h3 { font: inherit; color: var(--win-navy); margin: 10px 0 4px; text-decoration: underline; }
+.win-readme ul { margin: 0 0 6px; padding-left: 1.1em; list-style: square; }
+.win-readme li { margin: 0 0 3px; }
+.readme-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.readme-facts { color: #555; }
+.readme-lead { color: var(--win-navy); }
+.readme-tags { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.readme-tags span { background: #e4e4d8; border: 1px solid #9a9a8a; padding: 0 6px; }
+.win-status { display: flex; justify-content: space-between; padding: 1px 4px 0; color: #333; font-size: 18px; }
+.win-status .readme-more { visibility: hidden; }
+.win-status.has-more .readme-more { visibility: visible; }
 .win .wbtn { flex: none; }
 
 /* ---------- no WebGL: the screen is the whole page ---------- */
@@ -183,7 +196,8 @@ html.flat, html.flat body { height: auto; }
 .flat .screen { font-size: 20px; min-height: 420px; }
 .flat .screen.is-proj .screen-body { padding: 6px; }
 .flat .win-page { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
-.flat .win-info { flex-direction: column; align-items: stretch; }
+.flat .win-readme { flex: none; max-height: none; overflow: visible; font-size: inherit; }
+.flat .win-status { display: none; }
 @media (max-width: 600px) { .flat .menu { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .flat .screen { font-size: 19px; } }
 
