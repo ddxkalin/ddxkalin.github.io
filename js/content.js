@@ -65,6 +65,7 @@ export const SECTIONS = [
         ['BIOS · Cloud & platforms', 'AWS, Kubernetes, ServiceNow, ITSM, CI/CD'],
         ['Firmware · Practice', 'System architecture, Mermaid diagrams, Agile, Kanban, Jira, Git'],
         ['I/O · Pre-sales', 'Pre-sales, product demos, client workshops'],
+        ['CPU flags · How I run', 'Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred'],
       ] },
     ],
   },
