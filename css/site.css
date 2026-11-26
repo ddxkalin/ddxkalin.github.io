@@ -86,6 +86,9 @@ html:not(.flat) body:not(.no-gl) main > .screen { visibility: hidden; position: 
 .screen .jobs li { display: flex; flex-direction: column; padding: 0 6px 10px; }
 .screen .jobs li:hover { background: rgba(170, 0, 0, .55); }
 .screen .jobs .now { background: var(--bios-hi); color: #000; padding: 0 5px; }
+.screen .quote { margin: 0 0 18px; padding: 0 6px; }
+.screen .quote blockquote { margin: 0 0 4px; color: #fff; }
+.screen .quote figcaption { padding-left: 1.2em; }
 .screen a { color: #fff; }
 .screen .hi { color: var(--bios-hi); } .screen .wh { color: #fff; } .screen .dim { color: var(--bios-text); opacity: .7; }
 .screen button { font: inherit; cursor: pointer; }

@@ -31,11 +31,15 @@ export function createScreen(el) {
     if (b.h) return `<h3>${esc(b.h)}</h3>`;
     if (b.dl) return `<dl>${b.dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join('')}</dl>`;
     if (b.list) return `<ul class="rows">${b.list.map(([l, r, href]) =>
-      `<li><span>${esc(l)}</span><span>${href && r ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(r)}</a>` : val(r)}</span></li>`).join('')}</ul>`;
+      `<li><span>${esc(l)}</span><span>${href && r ? `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${esc(r)}</a>` : val(r)}</span></li>`).join('')}</ul>`;
     if (b.jobs) return `<ol class="jobs">${b.jobs.map(j => `<li>
       <span><span class="wh">${esc(j.role)}</span> · <span class="hi">${esc(j.org)}</span>${j.now ? ' <span class="now">NOW</span>' : ''}</span>
       <span class="dim">${esc(j.dates)}${j.place ? ` · ${esc(j.place)}` : ''}</span>
       ${j.note ? `<span>${esc(j.note)}</span>` : ''}</li>`).join('')}</ol>`;
+    if (b.quotes) return b.quotes.map(q => `<figure class="quote">
+      <blockquote>“${esc(q.text)}”</blockquote>
+      <figcaption><span class="hi">${esc(q.name)}</span> · ${esc(q.title)}<br><span class="dim">${esc(q.relation)} · ${esc(q.date)}</span></figcaption>
+    </figure>`).join('');
     if (b.projects) return `<nav class="menu one" aria-label="Projects">${PROJECTS.map(p =>
       `<a href="#/projects/${p.slug}"><span>▸ ${esc(p.name.toUpperCase())}</span><span>&lt;DIR&gt;</span></a>`).join('')}</nav>`;
     if (b.download) return PROFILE.cv

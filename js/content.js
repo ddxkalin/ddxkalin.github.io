@@ -17,7 +17,7 @@ export const PROFILE = {
   city: 'Sofia, Bulgaria',
   github: 'https://github.com/ddxkalin',
   linkedin: 'https://www.linkedin.com/in/kalinstoev9316/',
-  email: null,
+  email: 'kstoev9316@gmail.com',
   cv: null,                      // e.g. 'media/cv.pdf'
 };
 
@@ -140,7 +140,22 @@ export const SECTIONS = [
     id: 'sound', slug: 'recommendations', part: 'Sound card', title: 'Recommendations',
     heading: 'What other people say',
     blocks: [
-      { dl: [['Quotes', null]] },
+      { quotes: [
+        { name: 'Samuil Georgiev', title: 'Technical Administrator at ILUX', relation: 'reported to Kalin at ApplauseLab', date: 'Oct 2026',
+          text: "I worked with Kalin during my internship at ApplauseLab, where he was my supervisor. He was the reason I could take on as much as I did. Kalin was always available for a quick face-to-face chat when I got stuck, and I never felt like a question was too basic to ask. He trusted me to run with things without micromanaging, which is exactly what helped me grow the most. When something needed fixing, his feedback was always honest and direct rather than sugar-coated. I learned a lot from him, not just about the codebase but about how to work as an engineer. I'm grateful for everything I learned from Kalin, and would gladly work with him again." },
+        { name: 'Iliyan Paskov', title: 'Logistics Specialist', relation: 'reported to Kalin', date: 'Oct 2025',
+          text: "Working with Kalin was an exceptional experience. As a Team Lead, he demonstrated outstanding leadership, technical expertise, and a deep understanding of modern web technologies. Kalin knows how to create an environment where every team member feels motivated and supported to do their best work. His clear communication, mentorship, and problem-solving skills made a real difference in our projects. I'm truly grateful for the opportunity to learn from him." },
+        { name: 'Ivaylo Milanov', title: '.NET Developer', relation: 'reported to Kalin', date: 'Mar 2024',
+          text: "During Kalin's tenure as our team lead, I was consistently impressed by their exceptional leadership skills and dedication to our projects. Kalin's ability to motivate and guide the team towards success was instrumental in achieving our goals. Their strong work ethic, attention to detail, and proactive approach make them an invaluable asset to any organization." },
+        { name: 'Ivaylo Ivanov', title: 'JS Web Developer', relation: 'reported to Kalin', date: 'Feb 2024',
+          text: "I had the opportunity to work with Kalin for three months. He always kept me motivated and shared his knowledge continuously during that time. His advice was always accurate, and his attitude positive. He is not only a great colleague but also a very good developer with many years of valuable experience. His work ethic is immaculate. He goes out of his way when you ask for help and guidance. It was a pleasure to be managed by him. Thank you for everything, Kalin!" },
+        { name: 'Anton Todorov', title: 'Junior Full-Stack Developer', relation: 'reported to Kalin', date: 'Feb 2024',
+          text: "I have had the pleasure of working with Kalin, and I can confidently say that he brings invaluable contributions to projects, consistently enhancing outcomes, while maintaining a stress-free process. He is adept at recognizing individual strengths and effectively delegating tasks, which has greatly contributed to every team's productivity and overall success." },
+        { name: 'Alexander Karaatanasov', title: 'Lead iOS Engineer', relation: 'worked on the same team', date: 'Jul 2018',
+          text: "Kalin is very inordinately creative person. His ideas always amazed me when we worked together on projects. His consistency is one of his strongest traits and his originality is his uniqueness. He always had ideas for something to add or change, so that things could pop out more and nothing is left unnoticed in his hands." },
+        { name: 'Dimitar Nikolov', title: 'Software Engineer', relation: 'studied together', date: 'Jul 2018',
+          text: "Working with Kalin was really good experience. He contributed a lot to the team and to the project by adding features, no one else thought about and fixing bugs no one else manage to fix. Every team will be lucky to have him because he never complains about the job, he just do it." },
+      ] },
     ],
   },
   {
