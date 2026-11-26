@@ -172,20 +172,21 @@ export const SECTIONS = [
  *   recording          → a silent looping screen recording (mp4)
  *   poster             → a still image (also the recording's first frame)
  * Set embed: true only after checking the site allows being framed.
+ * embedOrigins: where the site allows framing; anywhere else (e.g. a local preview) the recording plays instead.
  */
 export const PROJECTS = [
   {
     slug: 'xheal', name: 'xHeal',
     summary: 'AI-powered wellness that makes health understandable before it becomes critical. Live on the App Store in the US and EU.',
     role: 'Co-Founder & Head of Engineering', stack: [],
-    url: 'https://xheal.ai', embed: false,             // sends X-Frame-Options: SAMEORIGIN, so it can't be embedded
+    url: 'https://xheal.ai', embed: true, embedOrigins: ['https://ddxkalin.github.io'],   // set in its CloudFront headers policy
     recording: 'media/projects/xheal/recording.mp4', poster: 'media/projects/xheal/poster.jpg',
   },
   {
     slug: 'applauselab', name: 'ApplauseLab',
     summary: 'Supervised AI operations for growing companies. Atelier brings digital presence, business operations, an AI workforce and enterprise foundations together.',
     role: 'Co-Founder & Head of Engineering', stack: [],
-    url: 'https://applauselab.ai', embed: false,       // sends X-Frame-Options: SAMEORIGIN, so it can't be embedded
+    url: 'https://applauselab.ai', embed: true, embedOrigins: ['https://ddxkalin.github.io'],   // set in its CloudFront headers policy
     recording: 'media/projects/applauselab/recording.mp4', poster: 'media/projects/applauselab/poster.jpg',
   },
   {

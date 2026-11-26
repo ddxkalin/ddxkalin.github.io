@@ -72,7 +72,8 @@ export function createScreen(el) {
     project(p) {
       el.classList.add('is-proj');
       let media;
-      if (p.url && p.embed) media = `<iframe src="${esc(p.url)}" title="${esc(p.name)} live site" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
+      const live = p.url && p.embed && (!p.embedOrigins || p.embedOrigins.includes(location.origin));
+      if (live) media = `<iframe src="${esc(p.url)}" title="${esc(p.name)} live site" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
       else if (p.recording) media = `<video src="${esc(p.recording)}"${p.poster ? ` poster="${esc(p.poster)}"` : ''} muted loop playsinline autoplay preload="metadata" aria-label="Screen recording of ${esc(p.name)}"></video>`;
       else if (p.poster) media = `<img src="${esc(p.poster)}" alt="Screenshot of ${esc(p.name)}">`;
       else media = `<div class="ph">Preview of ${esc(p.name)}<br>coming soon</div>`;
