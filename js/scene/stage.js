@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildMachine } from './machine.js';
 import { buildMonitor } from './monitor.js';
 import { createRig } from './camera.js';
+import { buildRoom, ROOM_BG } from './room.js';
 
 export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, onMonitor }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -14,15 +15,14 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   stageEl.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a4a50, 1.25));
-  const sun = new THREE.DirectionalLight(0xfff2d8, 2.3);
+  scene.fog = new THREE.Fog(ROOM_BG, 170, 400);                 // edges of the room fade into the page
+  scene.add(new THREE.HemisphereLight(0xc9d6ff, 0x2a2018, 0.7));   // evening: cool from above, warm bounce from the desk
+  const sun = new THREE.DirectionalLight(0xfff0dc, 1.7);          // key light over the viewer's shoulder
   sun.position.set(26, 52, 22); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
-  Object.assign(sun.shadow.camera, { left: -45, right: 75, top: 45, bottom: -45, near: 1, far: 170 });
+  Object.assign(sun.shadow.camera, { left: -70, right: 110, top: 60, bottom: -60, near: 1, far: 200 });
   sun.target.position.set(15, 0, 0); scene.add(sun, sun.target);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.32 }));
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.raycast = () => {};
-  scene.add(ground);
+  const room = buildRoom(scene, { flat });
 
   const { parts, shell, fan, hddLed } = buildMachine(scene);
   const monitor = flat ? null : buildMonitor(scene, shell, screenEl, stageEl);
@@ -89,6 +89,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     if (!reduce) fan.rotation.y -= selected === 'cpu' || hover === 'cpu' ? 0.5 : 0.16;
     const blink = t % 1700;
     hddLed.material.emissiveIntensity = blink < 120 || (blink > 400 && blink < 520) ? 1.2 : 0.1;
+    room.update(t);
     rig.update(t);
     renderer.render(scene, camera);
     if (monitor) {
@@ -98,10 +99,19 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   });
 
   if (new URLSearchParams(location.search).has('debug')) {     // test hook: where a part is on screen
+    // find a visible screen point that picks the given part (scans a grid over the canvas)
+    window.__findPart = id => {
+      const r = el.getBoundingClientRect();
+      for (let y = r.top + 6; y < r.bottom; y += 6) for (let x = r.left + 6; x < r.right; x += 6)
+        if (pick({ clientX: x, clientY: y }) === id) return { x, y };
+      return null;
+    };
     window.__elev = () => { const o = camera.position.clone().sub(controls.target); return o.y / o.length(); };
     window.__where = id => {
       const g = id === 'monitor' ? monitor?.mon : parts[id]; if (!g) return null;
-      const p = (id === 'monitor' ? monitor.center.clone() : g.userData.center.clone().add(g.position)).project(camera);
+      // aim at the middle of the part's top face: the part of it a visitor actually sees
+      const top = id === 'monitor' ? null : new THREE.Box3().setFromObject(g.userData.outline);
+      const p = (id === 'monitor' ? monitor.center.clone() : new THREE.Vector3((top.min.x + top.max.x) / 2, top.max.y - 0.4, (top.min.z + top.max.z) / 2)).project(camera);
       const r = el.getBoundingClientRect();
       return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height };
     };

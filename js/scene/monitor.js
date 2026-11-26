@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
 import { C, box, cyl, tube, label, glow } from './helpers.js';
 import { SLOTS } from './machine.js';
+import { stickyNote } from './room.js';
 
 export const SCREEN_PX = { w: 640, h: 480 };
 export const SCREEN_W = 29.4;                                  // world units
@@ -26,6 +27,8 @@ export function buildMonitor(scene, shell, screenEl, stageEl) {
   label(head, 'KALIN STOEV · VISION 15', 10, 1, -9.5, 2.2, 9.03, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
   box(head, 0.6, 0.6, 0.2, glow(0x3ddc68), 13.5, 2.2, 9.05);
   cyl(head, 0.9, 0.4, BEIGE2, 10.5, 2.2, 9.1).rotation.x = Math.PI / 2;
+
+  stickyNote(head, 'ESC\n= back', 11.5, 30.6);
 
   const css = new CSS3DObject(screenEl);
   screenEl.classList.add('crt');

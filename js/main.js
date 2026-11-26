@@ -135,6 +135,8 @@ if (new URLSearchParams(location.search).has('debug')) {
 /* ------------------------------------------------------------------ start */
 async function start() {
   try {
+    // the room's poster and sticky note use VT323: wait briefly so canvas text gets the right face
+    await Promise.race([document.fonts.load('52px VT323'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     const load = () => import('./scene/stage.js');
     const { createStage } = await load().catch(load);          // one retry for a dropped request
     view = createStage(stageEl, screenEl, {
