@@ -178,20 +178,21 @@ export const PROJECTS = [
     slug: 'xheal', name: 'xHeal',
     summary: 'AI-powered wellness that makes health understandable before it becomes critical. Live on the App Store in the US and EU.',
     role: 'Co-Founder & Head of Engineering', stack: [],
-    url: 'https://www.xheal.ai/', embed: false,          // the site refuses framing: needs a recording
-    recording: null, poster: null,
+    url: 'https://xheal.ai', embed: false,             // sends X-Frame-Options: SAMEORIGIN, so it can't be embedded
+    recording: 'media/projects/xheal/recording.mp4', poster: 'media/projects/xheal/poster.jpg',
   },
   {
     slug: 'applauselab', name: 'ApplauseLab',
     summary: 'Supervised AI operations for growing companies. Atelier brings digital presence, business operations, an AI workforce and enterprise foundations together.',
     role: 'Co-Founder & Head of Engineering', stack: [],
-    url: null, embed: false, recording: null, poster: null,
+    url: 'https://applauselab.ai', embed: false,       // sends X-Frame-Options: SAMEORIGIN, so it can't be embedded
+    recording: 'media/projects/applauselab/recording.mp4', poster: 'media/projects/applauselab/poster.jpg',
   },
   {
     slug: 'mindnest', name: 'MindNest',
     summary: 'An AI learning and mentorship platform for the digital creator economy.',
     role: 'Head of Engineering', stack: [],
-    url: null, embed: false, recording: null, poster: null,
+    url: 'https://mindnestai.com/', embed: true, recording: null, poster: null,
   },
   {
     slug: 'balchikcon', name: 'BalchikCon',
