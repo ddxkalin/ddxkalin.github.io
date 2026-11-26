@@ -1,6 +1,7 @@
 // State and routing. The address (#/section or #/projects/slug) is the single source of truth.
 import { PROFILE, SECTIONS, PROJECTS } from './content.js';
 import { createScreen } from './screen.js';
+import { playIntro } from './intro.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1100px)');
@@ -114,7 +115,6 @@ function boot() {
   BOOT.forEach((line, i) => booting.timers.push(setTimeout(() => { shown.push(line); screen.boot(shown); }, 250 + i * 320)));
   booting.timers.push(setTimeout(() => { stopBoot(); render(); }, 250 + BOOT.length * 320 + 700));
   screen.boot(shown);
-  try { localStorage.setItem('booted', '1'); } catch {}
 }
 function stopBoot() { if (booting) { booting.timers.forEach(clearTimeout); booting = null; } }
 addEventListener('pointerdown', () => { if (booting) { stopBoot(); render(); } });
@@ -152,9 +152,12 @@ async function start() {
   const hint = stageEl.querySelector('.hint');
   if (hint) hint.textContent = [touch ? 'Drag to turn' : 'Drag to rotate', touch ? 'Pinch to zoom' : 'Scroll to zoom',
     `${touch ? 'Tap' : 'Click'} a part${view?.hasMonitor ? ' or the monitor' : ''}`].join(' · ');
-  let seen = false;
-  try { seen = !!localStorage.getItem('booted'); } catch {}
-  if (!location.hash && !reduce && !seen) { route = parse(); boot(); }
-  else apply();
+  // Landing on the home view: open your eyes, put your glasses on, the machine boots.
+  // Deep links and reduced motion go straight to the content.
+  const landing = !location.hash || location.hash === '#/' || location.hash === '#';
+  if (landing && !reduce) {
+    route = parse(); boot();
+    if (view) playIntro({ onPose: k => view.pov(k), focus: stageEl }).then(done => (done ? view.show(null) : view.homeNow()));
+  } else apply();
 }
 start();

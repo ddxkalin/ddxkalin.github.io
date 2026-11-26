@@ -34,7 +34,7 @@ export function createScreen(el) {
       `<li><span>${esc(l)}</span><span>${href && r ? `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${esc(r)}</a>` : val(r)}</span></li>`).join('')}</ul>`;
     if (b.jobs) return `<ol class="jobs">${b.jobs.map(j => `<li>
       <span><span class="wh">${esc(j.role)}</span> · <span class="hi">${esc(j.org)}</span>${j.now ? ' <span class="now">NOW</span>' : ''}</span>
-      <span class="dim">${esc(j.dates)}${j.place ? ` · ${esc(j.place)}` : ''}</span>
+      ${j.dates ? `<span class="dim">${esc(j.dates)}${j.place ? ` · ${esc(j.place)}` : ''}</span>` : ''}
       ${j.note ? `<span>${esc(j.note)}</span>` : ''}</li>`).join('')}</ol>`;
     if (b.stack) return `<ul class="stack">${b.stack.map(([l, items]) => `<li><span class="dim">${esc(l)}</span><span class="wh">${esc(items)}</span></li>`).join('')}</ul>`;
     if (b.quotes) return b.quotes.map(q => `<figure class="quote">

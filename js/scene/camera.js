@@ -9,8 +9,10 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
   const HOME_DIR = (flat ? V(0.42, 0.66, 0.62) : V(0.36, 0.5, 0.79)).normalize();
   const BASE_D = flat ? 100 : 112;
   const BASE_ASPECT = flat ? 1.3 : 1.9;             // wider than this needs no extra distance
+  // seated at the desk, eyes on the screen: the opening point-of-view shot
+  const POV = flat ? { at: V(6, 26, 66), look: V(0, 5, 0) } : { at: V(31, 29, 80), look: V(27, 10, -6) };
 
-  let aspect = 1.6, placed = false, idle = !reduce, fly = false, last = 0, turning = false;
+  let aspect = 1.6, placed = false, idle = !reduce, fly = false, last = 0, turning = false, pov = false;
   let mode = { kind: 'home' }, goalT = HOME_T.clone(), goalD = BASE_D, goalDir = null;
   const off = new THREE.Vector3();
 
@@ -24,6 +26,7 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
 
   function aim(next) {
     const wasDocked = mode.kind === 'dock';
+    const fromPov = pov; pov = false;
     mode = next; idle = false; fly = true; goalDir = null;
     if (mode.kind === 'dock') {
       goalT = screen.center.clone(); goalD = dockD(); goalDir = screen.normal.clone();
@@ -36,7 +39,7 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
       goalT = HOME_T.clone(); goalD = homeD();
     }
     // turn back from the screen; a turn still in progress must finish even if the target changes again
-    turning = mode.kind !== 'dock' && (wasDocked || turning);
+    turning = mode.kind !== 'dock' && (wasDocked || turning || fromPov);
     if (turning) goalDir = HOME_DIR.clone();
   }
 
@@ -51,12 +54,22 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
     home: () => aim({ kind: 'home' }),
     part: group => aim({ kind: 'part', group }),
     dock: () => aim({ kind: 'dock' }),
-    interrupt() { idle = false; fly = false; turning = false; },
+    interrupt() { idle = false; fly = false; turning = false; pov = false; },
+    /** Cut straight to the home framing (used when the opening shot is skipped). */
+    homeNow() { pov = false; fly = false; turning = false; idle = false; mode = { kind: 'home' }; place(); },
+    /** Opening shot. k: 0 = head still lowered, 1 = looking straight at the desk. Holds until home(). */
+    pov(k) {
+      pov = true; idle = false; fly = false; placed = true;
+      const down = 1 - k;
+      camera.position.set(POV.at.x, POV.at.y - 5 * down, POV.at.z + 3 * down);
+      controls.target.set(POV.look.x, POV.look.y - 9 * down, POV.look.z + 6 * down);
+    },
     still() { idle = false; },                        // stop the sway without cancelling a fly
 
     resize(a) {
       aspect = a;
       controls.maxDistance = homeD() * 1.45;
+      if (pov) return;                                 // the opening shot owns the camera until it ends
       if (!placed || idle) place();
       if (!idle) aim(mode);                            // re-fit the current framing to the new shape
     },

@@ -127,6 +127,8 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
       else if (selected) rig.part(parts[selected]);
       else rig.home();
     },
+    pov(k) { rig.pov(k); },
+    homeNow() { selected = null; rig.homeNow(); },
     setDock(on) { if (!monitor) return; if (on) rig.dock(); else if (selected) rig.part(parts[selected]); else rig.home(); },
     hint(id) { hinted = id || null; },
   };
