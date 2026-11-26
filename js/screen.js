@@ -36,6 +36,7 @@ export function createScreen(el) {
       <span><span class="wh">${esc(j.role)}</span> · <span class="hi">${esc(j.org)}</span>${j.now ? ' <span class="now">NOW</span>' : ''}</span>
       <span class="dim">${esc(j.dates)}${j.place ? ` · ${esc(j.place)}` : ''}</span>
       ${j.note ? `<span>${esc(j.note)}</span>` : ''}</li>`).join('')}</ol>`;
+    if (b.stack) return `<ul class="stack">${b.stack.map(([l, items]) => `<li><span class="dim">${esc(l)}</span><span class="wh">${esc(items)}</span></li>`).join('')}</ul>`;
     if (b.quotes) return b.quotes.map(q => `<figure class="quote">
       <blockquote>“${esc(q.text)}”</blockquote>
       <figcaption><span class="hi">${esc(q.name)}</span> · ${esc(q.title)}<br><span class="dim">${esc(q.relation)} · ${esc(q.date)}</span></figcaption>

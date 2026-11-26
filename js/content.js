@@ -54,13 +54,14 @@ export const SECTIONS = [
     id: 'ram', slug: 'skills', part: 'Memory', title: 'Skills',
     heading: 'What is loaded right now',
     blocks: [
-      { list: [
-        ['DIMM 1 · AI', 'Agentic AI, agent workflows, Flowise'],
-        ['DIMM 2 · Back end', 'ASP.NET Core, C#, Python, SQL Server'],
-        ['DIMM 3 · Front end', 'TypeScript, React, Angular'],
-        ['DIMM 4 · Platforms', 'ServiceNow, ITSM, CI/CD, RabbitMQ'],
+      { stack: [
+        ['DIMM 1 · AI', 'Agentic AI, LangGraph, LangChain, Flowise'],
+        ['DIMM 2 · Back end', 'Python, FastAPI, Pydantic, ASP.NET Core, C#, Go'],
+        ['DIMM 3 · TypeScript', 'TypeScript, Effect, React, Angular, DevExpress'],
+        ['DIMM 4 · Data & workflows', 'PostgreSQL, SQL Server, Temporal, RabbitMQ'],
+        ['Cache · Observability', 'Grafana, Prometheus, SigNoz, Sentry'],
+        ['BIOS · Platforms & practice', 'ServiceNow, ITSM, CI/CD, system architecture, Agile, Jira, Git'],
       ] },
-      { dl: [['Also', 'System architecture, start-up management, DevExpress, Agile, Jira, Git, Go']] },
     ],
   },
   {
