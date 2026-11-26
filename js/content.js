@@ -95,11 +95,17 @@ export const SECTIONS = [
     id: 'board', slug: 'education', part: 'Motherboard', title: 'Education',
     heading: 'What everything is plugged into',
     blocks: [
-      { list: [
-        ['New Bulgarian University', 'Informatics, BSc'],
-        ['Software University', 'Software engineering'],
+      { jobs: [
+        { role: 'BSc, Computer Science', org: 'New Bulgarian University', dates: '2016 – Jan 2026',
+          note: 'Software development, OOP, design patterns, data structures and algorithms, databases, operating systems, cloud, Linux, mathematics.' },
+        { role: 'Software Engineering', org: 'Software University (SoftUni)', dates: '2016 – 2018',
+          note: 'OOP, SOLID, design patterns, SQL, C#, ASP.NET, HTML, CSS, JavaScript.' },
       ] },
-      { dl: [['Certificates', null]] },
+      { h: 'Certificates' },
+      { list: [
+        ['Software Technologies · SoftUni', 'Feb 2017 · 6.00/6.00'],
+        ['Programming Basics · SoftUni', 'Oct 2016 · 6.00/6.00'],
+      ] },
     ],
   },
   {
