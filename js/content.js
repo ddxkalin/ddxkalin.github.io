@@ -28,15 +28,18 @@ export const SECTIONS = [
     heading: 'Who is running this machine',
     blocks: [
       { p: 'Born by the sea, raised in the city. I write software so I can work from anywhere, and so the things I build save people time — sometimes more than time.' },
-      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Current focus', null]] },
+      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'AI-native products and supervised AI operations']] },
     ],
   },
   {
     id: 'gpu', slug: 'now', part: 'Video card', title: 'Now',
     heading: 'On screen right now',
     blocks: [
-      { p: 'What I am building this year.', dim: true },
-      { dl: [['Product', null], ['My part', null], ['Stack', null]] },
+      { h: 'xHeal' },
+      { p: 'An AI-powered health app that makes health understandable before it becomes critical, so people act early instead of reacting late. Live on the App Store in the US and EU.' },
+      { h: 'ApplauseLab' },
+      { p: 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security.' },
+      { dl: [['Focus', 'Agentic AI, system architecture']] },
     ],
   },
   {
@@ -52,22 +55,39 @@ export const SECTIONS = [
     heading: 'What is loaded right now',
     blocks: [
       { list: [
-        ['DIMM 1 · Back end', 'C#, ASP.NET Core, SQL'],
-        ['DIMM 2 · Front end', 'TypeScript, React'],
-        ['DIMM 3 · Tooling', 'Docker, Git, RabbitMQ'],
-        ['DIMM 4 · Leadership', null],
+        ['DIMM 1 · AI', 'Agentic AI, agent workflows, Flowise'],
+        ['DIMM 2 · Back end', 'ASP.NET Core, C#, Python, SQL Server'],
+        ['DIMM 3 · Front end', 'TypeScript, React, Angular'],
+        ['DIMM 4 · Platforms', 'ServiceNow, ITSM, CI/CD, RabbitMQ'],
       ] },
+      { dl: [['Also', 'System architecture, start-up management, DevExpress, Agile, Jira, Git, Go']] },
     ],
   },
   {
     id: 'bios', slug: 'experience', part: 'BIOS + clock battery', title: 'Experience',
     heading: 'What the machine remembers',
     blocks: [
-      { list: [
-        [PROFILE.role, null],
-        ['bet365', 'Full-stack developer'],
-        ['Sensata Technologies', 'Software engineer'],
-        ['U.S. Department of State', 'Intern developer'],
+      { jobs: [
+        { role: 'Co-Founder & Head of Engineering', org: 'xHeal.ai', now: true, dates: 'Jun 2025 – now', place: 'Miami · remote',
+          note: 'Designed and built xHeal from the ground up: AI-powered wellness, live in the US and EU.' },
+        { role: 'Co-Founder & Head of Engineering', org: 'ApplauseLab', now: true, dates: 'Jan 2025 – now', place: 'Varna · remote',
+          note: 'Lead engineering of Atelier, AgentPacks, integrations, evaluation systems and security.' },
+        { role: 'Founder & CEO', org: 'BrainTech', now: true, dates: 'Sep 2022 – now', place: 'Sofia · remote',
+          note: 'Boutique consultancy: AI-native applications, custom agent workflows, enterprise integrations.' },
+        { role: 'Head of Engineering', org: 'MindNest', dates: 'Mar 2025 – Jul 2026', place: 'Varna · remote',
+          note: 'Technical strategy and architecture for an AI learning and mentorship platform.' },
+        { role: 'Senior IT Consultant', org: 'Do IT Wise (now Inetum)', dates: 'Dec 2023 – Jun 2025', place: 'remote',
+          note: 'Integrated SAP with ServiceNow, ran client workshops, mentored junior engineers.' },
+        { role: 'Co-Founder & Host', org: 'BalchikCon', dates: 'Aug 2023 – Aug 2025', place: 'Balchik',
+          note: 'Co-led an IT career event for 300+ attendees, with 85% year-on-year growth.' },
+        { role: 'Full-stack Software Engineer', org: 'PSIT Software', dates: 'Feb 2023 – Nov 2023', place: 'Trondheim · remote',
+          note: 'ERP development with ASP.NET Core, Angular, React and SQL Server.' },
+        { role: 'Full-stack Software Engineer', org: 'bet365', dates: 'Mar 2022 – Sep 2022', place: 'Sofia',
+          note: 'Gaming features, RESTful APIs and data integrations with ASP.NET Core, React and SQL Server.' },
+        { role: 'Software Engineer', org: 'Sensata Technologies', dates: 'Dec 2020 – Mar 2022', place: 'Sofia',
+          note: 'Control software for in-house production lines, vision systems and robotics.' },
+        { role: 'Software Engineer Intern', org: 'U.S. Embassy in Bulgaria', dates: 'Apr 2018 – Dec 2019', place: 'Sofia',
+          note: 'Internal applications with ASP.NET MVC, Entity Framework and Azure.' },
       ] },
     ],
   },
@@ -86,8 +106,12 @@ export const SECTIONS = [
     id: 'chipset', slug: 'how-i-work', part: 'Chipset', title: 'How I work',
     heading: 'How the parts talk to each other',
     blocks: [
-      { p: 'I look for the shortest path that still holds up: less ceremony, faster delivery, results a team can rely on.' },
-      { dl: [['Principles', null], ['Tools', null]] },
+      { p: 'Start with one valuable workflow. Build a supervised pilot, validate it with the people who know the work, then move it into production step by step.' },
+      { list: [
+        ['Architecture first', 'design before code'],
+        ['Automate the boring', 'CI/CD, best practices'],
+        ['Teach as I go', 'workshops, mentoring'],
+      ] },
     ],
   },
   {
@@ -106,9 +130,9 @@ export const SECTIONS = [
     heading: 'What is in the tray',
     blocks: [
       { list: [
-        ['Track 1', 'adrenaline sports'],
-        ['Track 2', 'the sea'],
-        ['Track 3', null],
+        ['Track 1', 'helping people into IT'],
+        ['Track 2', 'adrenaline sports'],
+        ['Track 3', 'the sea'],
       ] },
     ],
   },
@@ -152,12 +176,27 @@ export const SECTIONS = [
 export const PROJECTS = [
   {
     slug: 'xheal', name: 'xHeal',
-    summary: null, role: null, stack: [],
+    summary: 'AI-powered wellness that makes health understandable before it becomes critical. Live on the App Store in the US and EU.',
+    role: 'Co-Founder & Head of Engineering', stack: [],
+    url: 'https://www.xheal.ai/', embed: false,          // the site refuses framing: needs a recording
+    recording: null, poster: null,
+  },
+  {
+    slug: 'applauselab', name: 'ApplauseLab',
+    summary: 'Supervised AI operations for growing companies. Atelier brings digital presence, business operations, an AI workforce and enterprise foundations together.',
+    role: 'Co-Founder & Head of Engineering', stack: [],
     url: null, embed: false, recording: null, poster: null,
   },
   {
     slug: 'mindnest', name: 'MindNest',
-    summary: null, role: null, stack: [],
+    summary: 'An AI learning and mentorship platform for the digital creator economy.',
+    role: 'Head of Engineering', stack: [],
+    url: null, embed: false, recording: null, poster: null,
+  },
+  {
+    slug: 'balchikcon', name: 'BalchikCon',
+    summary: 'An event that helps people break into IT: talks, workshops and mentors. 300+ attendees and 85% year-on-year growth.',
+    role: 'Co-Founder & Host', stack: [],
     url: null, embed: false, recording: null, poster: null,
   },
   {

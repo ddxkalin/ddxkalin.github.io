@@ -16,7 +16,15 @@ export function createScreen(el) {
     el.classList.remove('is-proj');
     title.textContent = t; part.textContent = p;
     body.innerHTML = html; foot.innerHTML = footer;
+    body.scrollTop = 0;
+    more();
   }
+  // "▼ more" while there is content below the fold
+  function more() {
+    const over = body.scrollHeight - body.clientHeight - body.scrollTop > 6;
+    el.classList.toggle('has-more', over);
+  }
+  body.addEventListener('scroll', more, { passive: true });
 
   function block(b) {
     if (b.p) return `<p class="${b.dim ? 'dim' : 'wh'}">${esc(b.p)}</p>`;
@@ -24,6 +32,10 @@ export function createScreen(el) {
     if (b.dl) return `<dl>${b.dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join('')}</dl>`;
     if (b.list) return `<ul class="rows">${b.list.map(([l, r, href]) =>
       `<li><span>${esc(l)}</span><span>${href && r ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(r)}</a>` : val(r)}</span></li>`).join('')}</ul>`;
+    if (b.jobs) return `<ol class="jobs">${b.jobs.map(j => `<li>
+      <span><span class="wh">${esc(j.role)}</span> · <span class="hi">${esc(j.org)}</span>${j.now ? ' <span class="now">NOW</span>' : ''}</span>
+      <span class="dim">${esc(j.dates)}${j.place ? ` · ${esc(j.place)}` : ''}</span>
+      ${j.note ? `<span>${esc(j.note)}</span>` : ''}</li>`).join('')}</ol>`;
     if (b.projects) return `<nav class="menu one" aria-label="Projects">${PROJECTS.map(p =>
       `<a href="#/projects/${p.slug}"><span>▸ ${esc(p.name.toUpperCase())}</span><span>&lt;DIR&gt;</span></a>`).join('')}</nav>`;
     if (b.download) return PROFILE.cv
