@@ -1,0 +1,86 @@
+// Renders everything shown on the monitor: boot lines, BIOS menu, sections, project window.
+import { PROFILE, SECTIONS, PROJECTS } from './content.js';
+
+const TBA = '<span class="dim">to be added</span>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const val = v => (v == null || v === '' ? TBA : esc(v));
+const BRAND = PROFILE.name.toUpperCase();
+
+export function createScreen(el) {
+  const title = el.querySelector('[data-s-title]');
+  const part = el.querySelector('[data-s-part]');
+  const body = el.querySelector('[data-s-body]');
+  const foot = el.querySelector('[data-s-foot]');
+
+  function frame(t, p, html, footer) {
+    el.classList.remove('is-proj');
+    title.textContent = t; part.textContent = p;
+    body.innerHTML = html; foot.innerHTML = footer;
+  }
+
+  function block(b) {
+    if (b.p) return `<p class="${b.dim ? 'dim' : 'wh'}">${esc(b.p)}</p>`;
+    if (b.h) return `<h3>${esc(b.h)}</h3>`;
+    if (b.dl) return `<dl>${b.dl.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join('')}</dl>`;
+    if (b.list) return `<ul class="rows">${b.list.map(([l, r, href]) =>
+      `<li><span>${esc(l)}</span><span>${href && r ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(r)}</a>` : val(r)}</span></li>`).join('')}</ul>`;
+    if (b.projects) return `<nav class="menu one" aria-label="Projects">${PROJECTS.map(p =>
+      `<a href="#/projects/${p.slug}"><span>▸ ${esc(p.name.toUpperCase())}</span><span>&lt;DIR&gt;</span></a>`).join('')}</nav>`;
+    if (b.download) return PROFILE.cv
+      ? `<p><a class="btn" href="${esc(PROFILE.cv)}" download>Download CV</a></p>`
+      : `<p>CV.PDF ${TBA}</p>`;
+    return '';
+  }
+
+  const zoom = docked => `<button type="button" class="foot-btn" data-act="dock">${docked ? 'Zoom out' : 'Zoom in'}</button>`;
+
+  return {
+    boot(lines) {
+      frame(`${BRAND} BIOS`, '', `<div class="post">${lines.map(l => `<p>${l}</p>`).join('')}</div>`,
+        '<span>Press any key to skip</span>');
+    },
+
+    menu({ docked, machine }) {
+      frame(`${BRAND} BIOS SETUP UTILITY`, '', `
+        <p class="wh">${esc(PROFILE.name)} — ${esc(PROFILE.role)}<br><span class="dim">${SECTIONS.length} components detected</span></p>
+        <nav class="menu" aria-label="Sections">${SECTIONS.map(s =>
+          `<a href="#/${s.slug}" data-part="${s.id}">▸ ${esc(s.title)}</a>`).join('')}</nav>
+        <p>C:\\&gt;<span class="cursor"></span></p>`,
+        `<span>${machine ? 'Pick a section, or a part in the machine' : 'Pick a section'}</span>${zoom(docked)}`);
+    },
+
+    section(s, { preview, docked }) {
+      frame(`${BRAND} BIOS · ${s.title.toUpperCase()}`, s.part,
+        `<h2 tabindex="-1">${esc(s.heading)}</h2>${s.blocks.map(block).join('')}`,
+        preview
+          ? '<span>Click the part to open it</span>'
+          : `<span><button type="button" class="foot-btn" data-act="prev">← Prev</button> <button type="button" class="foot-btn" data-act="next">Next →</button> <a class="foot-btn" href="#/">Esc: menu</a></span>${zoom(docked)}`);
+    },
+
+    project(p) {
+      el.classList.add('is-proj');
+      let media;
+      if (p.url && p.embed) media = `<iframe src="${esc(p.url)}" title="${esc(p.name)} live site" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
+      else if (p.recording) media = `<video src="${esc(p.recording)}"${p.poster ? ` poster="${esc(p.poster)}"` : ''} muted loop playsinline autoplay preload="metadata" aria-label="Screen recording of ${esc(p.name)}"></video>`;
+      else if (p.poster) media = `<img src="${esc(p.poster)}" alt="Screenshot of ${esc(p.name)}">`;
+      else media = `<div class="ph">Preview of ${esc(p.name)}<br>coming soon</div>`;
+
+      const stack = p.stack?.length ? ` · ${esc(p.stack.join(', '))}` : '';
+      title.textContent = ''; part.textContent = ''; foot.innerHTML = '';
+      body.innerHTML = `
+        <div class="win" role="group" aria-label="${esc(p.name)}">
+          <div class="win-bar"><h2 tabindex="-1">${esc(p.name)} — ${esc(PROFILE.name)} Navigator</h2><span>
+            <button type="button" data-act="prev" aria-label="Previous project">◂</button><button type="button" data-act="next" aria-label="Next project">▸</button><a href="#/projects" aria-label="Close">×</a></span></div>
+          <div class="win-addr"><span>Location:</span><span>${p.url ? esc(p.url) : `C:\\PROJECTS\\${esc(p.slug.toUpperCase())}`}</span></div>
+          <div class="win-page">${media}</div>
+          <div class="win-info">
+            <p><b>${esc(p.name)}</b>${p.role ? ` — ${esc(p.role)}` : ''}${stack}<br>${p.summary ? esc(p.summary) : 'Description to be added.'}</p>
+            ${p.url ? `<a class="wbtn" href="${esc(p.url)}" target="_blank" rel="noopener">Open live site</a>` : ''}
+          </div>
+        </div>`;
+      body.querySelector('video')?.play?.().catch(() => {});
+    },
+
+    focus() { body.querySelector('h2')?.focus({ preventScroll: true }); },
+  };
+}

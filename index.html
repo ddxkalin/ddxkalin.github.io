@@ -1,407 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Kalin Stoev</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalin Stoev — Head of Engineering</title>
+<meta name="description" content="Kalin Stoev, Head of Engineering in Sofia, Bulgaria. Portfolio, projects, experience and contact, inside an opened 90s PC.">
+<meta name="theme-color" content="#27383f">
+<link rel="canonical" href="https://ddxkalin.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddxkalin.github.io/">
+<meta property="og:title" content="Kalin Stoev — Head of Engineering">
+<meta property="og:description" content="Portfolio, projects, experience and contact, inside an opened 90s PC.">
+<meta property="og:image" content="https://ddxkalin.github.io/media/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/img/favicon.png">
+<link rel="apple-touch-icon" href="media/img/apple-touch-icon.png">
+<link rel="preload" href="fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Phones and portrait tablets: the machine on top, the screen as a panel below. Everything else: the monitor.
+  if (matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1100px)').matches) document.documentElement.classList.add('flat');
+</script>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
 </head>
-
 <body>
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
+<header class="top">
+  <h1 class="badge">Kalin Stoev<small>Head of Engineering · Sofia, Bulgaria</small></h1>
+</header>
 
-      <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Kalin Stoev</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.linkedin.com/in/kalinstoev9316/" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/ddxkalin" class="github"><i class="bx bxl-github"></i></a>
-        </div>
-      </div>
+<main>
+  <div class="stage" id="stage">
+    <p class="hint" aria-hidden="true">Drag to rotate · Scroll to zoom · Click a part or the monitor</p>
+  </div>
 
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
+  <section class="screen" id="screen" aria-live="polite" aria-label="Monitor">
+    <div class="screen-title"><span data-s-title>KALIN STOEV BIOS</span><span data-s-part></span></div>
+    <div class="screen-body" data-s-body>
+      <noscript>
+        <p class="wh">Kalin Stoev — Head of Engineering, Sofia, Bulgaria.</p>
+        <p>This site needs JavaScript. Find me on
+          <a href="https://github.com/ddxkalin">GitHub</a> and
+          <a href="https://www.linkedin.com/in/kalinstoev9316/">LinkedIn</a>.</p>
+      </noscript>
     </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Kalin Stoev</h1>
-      <p>I'm a <span class="typed" data-typed-items="FullStack Developer, Adrenaline Seeker"></span></p>
-    </div>
+    <div class="screen-foot" data-s-foot></div>
   </section>
-  <!-- End Hero -->
+</main>
 
-  <main id="main">
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-        <div class="section-title">
-          <h2>Story of my life 🌊</h2>
-          <p>I was born by the sea and raised in the city. I became a software developer for two reasons. 
-            Firstly, I wanted the ability to work remotely from anywhere in the world and to experience new places and cultures.
-             Secondly, I wanted to create something that could positively impact people globally. I believe that with the help of 
-             my friends and colleagues, we can create something that will change the world for the better, whether it be something 
-             that saves lives or simply saves time. It is important for people to appreciate what they have while they have it.
-          </p>
-        </div>
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Software Engineer.</h3>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li>
-                    <i class="bi bi-chevron-right"></i>
-                    <strong>Birthday:</strong>
-                    <span>5 March 1997</span>
-                  </li>
-                  <li>
-                    <i class="bi bi-chevron-right"></i>
-                    <strong>Email:</strong>
-                    <span>kstoev9316@gmail.com</span></li>
-                  <li>
-                    <i class="bi bi-chevron-right"></i>
-                    <strong>Phone:</strong>
-                    <span>+359 882 289 991</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li>
-                    <i class="bi bi-chevron-right"></i>
-                    <strong>City:</strong>
-                    <span>Sofia, Bulgaria</span></li>
-                  <li>
-                    <i class="bi bi-chevron-right"></i>
-                    <strong>Age:</strong>
-                    <span>25</span></li>
-                  <li>
-                    <i class="bi bi-chevron-right"></i>
-                    <strong>Degree:</strong>
-                    <span>Bachelor</span></li>
-                </ul>
-              </div>
-            </div>
-            <p>
-              As a Full Stack Software Developer, I specialize in creating back-end and front-end software solutions for 
-              the gambling industry. Previously, I worked at Sensata Technologies as a Software Engineer, where I developed 
-              software solutions for automation facilities using a variety of technologies, including C#, ASP.NET MVC 
-              Standard/Core, JavaScript, TypeScript, ReactJS, HTML, CSS, and Bootstrap. I am currently expanding my skillset
-               by learning GoLang.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Skills 🤹‍♂️</h2>
-          <p>I'm a good player and if you want to be a good player at all, you have to be fast self-learner. I think everybody is studing in their whole life,
-             so in my opinion, skills are something temporary, especially in our battleground. Everything is changing so fast nowadays.</p>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">C# <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">ASP.NET Core/Standard<i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">React <i class="val">45%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-
-            <div class="progress">
-              <span class="skill">Docker <i class="val">35%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="progress">
-              <span class="skill">HTML5 <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">CSS <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Bootstrap <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">MobX <i class="val">35%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">SQL <i class="val">60%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End Skills Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
-        <div class="section-title">
-          <h2>Resume 📃</h2>
-          <p>As an intermediate fullstack developer with a strong background in C#, .Net, and ReactJS, I am a passionate and
-             loyal team player who is always all in for the success of the project. I am constantly searching for the most
-              efficient and time-saving solutions in order to streamline the development process and deliver high-quality 
-              results. With my skill set and dedication to excellence, I am confident in my ability to make meaningful 
-              contributions to any team or project.</p>
-        </div>
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Informatics - Bachelor's Degree</h4>
-              <h5>2016 - Present</h5>
-              <p><em>New Bulgarian University</em></p>
-              <p>Currently doing my diploma work.</p>
-              <p>Data Structures & Algorithms</p>
-              <p>ASP.NET & Java</p>
-              <p>Databases</p>
-              <p>Design Patterns</p>
-              <p>OOP and SOLID Principles</p>
-              <p>UML Diagrams</p>
-            </div>
-            <div class="resume-item">
-              <h4>Software Engineering</h4>
-              <h5>2016 - 2018</h5>
-              <p><em>Software University</em></p>
-              <p><em>Courses Achieved: </em></p>
-              <p>Programming Basics C# </p>
-              <p>Software Technologies</p>
-              <p>C# Fundamentals </p>
-              <p>C# MVC Framework</p>
-              <p>Web Development with C# </p>
-              <p>JavaScript Fundamentals</p>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Full Stack Software Developer</h4>
-              <h5>03/2022 - 09/2022</h5>
-              <p><em>bet365 - Sofia, Bulgaria </em></p>
-              <ul>
-                <li>Developing software solutions for the gambling industry. Creating 
-                  new features for the websites, using ASP.Net Core, SQL, RabbitMQ, 
-                  ReactJS, HTML, CSS/LESS and Git to keep the working tree clean.</li>
-                <li>Rewritting old libraries using ASP.NET, writing Unit Tests and 
-                  deploying them via the firm's pipeline.</li>
-                <li>Internal GoLang trainings.</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Software Engineer</h4>
-              <h5>12/2020 - Present</h5>
-              <p><em>Sensata Technologies - Sofia, Bulgaria </em></p>
-              <ul>
-                <li>Developing Software Solutions for Automation Facilities</li>
-                <li>Software Design and Full-Stack Development of Control
-                    Software (PLC and HMI or C# and HMI) for in-house
-                    production lines and machines, Vision Systems and Robotics.</li>
-                <li>Experience with software development processes such as Unit 
-                    Testing, Code Analysis, Release Processes and Code Coverage</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Intern Software Developer</h4>
-              <h5>04/2018 - 12/2018</h5>
-              <p><em>U.S. Department of State - Sofia, Bulgaria </em></p>
-              <ul>
-                <li>Developing internal software applications using ASP.Net Standard MVC application using RESTful
-                  architecture EF ORM, HTML5, CSS3, Bootstrap, JavaScript (jQuery &
-                  AJAX) and MS Azure.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section><!-- End Resume Section -->
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-        <div class="section-title">
-          <h2>Portfolio ⚒</h2>
-          <p>Here you can see a part of my projects, that I have created durring my professional career. Certificates that I have achieved and last but not least
-            some interviews, ideas and solutions. Enjoy!
-          </p>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/CV/cv.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/CV/cv.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-plus"></i></a>
-                <a href="cv-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/SoftUniInterview/Intro.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/SoftUniInterview/Intro.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-plus"></i></a>
-                <a href="softUni-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/DatingApp/DatingApp_Demo.gif" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/DatingApp/DatingApp_Demo.gif" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-plus"></i></a>
-                <a href="datingApp-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/MovieDB/MovieDbHome.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/MovieDB/MovieDbHome.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-plus"></i></a>
-                <a href="movieDb-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/Meow/MeowHome.png" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/Meow/MeowHome.png" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-plus"></i></a>
-                <a href="meow-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/DZ/dz.intro..jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/DZ/dz.intro..jpg" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-plus"></i></a>
-                <a href="dz-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section><!-- End Portfolio Section -->
-
-  </main><!-- End #main -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+<div class="tip" id="tip" aria-hidden="true"></div>
 
 </body>
-
 </html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad command or file name — Kalin Stoev</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/media/img/favicon.png">
+<style>
+  @font-face { font-family: "VT323"; src: url("/fonts/vt323-latin-400.woff2") format("woff2"); font-display: swap; }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; background: #0000aa; color: #d0d0d0; font: 26px/1.2 "VT323", "Courier New", monospace; padding: 24px; box-sizing: border-box; }
+  p { margin: 0 0 14px; }
+  a { color: #ffff55; }
+  .bar { background: #00aaaa; color: #000; padding: 2px 12px; display: inline-block; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+  <main>
+    <span class="bar">KALIN STOEV BIOS</span>
+    <p>C:\&gt; <span id="path"></span></p>
+    <p>Bad command or file name.</p>
+    <p><a href="/">Return to the machine</a></p>
+  </main>
+  <script>document.getElementById('path').textContent = location.pathname.slice(1).toUpperCase() || 'UNKNOWN';</script>
+</body>
+</html>
