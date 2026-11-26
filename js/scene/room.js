@@ -20,7 +20,7 @@ const rand = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(1997);   /
 const std = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0.02, ...opts });
 const quiet = m => { m.traverse(o => { o.raycast = () => {}; }); return m; };
 
-export function buildRoom(scene, { flat }) {
+export function buildRoom(scene, { flat, reduce = false }) {
   const room = new THREE.Group(); scene.add(room);
 
   /* ------------------------------------------------------------ desk + mat */
@@ -208,6 +208,56 @@ export function buildRoom(scene, { flat }) {
   tube(room, [[16, 1.2, -20.2], [15, 1, -25], [17, 0.6, -33], [18.6, 1.6, -36]], 0.35, 0x24272a);   // PC
   tube(room, [[12, 1.2, -36], [0, 0.5, -38], [-20, 0.5, -40], [-60, 0.5, -41]], 0.35, 0x24272a);   // to the wall socket
 
+  /* ---------------------------------------------- ashtray, left of the PC */
+  const tray = new THREE.Group(); tray.position.set(-43, 0, 15); tray.rotation.y = 0.4; room.add(tray);
+  const amber = new THREE.MeshPhysicalMaterial({ color: 0xd39248, transmission: 0.55, thickness: 2, roughness: 0.12, ior: 1.5, clearcoat: 1, transparent: true });
+  const bowl = add(tray, new THREE.CylinderGeometry(4.2, 4.5, 1.5, 36), amber, 0, 0.75, 0); bowl.castShadow = false;
+  for (let i = 0; i < 3; i++) {                                                     // rim with three cigarette rests
+    const a = i / 3 * Math.PI * 2;
+    const seg = add(tray, new THREE.TorusGeometry(3.9, 0.45, 8, 24, Math.PI * 2 / 3 - 0.45), amber, 0, 1.55, 0);
+    seg.rotation.set(Math.PI / 2, 0, a + 0.22); seg.castShadow = false;
+  }
+  cyl(tray, 3.3, 0.35, 0x6f6a64, 0, 1.4, 0);                                        // ash bed
+  [[1.2, 0.4], [-0.9, 1.1], [0.3, -1.4], [-1.6, -0.6]].forEach(([x, z]) => cyl(tray, 0.35, 0.12, 0x9a948c, x, 1.62, z));
+  const paperMat = std({ color: 0xf2eee6, roughness: 0.9 }), filterMat = std({ color: 0xd59b5c, roughness: 0.8 });
+  // stubbed-out butts lying in the tray
+  [[-1.2, 0.6, 0.9, 1.5], [1.1, -0.4, -0.6, 1.3], [0.2, 1.4, 2.2, 1.1]].forEach(([x, z, rot, len]) => {
+    const b = new THREE.Group(); b.position.set(x, 1.78, z); b.rotation.set(0, rot, Math.PI / 2 - 0.08); tray.add(b);
+    cyl(b, 0.27, len * 0.55, filterMat, 0, -len * 0.22, 0);
+    cyl(b, 0.27, len * 0.45, paperMat, 0, len * 0.28, 0);
+    cyl(b, 0.28, 0.12, 0x2b2622, 0, len * 0.5, 0);                                   // burnt end
+  });
+  // a lit cigarette resting on a notch, ember outside the bowl
+  const lit = new THREE.Group(); lit.position.set(3.6, 1.95, 0.4); lit.rotation.set(0, -0.15, Math.PI / 2 + 0.1); tray.add(lit);
+  cyl(lit, 0.27, 1.4, filterMat, 0, 1.6, 0);
+  cyl(lit, 0.27, 2.6, paperMat, 0, -0.4, 0);
+  cyl(lit, 0.27, 0.5, 0x8e8a84, 0, -1.95, 0);                                      // ash
+  const ember = cyl(lit, 0.28, 0.16, glow(0xff5a1f, 2.2), 0, -1.68, 0);
+  ember.castShadow = false;
+  const emberWorld = new THREE.Vector3(0, -2.2, 0); room.updateMatrixWorld(true); lit.localToWorld(emberWorld);
+
+  // smoke: soft sprites drifting up from the ember and fading out
+  const puff = paint(64, 64, (g, w) => {
+    const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+    r.addColorStop(0, 'rgba(225,225,230,.55)'); r.addColorStop(1, 'rgba(225,225,230,0)');
+    g.fillStyle = r; g.fillRect(0, 0, w, w);
+  });
+  const smoke = [];
+  for (let i = 0; i < 14; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, transparent: true, depthWrite: false, opacity: 0 }));
+    sp.userData.phase = i / 14; room.add(sp); smoke.push(sp);
+  }
+  const placeSmoke = t => {
+    for (const sp of smoke) {
+      const k = (sp.userData.phase + t / 5200) % 1;                                 // 0 → 1 over ~5 s
+      const sway = Math.sin(k * 7 + sp.userData.phase * 11) * (0.4 + k * 2.2);
+      sp.position.set(emberWorld.x + sway, emberWorld.y + 0.3 + k * 16, emberWorld.z + Math.cos(k * 5 + sp.userData.phase * 7) * k * 1.2);
+      sp.scale.setScalar(0.6 + k * 4.5);
+      sp.material.opacity = Math.sin(Math.PI * k) * 0.5 * (1 - k * 0.4);
+    }
+  };
+  placeSmoke(1800);
+
   /* --------------------------------- transparent "jellyfish" speaker set */
   // Clear polycarbonate look: glass shells with the drivers and ribs visible inside. No logo.
   const glass = new THREE.MeshPhysicalMaterial({
@@ -282,6 +332,10 @@ export function buildRoom(scene, { flat }) {
 
   return {
     update(t) {
+      if (!reduce) {
+        placeSmoke(t);
+        ember.material.emissiveIntensity = 1.8 + Math.sin(t / 260) * 0.5 + Math.sin(t / 97) * 0.2;
+      }
       if (crtLight) crtLight.intensity = 150 + Math.sin(t / 90) * 6 + Math.sin(t / 1300) * 10;      // faint CRT flicker
     },
   };

@@ -22,7 +22,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
   Object.assign(sun.shadow.camera, { left: -70, right: 110, top: 60, bottom: -60, near: 1, far: 200 });
   sun.target.position.set(15, 0, 0); scene.add(sun, sun.target);
-  const room = buildRoom(scene, { flat });
+  const room = buildRoom(scene, { flat, reduce });
 
   const { parts, shell, fan, hddLed } = buildMachine(scene);
   const monitor = flat ? null : buildMonitor(scene, shell, screenEl, stageEl);
