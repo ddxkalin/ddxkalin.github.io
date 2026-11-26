@@ -190,6 +190,13 @@ export const PROJECTS = [
     recording: 'media/projects/applauselab/recording.mp4', poster: 'media/projects/applauselab/poster.jpg',
   },
   {
+    slug: 'hamal', name: 'Hamal',
+    summary: 'A local agentic harness for coding agents: durable runs, typed capabilities and explicit safety boundaries.',
+    role: 'ApplauseLab', stack: ['TypeScript', 'Effect', 'Bun'],
+    url: 'https://applauselab.ai/blog/hamal-agentic-harness/', embed: true, embedOrigins: ['https://ddxkalin.github.io'],
+    recording: 'media/projects/hamal/recording.mp4', poster: 'media/projects/hamal/poster.jpg',
+  },
+  {
     slug: 'mindnest', name: 'MindNest',
     summary: 'An AI learning and mentorship platform for the digital creator economy.',
     role: 'Head of Engineering', stack: [],
