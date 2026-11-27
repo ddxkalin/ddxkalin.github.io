@@ -94,8 +94,9 @@ export function createScreen(el) {
           <div class="win-readme" tabindex="0" aria-label="About ${esc(p.name)}">
             <div class="readme-head">
               <p><b>${esc(p.name)}</b>${facts ? `<br><span class="readme-facts">${facts}</span>` : ''}</p>
-              ${p.url ? `<a class="wbtn" href="${esc(p.url)}" target="_blank" rel="noopener">Open live site</a>` : ''}
+              ${p.url || p.links?.length ? `<span class="readme-btns">${p.url ? `<a class="wbtn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Open live site')}</a>` : ''}${(p.links || []).map(([label, href]) => `<a class="wbtn" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')}</span>` : ''}
             </div>
+            ${p.install ? `<p class="readme-install"><code>$ ${esc(p.install)}</code></p>` : ''}
             <p class="readme-lead">${esc(p.summary || 'Description to be added.')}</p>
             ${p.about ? `<p>${esc(p.about)}</p>` : ''}
             ${p.did?.length ? `<h3>What I did</h3><ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}

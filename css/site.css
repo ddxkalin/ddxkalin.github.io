@@ -181,6 +181,11 @@ body.is-docked .screen.crt .win-page iframe { pointer-events: auto; }
 .win-status .readme-more { visibility: hidden; }
 .win-status.has-more .readme-more { visibility: visible; }
 .win .wbtn { flex: none; }
+.readme-head { flex-wrap: wrap; }
+.readme-head > p { flex: 1 1 12em; }
+.readme-btns { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 3px 0; }
+.readme-install { margin-top: 6px !important; }
+.readme-install code { display: inline-block; max-width: 100%; background: #1a1a1a; color: #ffd34d; padding: 1px 8px 2px; font: inherit; overflow-wrap: anywhere; }
 
 /* ---------- no WebGL: the screen is the whole page ---------- */
 body.no-gl main { place-items: start center; }

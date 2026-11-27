@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 576" font-family="Menlo, Consolas, monospace">
+  <rect width="1280" height="576" fill="#0b0f1a"/>
+  <text x="56" y="62" fill="#e9e4d6" font-size="30" font-weight="700">react-native-apple-sleep-chart</text>
+  <text x="56" y="92" fill="#8fa3c4" font-size="17">Open-source sleep stages chart for React Native · MIT · on npm</text>
+  <g stroke="#2a3042" stroke-width="1"><path d="M190 120H1230"/><path d="M190 200H1230"/><path d="M190 280H1230"/><path d="M190 360H1230"/><path d="M190 440H1230"/></g>
+  <g stroke="#2a3042" stroke-width="1" stroke-dasharray="4 6"><path d="M450 120V440"/><path d="M700 120V440"/><path d="M950 120V440"/></g>
+  <g fill="#8a90a0" font-size="18"><text x="64" y="166">Awake</text><text x="64" y="246">REM</text><text x="64" y="326">Core</text><text x="64" y="406">Deep</text></g>
+  <g stroke="#5a6278" stroke-width="3" opacity=".8"><path d="M260 320V400"/><path d="M330 400V320"/><path d="M380 320V240"/><path d="M420 240V320"/><path d="M500 320V160"/><path d="M508 160V320"/><path d="M560 320V400"/><path d="M600 400V320"/><path d="M680 320V240"/><path d="M760 240V160"/><path d="M768 160V320"/><path d="M860 320V240"/><path d="M930 240V320"/><path d="M1000 320V160"/><path d="M1008 160V240"/><path d="M1064 240V320"/></g>
+  <g><rect x="202" y="298.0" width="56" height="44" rx="9" fill="#1B81FE"/><rect x="262" y="378.0" width="66" height="44" rx="9" fill="#403EA7"/><rect x="332" y="298.0" width="46" height="44" rx="9" fill="#1B81FE"/><rect x="382" y="218.0" width="36" height="44" rx="9" fill="#3FB1E7"/><rect x="422" y="298.0" width="76" height="44" rx="9" fill="#1B81FE"/><rect x="502" y="138" width="6" height="44" rx="3" fill="#FE8A73"/><rect x="510" y="298.0" width="48" height="44" rx="9" fill="#1B81FE"/><rect x="562" y="378.0" width="36" height="44" rx="9" fill="#403EA7"/><rect x="602" y="298.0" width="76" height="44" rx="9" fill="#1B81FE"/><rect x="682" y="218.0" width="76" height="44" rx="9" fill="#3FB1E7"/><rect x="762" y="138" width="6" height="44" rx="3" fill="#FE8A73"/><rect x="770" y="298.0" width="88" height="44" rx="9" fill="#1B81FE"/><rect x="862" y="218.0" width="66" height="44" rx="9" fill="#3FB1E7"/><rect x="932" y="298.0" width="66" height="44" rx="9" fill="#1B81FE"/><rect x="1002" y="138" width="6" height="44" rx="3" fill="#FE8A73"/><rect x="1010" y="218.0" width="52" height="44" rx="9" fill="#3FB1E7"/><rect x="1066" y="298.0" width="72" height="44" rx="9" fill="#1B81FE"/></g>
+  <path d="M720 112V448" stroke="#e9e4d6" stroke-width="2"/>
+  <rect x="736" y="96" width="250" height="56" rx="8" fill="#1c2233" stroke="#3a4258"/>
+  <text x="752" y="120" fill="#3FB1E7" font-size="17" font-weight="700">REM</text><text x="752" y="142" fill="#c9cdd8" font-size="15">02:40 – 03:15 · 35 min</text>
+  <g fill="#8a90a0" font-size="16"><text x="176" y="468">22:00</text><text x="426" y="468">00:00</text><text x="676" y="468">02:00</text><text x="926" y="468">04:00</text></g>
+  <rect x="56" y="494" width="620" height="44" rx="6" fill="#141a28" stroke="#2f3850"/>
+  <text x="74" y="523" fill="#ffd34d" font-size="19">$ npm install react-native-apple-sleep-chart</text>
+  <text x="700" y="523" fill="#8fa3c4" font-size="16">pan to scrub · haptics · themes · TypeScript</text>
+</svg>
