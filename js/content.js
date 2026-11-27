@@ -27,7 +27,7 @@ export const SECTIONS = [
     id: 'cpu', slug: 'about', part: 'CPU', title: 'About',
     heading: 'Who is running this machine',
     blocks: [
-      { p: 'This machine is run by Kalin Stoev. I focus on engineering dependable systems that connect AI with real workflows, business software, data and operational controls.' },
+      { p: 'This machine is run by Kalin Stoev: start-up mind, founder ambition, too much coffee. Its main job is to find work people repeat every day and turn it into one-click automations that AI runs and humans approve. Uptime since the first start-up.' },
       { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'An AI health companion (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)']] },
     ],
   },
