@@ -271,6 +271,22 @@ export const PROJECTS = [
     url: 'https://mindnestai.com/', embed: true, recording: null, poster: null,
   },
   {
+    slug: 'fdaas', name: 'FDAAS',
+    summary: 'Foundation data as a service: take messy customer spreadsheets and load them into ServiceNow, mapped and validated.',
+    role: 'Co-founder & engineer', status: 'Feb – Aug 2024 · start-up before xHeal',
+    about: 'Getting a company’s foundation data (locations, companies, configuration items) into ServiceNow usually means weeks of manual spreadsheet mapping. FDAAS automated it: it reads the target tables’ schemas from ServiceNow, uses LLMs to map the customer’s columns to the right fields, then streams the file through transformation, profiling and validation before loading it.',
+    did: [
+      'Schema discovery over the ServiceNow REST API, orchestrated as Temporal workflows with retries',
+      'AI field mapping with LangChain and GPT: exact matches, AI-assisted matches and multi-field splits (e.g. one address into street, city and postcode), combined into one mapping',
+      'Retrieval over ServiceNow data-model docs with FAISS and Pinecone, plus a chat-style onboarding prototype',
+      'Streaming ETL: uploads land in MinIO, events fan rows into Kafka topics, a Quix Streams processor applies the mapping and tracks progress per pipeline',
+      'Data validation against the target schema: mandatory fields, lengths, types, and country and city checks',
+      'Flask API for uploads, mappings, pipeline progress and results, used by a terminal UI built with Ink',
+    ],
+    stack: ['Python', 'Temporal', 'Kafka', 'Quix Streams', 'Apache Flink', 'MinIO', 'Flask', 'SQLAlchemy', 'pandas', 'LangChain', 'OpenAI', 'FAISS', 'Pinecone', 'ServiceNow', 'TypeScript', 'Ink'],
+    url: null, embed: false, recording: null, poster: 'media/projects/fdaas/poster.svg',
+  },
+  {
     slug: 'balchikcon', name: 'BalchikCon',
     summary: 'An event that helps people break into IT: talks, workshops and mentors.',
     role: 'Co-Founder & Host', status: 'Aug 2023 – Aug 2025 · Balchik',
