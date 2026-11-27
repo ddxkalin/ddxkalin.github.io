@@ -57,7 +57,7 @@ export const SECTIONS = [
       { stack: [
         ['DIMM 1 · Agents', 'Agentic AI, Hermes agents, harness building, MCP servers, LangGraph, LangChain, Flowise'],
         ['DIMM 1b · Harnesses & AI coding', 'Durable agent runs, agent memory, context budgets and compaction, Claude Code, OpenCode, context engineering (AGENTS.md, CONTEXT.md), spec-driven development'],
-        ['DIMM 2 · Models', 'LLM APIs (Anthropic, OpenAI, Amazon Bedrock), open-weight SLMs and LLMs, multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
+        ['DIMM 2 · Models', 'LLM APIs (Anthropic, OpenAI, Amazon Bedrock), open-weight SLMs and LLMs (GLM, Kimi, DeepSeek, HY4), multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
         ['DIMM 2b · Retrieval & documents', 'RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos'],
         ['DIMM 3 · Back end', 'Python, FastAPI, Pydantic, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
         ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, Angular, DevExpress, terminal UIs (TUIs)'],
