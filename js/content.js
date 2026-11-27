@@ -262,6 +262,18 @@ export const PROJECTS = [
     recording: 'media/projects/hamal/recording.mp4', poster: 'media/projects/hamal/poster.jpg',
   },
   {
+    slug: 'assistants', name: 'Personal Assistants',
+    summary: 'AI personal assistants, built on Hermes agents, that run a charity’s whole online presence from one place.',
+    role: 'European charity organisation', status: null,
+    did: [
+      'Agents that manage the organisation’s social profiles, website and CMS',
+      'The agents write the content and create the images themselves, then schedule when each post goes out',
+      'The team stays in charge: they decide what gets built and published',
+    ],
+    stack: ['Hermes agents'],
+    url: null, embed: false, recording: null, poster: 'media/projects/assistants/poster.svg',
+  },
+  {
     slug: 'mindnest', name: 'MindNest',
     summary: 'A calm mind for ambitious people: short, practical notes for people who overthink or run close to empty.',
     role: 'Head of Engineering', status: 'Mar 2025 – Jul 2026',

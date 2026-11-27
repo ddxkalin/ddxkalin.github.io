@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 576" font-family="Menlo, Consolas, monospace">
+  <rect width="1280" height="576" fill="#1a1530"/>
+  <g stroke="#2a2348" stroke-width="1">
+    <path d="M0 48H1280M0 96H1280M0 144H1280M0 192H1280M0 240H1280M0 288H1280M0 336H1280M0 384H1280M0 432H1280M0 480H1280M0 528H1280"/>
+    <path d="M64 0V576M128 0V576M192 0V576M256 0V576M320 0V576M384 0V576M448 0V576M512 0V576M576 0V576M640 0V576M704 0V576M768 0V576M832 0V576M896 0V576M960 0V576M1024 0V576M1088 0V576M1152 0V576M1216 0V576"/>
+  </g>
+  <text x="56" y="62" fill="#e9e4d6" font-size="30" font-weight="700">Personal Assistants · one place, whole presence</text>
+  <text x="56" y="92" fill="#b8a9e8" font-size="17">Hermes agents for a European charity organisation</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd34d"/></marker></defs>
+  <g font-size="17" fill="#e9e4d6">
+    <rect x="56" y="200" width="250" height="140" rx="6" fill="#2b2452" stroke="#8f7fe0" stroke-width="2"/>
+    <text x="74" y="234" font-weight="700" fill="#ffd34d">Charity team</text><text x="74" y="262">decides what gets</text><text x="74" y="286">built and published</text>
+    <rect x="430" y="170" width="320" height="200" rx="6" fill="#2b2452" stroke="#8f7fe0" stroke-width="2"/>
+    <text x="450" y="206" font-weight="700" fill="#ffd34d">Hermes agents</text><text x="450" y="236">write the posts</text><text x="450" y="262">create the images</text><text x="450" y="288">schedule each post</text><text x="450" y="314">keep the website current</text>
+    <rect x="880" y="130" width="344" height="80" rx="6" fill="#1d4a2e" stroke="#5fd38a" stroke-width="2"/><text x="900" y="178" font-weight="700" fill="#9df0b8">Social profiles</text>
+    <rect x="880" y="230" width="344" height="80" rx="6" fill="#1d4a2e" stroke="#5fd38a" stroke-width="2"/><text x="900" y="278" font-weight="700" fill="#9df0b8">Website and CMS</text>
+    <rect x="880" y="330" width="344" height="80" rx="6" fill="#1d4a2e" stroke="#5fd38a" stroke-width="2"/><text x="900" y="378" font-weight="700" fill="#9df0b8">Posting schedule</text>
+  </g>
+  <g stroke="#ffd34d" stroke-width="3" fill="none" marker-end="url(#a)">
+    <path d="M306 255H426"/><path d="M426 300H310"/>
+    <path d="M750 230L876 172"/><path d="M750 270H876"/><path d="M750 310L876 368"/>
+  </g>
+  <text x="322" y="246" fill="#b8a9e8" font-size="14">brief</text><text x="322" y="322" fill="#b8a9e8" font-size="14">review</text>
+  <text x="56" y="500" fill="#b8a9e8" font-size="16">Text and images produced by the agents · the team stays in charge</text>
+</svg>
