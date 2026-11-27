@@ -265,7 +265,7 @@ export const PROJECTS = [
   {
     slug: 'assistants', name: 'Personal Assistants',
     summary: 'AI personal assistants, built on Hermes agents, that run a charity’s whole online presence from one place.',
-    role: 'European charity organisation', status: null,
+    role: 'Built at ApplauseLab', status: 'For a European charity organisation',
     did: [
       'Agents that manage the organisation’s social profiles, website and CMS',
       'The agents write the content and create the images themselves, then schedule when each post goes out',
