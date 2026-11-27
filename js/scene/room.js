@@ -227,8 +227,8 @@ export function buildRoom(scene, { flat, reduce = false }) {
     cyl(b, 0.27, len * 0.45, paperMat, 0, len * 0.28, 0);
     cyl(b, 0.28, 0.12, 0x2b2622, 0, len * 0.5, 0);                                   // burnt end
   });
-  // a lit cigarette resting on a notch, ember outside the bowl
-  const lit = new THREE.Group(); lit.position.set(3.6, 1.95, 0.4); lit.rotation.set(0, -0.15, Math.PI / 2 + 0.1); tray.add(lit);
+  // a lit cigarette resting in a notch: filter over the rim, burning end over the bowl
+  const lit = new THREE.Group(); lit.position.set(3.6, 1.95, 0.4); lit.rotation.set(0, -0.15, -Math.PI / 2 + 0.1); tray.add(lit);
   cyl(lit, 0.27, 1.4, filterMat, 0, 1.6, 0);
   cyl(lit, 0.27, 2.6, paperMat, 0, -0.4, 0);
   cyl(lit, 0.27, 0.5, 0x8e8a84, 0, -1.95, 0);                                      // ash
