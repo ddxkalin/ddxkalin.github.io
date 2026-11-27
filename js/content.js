@@ -18,7 +18,7 @@ export const PROFILE = {
   github: 'https://github.com/ddxkalin',
   linkedin: 'https://www.linkedin.com/in/kalinstoev9316/',
   email: 'kstoev9316@gmail.com',
-  cv: null,                      // e.g. 'media/cv.pdf'
+  cv: 'media/Kalin_Stoev_CV.pdf',
 };
 
 // id = the part in the 3D machine, slug = the address (#/slug)
@@ -249,7 +249,7 @@ export const PROJECTS = [
   {
     slug: 'hamal', name: 'Hamal',
     summary: 'A local agentic harness for coding agents: durable runs, typed capabilities and explicit safety boundaries.',
-    role: 'ApplauseLab', status: 'Experimental private preview',
+    role: 'Built at ApplauseLab', status: 'Experimental private preview',
     about: 'Most coding agents look simple while they are still a prompt box. Hamal makes the hard part explicit: which project the model may touch, whether it was trusted, what needs a confirmation, and what happens when a run is interrupted. The model proposes actions; the harness decides how they become local repository work.',
     did: [
       'Project trust and boundaries that every tool call is checked against',
