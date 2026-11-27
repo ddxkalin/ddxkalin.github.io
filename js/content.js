@@ -60,7 +60,7 @@ export const SECTIONS = [
         ['DIMM 2 · Models I work with', 'APIs: Anthropic, OpenAI, Amazon Bedrock · Open-weight SLMs and LLMs: GLM, Kimi, DeepSeek, Mistral, HY4'],
         ['DIMM 2a · Model engineering', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
         ['DIMM 2b · Retrieval & documents', 'RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos'],
-        ['DIMM 3 · Back end', 'Python, FastAPI, Pydantic, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
+        ['DIMM 3 · Back end', 'Python, FastAPI, Pydantic, Temporal workflows (Python SDK), Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
         ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, Angular, DevExpress, terminal UIs (TUIs)'],
         ['Expansion slot · Mobile', 'iOS and Android apps with React Native'],
         ['POST · Testing', 'Jest, Playwright, pytest'],
