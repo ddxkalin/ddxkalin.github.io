@@ -84,7 +84,7 @@ export const SECTIONS = [
         { role: 'Co-Founder & Head of Engineering', org: 'xHeal.ai', now: true, dates: 'Jun 2025 – now', place: 'Miami · remote',
           note: 'Designed and built xHeal from the ground up: AI-powered wellness, live in the US and EU.' },
         { role: 'Co-Founder & Head of Engineering', org: 'ApplauseLab', now: true, dates: 'Jan 2025 – now', place: 'Varna · remote',
-          note: 'Lead engineering of Atelier, AgentPacks, integrations, evaluation systems and security.' },
+          note: 'Lead engineering of Atelier (app.atlr.ai), the AI operating system we build AI-native companies on, plus AgentPacks, integrations, evaluation systems and security.' },
         { role: 'Founder & CEO', org: 'BrainTech', now: true, dates: 'Sep 2022 – now', place: 'Sofia · remote',
           note: 'Boutique consultancy: AI-native applications, custom agent workflows, enterprise integrations.' },
         { role: 'Head of Engineering', org: 'MindNest', dates: 'Mar 2025 – Jul 2026', place: 'Varna · remote',
@@ -260,7 +260,7 @@ export const PROJECTS = [
     role: 'Co-Founder & Head of Engineering', status: 'Operating with clients',
     about: 'ApplauseLab takes repeatable work off a team’s desk and turns it into supervised AI workflows. The client sets the rules and approval points; the workflow prepares, checks and follows through. Work starts with one workflow, a definition workshop and a proposal, then moves into production step by step.',
     did: [
-      'Lead engineering of Atelier, the governed workspace the workflows run on',
+      'Lead engineering of Atelier (app.atlr.ai), the AI operating system ApplauseLab builds AI-native companies on: governed agents with receipts and approvals, one data spine, CRM/ERP modules, and deployment as SaaS or in the customer’s own cloud (see the Atelier project)',
       'AgentPacks: packaged agents and skills for recurring business work',
       'Integrations with the tools clients already use',
       'Evaluation systems and security for agents in production',
@@ -268,6 +268,25 @@ export const PROJECTS = [
     stack: ['TypeScript', 'Effect', 'Anthropic', 'OpenAI', 'AWS'],
     url: 'https://applauselab.ai', embed: true, embedOrigins: ['https://ddxkalin.github.io'],   // set in its CloudFront headers policy
     recording: 'media/projects/applauselab/recording.mp4', poster: 'media/projects/applauselab/poster.jpg',
+  },
+  {
+    slug: 'atelier', name: 'Atelier',
+    summary: 'The AI operating system for an organisation: website, CRM, ERP, AI agents and workflow automation on one governed data spine.',
+    role: 'Built at ApplauseLab', status: 'app.atlr.ai',
+    about: 'Instead of eight tools that each trap context, a company runs on one versioned, permissioned workspace it owns, hosted or in its own cloud. Describe an app and it gets built on live data; docs are multiplayer, with agent sessions anchored inline.',
+    did: [
+      'AI agents as durable workers with versioned definitions, given authority per run, never standing',
+      'Every agent action leaves a receipt, and revoking access removes an agent’s presence instantly',
+      'Human-in-the-loop approvals: internal writes run freely, anything external waits for a yes',
+      'One data spine where every read and write is receipted',
+      'CRM, ERP, websites and customer portals, generated apps bound to live data, and multiplayer docs',
+      'Enterprise integrations through connectors and webhooks, plus Voice AI',
+      'Runs as SaaS or inside a customer’s own infrastructure, with Claude, ChatGPT, Gemini or local models',
+      'Ready-made accelerators (websites, portals, CRM, ERP, voice and sales assistants, knowledge bases), built from Atelier’s own components',
+    ],
+    stack: ['TypeScript', 'Effect', 'Anthropic', 'OpenAI', 'AWS'],
+    url: 'https://app.atlr.ai/', embed: false,      // sends frame-ancestors 'self', so it can't be embedded
+    recording: null, poster: 'media/projects/atelier/poster.svg',
   },
   {
     slug: 'hamal', name: 'Hamal',

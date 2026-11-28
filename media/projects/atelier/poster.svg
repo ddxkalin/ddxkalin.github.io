@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 576" font-family="Menlo, Consolas, monospace">
+  <rect width="1280" height="576" fill="#050806"/>
+  <rect width="1280" height="576" fill="url(#g)"/>
+  <defs>
+    <radialGradient id="g" cx="0.8" cy="0" r="0.9"><stop offset="0" stop-color="#0b3d1c" stop-opacity=".8"/><stop offset="1" stop-color="#050806" stop-opacity="0"/></radialGradient>
+  </defs>
+  <text x="56" y="72" fill="#f2f2f2" font-size="40" font-weight="700">ATELIER<tspan fill="#22ff66">_</tspan></text>
+  <text x="56" y="104" fill="#9fb5a6" font-size="18">The AI operating system for your organisation · app.atlr.ai</text>
+  <g font-size="17">
+    <g transform="translate(56,140)">
+      <rect width="278" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">AI Workforce</text><text x="18" y="58" fill="#8aa293" font-size="14">digital employees</text></g>
+    <g transform="translate(350,140)">
+      <rect width="278" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">AI Agents</text><text x="18" y="58" fill="#8aa293" font-size="14">governed, receipted</text></g>
+    <g transform="translate(644,140)">
+      <rect width="278" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">Workflow Automation</text><text x="18" y="58" fill="#8aa293" font-size="14">human-in-the-loop</text></g>
+    <g transform="translate(938,140)">
+      <rect width="286" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">Website &amp; Portal</text><text x="18" y="58" fill="#8aa293" font-size="14">customer-facing surfaces</text></g>
+    <g transform="translate(56,234)">
+      <rect width="278" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">CRM</text><text x="18" y="58" fill="#8aa293" font-size="14">AI-native, on your records</text></g>
+    <g transform="translate(350,234)">
+      <rect width="278" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">ERP</text><text x="18" y="58" fill="#8aa293" font-size="14">finance &amp; operations</text></g>
+    <g transform="translate(644,234)">
+      <rect width="278" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">Integrations</text><text x="18" y="58" fill="#8aa293" font-size="14">connectors &amp; webhooks</text></g>
+    <g transform="translate(938,234)">
+      <rect width="286" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">Voice AI</text><text x="18" y="58" fill="#8aa293" font-size="14">assistants that answer</text></g>
+    <g transform="translate(56,328)">
+      <rect width="572" height="78" fill="#0d140f" stroke="#1f3a28"/><path d="M0 0h10M0 0v10" stroke="#22ff66" stroke-width="3"/>
+      <text x="18" y="34" fill="#f2f2f2" font-weight="700">Security by design</text><text x="18" y="58" fill="#8aa293" font-size="14">grants per run, receipts, audit, approvals</text></g>
+    <g transform="translate(644,328)">
+      <rect width="580" height="78" fill="#0b2614" stroke="#22ff66"/>
+      <text x="18" y="34" fill="#22ff66" font-weight="700">One data spine</text><text x="18" y="58" fill="#9fdcb3" font-size="14">everything joins everything · every read and write receipted</text></g>
+  </g>
+  <text x="56" y="460" fill="#9fb5a6" font-size="16">One versioned, permissioned workspace you own · hosted, or in your own cloud</text>
+  <text x="56" y="488" fill="#9fb5a6" font-size="16">Describe an app, watch it get built on live data</text>
+</svg>
