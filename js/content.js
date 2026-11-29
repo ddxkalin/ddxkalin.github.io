@@ -18,6 +18,7 @@ export const PROFILE = {
   github: 'https://github.com/ddxkalin',
   linkedin: 'https://www.linkedin.com/in/kalinstoev9316/',
   email: 'kstoev9316@gmail.com',
+  phone: '+359 882 289 991',
   cv: 'media/Kalin_Stoev_CV.pdf',
 };
 
@@ -215,6 +216,7 @@ export const SECTIONS = [
         ['GitHub', 'github.com/ddxkalin', PROFILE.github],
         ['LinkedIn', 'in/kalinstoev9316', PROFILE.linkedin],
         ['Email', PROFILE.email, PROFILE.email && `mailto:${PROFILE.email}`],
+        ['Phone', PROFILE.phone, PROFILE.phone && `tel:${PROFILE.phone.replace(/\s/g, '')}`],
       ] },
     ],
   },
