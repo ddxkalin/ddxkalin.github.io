@@ -61,7 +61,7 @@ export const SECTIONS = [
         ['DIMM 2a · Model engineering', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
         ['DIMM 2b · Retrieval & documents', 'RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos'],
         ['DIMM 3 · Back end', 'Python, FastAPI, Pydantic, Temporal workflows, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
-        ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, Angular, DevExpress, terminal UIs (TUIs), Remotion (programmatic video in React)'],
+        ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, TanStack (Query, Router, Table, Virtual), Zustand, Angular, DevExpress, terminal UIs (TUIs), Remotion (programmatic video in React)'],
         ['DIMM 4b · Vercel stack', 'Vercel (hosting and deployments), Vercel AI SDK, UI SDK (agent-ready UI behaviors), json-render (generative UI from JSON specs)'],
         ['Expansion slot · Mobile', 'iOS and Android apps with React Native; author of react-native-apple-sleep-chart on npm'],
         ['POST · Testing', 'Jest, Playwright, pytest'],
