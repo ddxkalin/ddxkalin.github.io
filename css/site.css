@@ -207,4 +207,50 @@ html.flat, html.flat body { height: auto; }
 @media (max-width: 600px) { .flat .menu { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .flat .screen { font-size: 19px; } }
 
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+/* ---------- Floppy, the tour guide (js/screen.js) ---------- */
+.guide { position: absolute; right: 18px; bottom: 34px; z-index: 3; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+.guide[hidden] { display: none; }
+.guide > * { pointer-events: auto; }
+.guide-buddy { width: 70px; height: 64px; padding: 0; background: none; border: 0; cursor: pointer; filter: drop-shadow(2px 3px 0 rgba(0,0,0,.45)); animation: guide-bob 3.2s ease-in-out infinite; }
+.guide-buddy svg { width: 100%; height: 100%; display: block; }
+.guide-buddy svg * { transform-box: fill-box; }
+.guide-buddy .eyes { transform-origin: center; animation: guide-blink 4.6s infinite; }
+.guide-buddy .pupils { transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform .12s ease-out; }
+.guide-buddy .pennant { transform-origin: 0 50%; animation: guide-flag 1.6s ease-in-out infinite; }
+.guide-buddy .think { fill: #ffff55; opacity: 0; transition: opacity .15s; }
+.guide-buddy .think circle { animation: guide-dot 0.9s infinite; }
+.guide-buddy .think circle:nth-child(2) { animation-delay: .15s; } .guide-buddy .think circle:nth-child(3) { animation-delay: .3s; }
+.guide.thinking .think { opacity: 1; }
+.guide.thinking .pupils { transform: translate(2px, -3.2px); }
+.guide.thinking .brows { transform: translateY(-1.5px); }
+.guide.wiggle .guide-buddy svg { animation: guide-wiggle .6s ease-in-out; }
+.guide.thinking .guide-bubble p { color: #555; letter-spacing: .2em; }
+.guide-buddy:hover, .guide-buddy:focus-visible { outline: 2px dashed var(--bios-hi); outline-offset: 2px; }
+.guide-bubble {
+  position: relative; width: 300px; margin-bottom: 30px; background: #ffffe1; color: #000;
+  border: 2px solid #000; box-shadow: 3px 3px 0 rgba(0,0,0,.4); font-family: var(--body); font-size: 15px; line-height: 1.35;
+}
+.guide-bubble[hidden] { display: none; }
+.guide-bubble::after { content: ""; position: absolute; right: -12px; bottom: 14px; border: 6px solid transparent; border-left: 8px solid #000; }
+.guide-head { display: flex; justify-content: space-between; align-items: center; background: var(--win-navy); color: #fff; padding: 1px 2px 1px 8px; font-weight: 600; font-size: 13px; }
+.guide-head button { width: 18px; height: 16px; padding: 0; line-height: 12px; background: var(--win); color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; font: 700 13px/1 var(--body); }
+.screen .guide-bubble p { margin: 8px 10px; }
+.guide-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 0 10px 10px; }
+.screen .gbtn { background: var(--win); color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; padding: 2px 10px; font: 600 13px/1.3 var(--body); text-decoration: none; cursor: pointer; }
+.screen .gbtn:active { border-color: #404040 #fff #fff #404040; }
+.screen .gbtn:focus-visible, .guide-head button:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+@keyframes guide-bob { 50% { transform: translateY(-3px) rotate(-2deg); } }
+@keyframes guide-flag { 50% { transform: skewY(8deg) scaleX(.85); } }
+@keyframes guide-dot { 50% { transform: translateY(-2px); } }
+@keyframes guide-wiggle { 20% { transform: rotate(-9deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } 100% { transform: none; } }
+@keyframes guide-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.screen.is-proj .guide { bottom: 12px; right: 12px; }
+.screen.crt .guide { bottom: 46px; right: 16px; }
+.screen.crt .guide-buddy { width: 84px; height: 77px; }
+.screen.crt .guide-bubble { width: 340px; font-size: 18px; }
+.screen.crt .guide-head { font-size: 15px; }
+.screen.crt .gbtn { font-size: 15px; }
+.flat .guide { position: fixed; right: 10px; bottom: 10px; }
+.flat .guide-bubble { width: min(260px, calc(100vw - 120px)); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .cursor, .guide-buddy, .guide-buddy * { animation: none !important; } }

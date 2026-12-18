@@ -8,6 +8,7 @@
  *   { list: [[left, right, href?], …] }   two-column rows, optional link
  *   { projects: true }            the project folder list
  *   { download: 'cv' }            CV download button (uses PROFILE.cv)
+ * guide: what Floppy, the on-screen tour guide, says about the section.
  * A value of null renders as "to be added".
  */
 
@@ -23,10 +24,18 @@ export const PROFILE = {
   cv: 'media/Kalin_Stoev_CV.pdf',
 };
 
+// Floppy, the on-screen tour guide: what it says outside the sections.
+export const GUIDE = {
+  menu: 'Hi, I\'m Floppy! Each item on this menu is a part inside the PC. Want me to walk you through them one by one?',
+  boot: 'Booting up. Give me a second…',
+  project: 'This is one project from the hard drive. Use ◂ ▸ to flip through the others, or × to go back to the folder list.',
+};
+
 // id = the part in the 3D machine, slug = the address (#/slug)
 export const SECTIONS = [
   {
     id: 'cpu', slug: 'about', part: 'CPU', title: 'About',
+    guide: 'The CPU is the brain, so this is the short version of who Kalin is, where he works from and what he is building.',
     heading: 'Who is running this machine',
     blocks: [
       { p: 'This machine is run by Kalin Stoev: start-up mind, founder ambition, too much coffee. Its main job is to find work people repeat every day and turn it into one-click automations that AI runs and humans approve. Uptime since the first start-up.' },
@@ -35,6 +44,7 @@ export const SECTIONS = [
   },
   {
     id: 'gpu', slug: 'now', part: 'Video card', title: 'Now',
+    guide: 'The video card shows what is on screen right now: xHeal, ApplauseLab and the latest products he has shipped.',
     heading: 'On screen right now',
     blocks: [
       { h: 'xHeal' },
@@ -51,6 +61,7 @@ export const SECTIONS = [
   },
   {
     id: 'hdd', slug: 'projects', part: 'Hard drive', title: 'Projects',
+    guide: 'The hard drive holds every project. Open a folder to see the product, what Kalin built and the stack behind it.',
     heading: 'C:\\PROJECTS> dir',
     blocks: [
       { projects: true },
@@ -59,6 +70,7 @@ export const SECTIONS = [
   },
   {
     id: 'ram', slug: 'skills', part: 'Memory', title: 'Skills',
+    guide: 'Memory is what is loaded right now: agents, models, back end, front end, cloud and leadership, one module per area.',
     heading: 'What is loaded right now',
     blocks: [
       { stack: [
@@ -85,6 +97,7 @@ export const SECTIONS = [
   },
   {
     id: 'bios', slug: 'experience', part: 'BIOS + clock battery', title: 'Experience',
+    guide: 'The BIOS remembers everything since power-on, so this is the work history, newest job first.',
     heading: 'What the machine remembers',
     blocks: [
       { jobs: [
@@ -113,6 +126,7 @@ export const SECTIONS = [
   },
   {
     id: 'board', slug: 'education', part: 'Motherboard', title: 'Education',
+    guide: 'The motherboard is what everything plugs into: his degree, certificates and the Anthropic courses, each with a verify link.',
     heading: 'What everything is plugged into',
     blocks: [
       { jobs: [
@@ -158,6 +172,7 @@ export const SECTIONS = [
   },
   {
     id: 'chipset', slug: 'how-i-work', part: 'Chipset', title: 'How I work',
+    guide: 'The chipset connects the parts, so this is how Kalin runs a project: start with one workflow, pilot it, then grow it.',
     heading: 'How the parts talk to each other',
     blocks: [
       { p: 'Start with one valuable workflow. Build a supervised pilot, validate it with the people who know the work, then move it into production step by step.' },
@@ -170,6 +185,7 @@ export const SECTIONS = [
   },
   {
     id: 'psu', slug: 'what-drives-me', part: 'Power supply', title: 'What drives me',
+    guide: 'The power supply: what keeps him going, on three voltage rails.',
     heading: 'Where the power comes from',
     blocks: [
       { list: [
@@ -181,6 +197,7 @@ export const SECTIONS = [
   },
   {
     id: 'cdrom', slug: 'interests', part: 'CD-ROM', title: 'Interests',
+    guide: 'The CD-ROM tray holds the things he plays on repeat away from the keyboard.',
     heading: 'What is in the tray',
     blocks: [
       { list: [
@@ -193,6 +210,7 @@ export const SECTIONS = [
   },
   {
     id: 'sound', slug: 'recommendations', part: 'Sound card', title: 'Recommendations',
+    guide: 'The sound card plays what other people say: recommendations from people who worked with and for Kalin.',
     heading: 'What other people say',
     blocks: [
       { quotes: [
@@ -215,6 +233,7 @@ export const SECTIONS = [
   },
   {
     id: 'modem', slug: 'contact', part: 'Modem', title: 'Contact',
+    guide: 'The modem dials out. GitHub, LinkedIn, DEV, email and phone are all here.',
     heading: 'ATDT KALIN',
     blocks: [
       { p: 'CONNECT 56000' },
@@ -229,6 +248,7 @@ export const SECTIONS = [
   },
   {
     id: 'floppy', slug: 'cv', part: 'Floppy drive', title: 'CV',
+    guide: 'The floppy drive: take the CV with you as a PDF. That is the end of the tour!',
     heading: 'A:\\> dir',
     blocks: [
       { list: [['CV.PDF', '1 file']] },
