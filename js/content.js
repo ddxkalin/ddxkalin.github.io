@@ -17,6 +17,7 @@ export const PROFILE = {
   city: 'Balchik, Bulgaria / Bangkok, Thailand',
   github: 'https://github.com/ddxkalin',
   linkedin: 'https://www.linkedin.com/in/kalinstoev9316/',
+  devto: 'https://dev.to/ddxkalin',
   email: 'kstoev9316@gmail.com',
   phone: '+359 882 289 991',
   cv: 'media/Kalin_Stoev_CV.pdf',
@@ -40,6 +41,11 @@ export const SECTIONS = [
       { p: 'An AI-powered health app that makes health understandable before it becomes critical, so people act early instead of reacting late. Live on the App Store in the US and EU.' },
       { h: 'ApplauseLab' },
       { p: 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security.' },
+      { h: 'Latest products' },
+      { list: [
+        ['Show-Off', 'App tours for React Native and Expo ↗', 'https://showoff.applauselab.ai'],
+        ['worktreeTrim', 'Git worktree resource monitor ↗', 'https://github.com/ddxkalin/worktreeTrim'],
+      ] },
       { dl: [['Focus', 'Agentic AI, system architecture']] },
     ],
   },
@@ -215,6 +221,7 @@ export const SECTIONS = [
       { list: [
         ['GitHub', 'github.com/ddxkalin', PROFILE.github],
         ['LinkedIn', 'in/kalinstoev9316', PROFILE.linkedin],
+        ['DEV Community', 'dev.to/ddxkalin', PROFILE.devto],
         ['Email', PROFILE.email, PROFILE.email && `mailto:${PROFILE.email}`],
         ['Phone', PROFILE.phone, PROFILE.phone && `tel:${PROFILE.phone.replace(/\s/g, '')}`],
       ] },
@@ -240,6 +247,23 @@ export const SECTIONS = [
  * embedOrigins: where the site allows framing; anywhere else (e.g. a local preview) the recording plays instead.
  */
 export const PROJECTS = [
+  {
+    slug: 'show-off', name: 'Show-Off',
+    summary: 'An open-source library for guided onboarding tours in React Native and Expo apps.',
+    role: 'Built at ApplauseLab', status: 'Open source · MIT · published on npm',
+    about: 'Guide users across screens, modals and bottom sheets. A tour can highlight a control, wait for the user to tap it and save progress so they can pick up where they left off.',
+    stack: ['React Native', 'Expo', 'TypeScript'],
+    url: 'https://showoff.applauselab.ai', urlLabel: 'Visit Show-Off',
+    links: [['View on npm', 'https://www.npmjs.com/package/@applauselab/show-off']],
+    install: 'npm install @applauselab/show-off',
+  },
+  {
+    slug: 'worktreetrim', name: 'worktreeTrim',
+    summary: 'A desktop app and terminal tool that show what each Git worktree is running.',
+    about: 'See which checkout owns a process, a listening port or a Docker Compose service. Compare resource usage across worktrees and review what will stop before you clean up.',
+    stack: ['Rust', 'Ratatui', 'GPUI'],
+    url: 'https://github.com/ddxkalin/worktreeTrim', urlLabel: 'View on GitHub',
+  },
   {
     slug: 'xheal', name: 'xHeal',
     summary: 'A personal health companion that makes health understandable before it becomes critical.',
