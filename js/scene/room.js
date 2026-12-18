@@ -258,46 +258,65 @@ export function buildRoom(scene, { flat, reduce = false }) {
   };
   placeSmoke(1800);
 
-  /* --------------------------------- transparent "jellyfish" speaker set */
-  // Clear polycarbonate look: glass shells with the drivers and ribs visible inside. No logo.
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, transmission: 0.92, thickness: 1.2, roughness: 0.06, ior: 1.45,
-    metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, side: THREE.DoubleSide,
-  });
-  const driver = std({ color: 0x15171a, roughness: 0.45 });
-  const chrome = std({ color: 0xc9ced2, metalness: 0.9, roughness: 0.25 });
-  const clear = m => { m.castShadow = false; return m; };
+  /* ------------------------------------- late-90s beige powered speakers */
+  // Tapered towers with an arched top, a grey cloth-mesh grille, an oval bass port and a flared
+  // control plinth (volume, bass, treble, power LED, headphone jack). A blank badge; no logo.
+  const plastic = std({ color: 0xdcd3ba, roughness: 0.55 });
+  const knobMat = std({ color: 0xe6dfca, roughness: 0.45 });
+  const mesh = paint(64, 64, (g, w, h) => {
+    g.fillStyle = '#b9b9b3'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(40,40,40,.28)';
+    for (let y = 2; y < h; y += 8) for (let x = 2 + ((y / 8) % 2) * 4; x < w; x += 8) g.fillRect(x, y, 3, 3);
+  }, { repeat: [1.6, 1.6] });                    // ExtrudeGeometry UVs are in world units
+  const grilleMat = std({ map: mesh, roughness: 0.95 });
 
-  // subwoofer: a clear dome on a ring, ribs and a down-firing woofer inside, faint light at the base
-  const sub = new THREE.Group(); sub.position.set(-38, 0, 2); room.add(sub);
-  const dome = clear(add(sub, new THREE.SphereGeometry(7, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.62), glass, 0, 4.2, 0));
-  dome.scale.set(1, 1.35, 1);
-  clear(add(sub, new THREE.CylinderGeometry(6.6, 7.2, 1.4, 40), glass, 0, 0.7, 0));
-  for (let i = 0; i < 8; i++) {                                                     // inner ribs
-    const r = box(sub, 0.25, 7.5, 3.2, std({ color: 0xd6dce0, transparent: true, opacity: 0.35 }), 0, 6, 0);
-    r.rotation.y = i / 8 * Math.PI; r.castShadow = false;
-  }
-  cyl(sub, 4, 1.6, driver, 0, 2.2, 0);                                              // woofer
-  cyl(sub, 1.4, 0.4, chrome, 0, 3.1, 0);
-  add(sub, new THREE.TorusGeometry(6.4, 0.18, 8, 48), glow(0x8fb8ff, 1.6), 0, 1.45, 0).rotation.x = Math.PI / 2;
+  // front outline: wider at the base, arched at the top
+  const outlineShape = (hw0, hw1, y0, shoulder, peak) => {
+    const s = new THREE.Shape();
+    s.moveTo(-hw0, y0); s.lineTo(hw0, y0); s.lineTo(hw1, shoulder);
+    s.quadraticCurveTo(0, peak, -hw1, shoulder); s.closePath();
+    return s;
+  };
+  const bodyGeo = new THREE.ExtrudeGeometry(outlineShape(4, 3.3, 0, 15, 19.5),
+    { depth: 7.4, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 3, curveSegments: 24 });
+  bodyGeo.translate(0, 0, -3.7);
+  const grilleShape = outlineShape(3.6, 2.95, 3.6, 14.8, 18.9);
+  const port = new THREE.Path(); port.absellipse(0, 6, 1.15, 1.75, 0, Math.PI * 2, false, 0);
+  grilleShape.holes.push(port);
+  const grilleGeo = new THREE.ExtrudeGeometry(grilleShape, { depth: 0.25, bevelEnabled: false, curveSegments: 24 });
+  // plinth: side profile with a sloped control face, extruded across the width
+  const prof = new THREE.Shape();
+  prof.moveTo(-4.4, 0); prof.lineTo(5.4, 0); prof.lineTo(4.5, 3.4); prof.lineTo(-4.4, 3.4); prof.closePath();
+  const plinthGeo = new THREE.ExtrudeGeometry(prof, { depth: 9.6, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 2 });
+  plinthGeo.rotateY(-Math.PI / 2); plinthGeo.translate(4.8, 0, 0);
+  const tilt = Math.atan2(0.9, 3.4);             // slope of the control face
 
-  // satellites: tall clear tubes with a column of small drivers, on clear stands
-  function satellite(x, z, rotY) {
-    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; room.add(g);
-    clear(cyl(g, 2.6, 0.5, glass, 0, 0.25, 0));                                     // stand foot
-    clear(add(g, new THREE.CylinderGeometry(0.25, 0.25, 3, 10), glass, 0, 2, -0.6)).rotation.x = 0.35;
-    clear(add(g, new THREE.CapsuleGeometry(1.5, 15, 8, 24), glass, 0, 11.5, 0));
-    for (let i = 0; i < 4; i++) {
-      const d = cyl(g, 1.1, 0.5, driver, 0, 6 + i * 3.4, 0.55); d.rotation.x = Math.PI / 2;
-      cyl(g, 0.4, 0.55, chrome, 0, 6 + i * 3.4, 0.6).rotation.x = Math.PI / 2;
-    }
+  function speaker(x, z, rotY) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; g.scale.setScalar(0.82); room.add(g);
+    add(g, bodyGeo, plastic, 0, 0, 0);
+    add(g, plinthGeo, plastic, 0, 0, 0);
+    add(g, grilleGeo, grilleMat, 0, 0, 3.95).castShadow = false;
+    // bass port: a beige surround through the grille, shaded inside
+    const ring = add(g, new THREE.TorusGeometry(1.25, 0.3, 10, 32), plastic, 0, 6, 4.2); ring.scale.set(1, 1.5, 1);
+    add(g, new THREE.CircleGeometry(1.15, 28), std({ color: 0x6f6957 }), 0, 6, 4.08).scale.set(1, 1.52, 1);
+    box(g, 2.2, 0.45, 0.12, 0x1d1d1f, 0, 16.6, 4.27).castShadow = false;            // blank badge
+    // controls on the sloped face
+    const onFace = (px, py, out) => [px, py + Math.sin(tilt) * out, 5.4 - 0.9 * (py / 3.4) + Math.cos(tilt) * out];
+    const knob = px => {
+      const k = cyl(g, 0.55, 0.8, knobMat, ...onFace(px, 1.9, 0.65)); k.rotation.x = Math.PI / 2 - tilt;
+    };
+    [-3.4, -1.9, 1.8].forEach(knob);                                                    // volume, bass, treble
+    add(g, new THREE.SphereGeometry(0.17, 10, 8), glow(0x3ddc68, 1.6), ...onFace(-0.05, 2.1, 0.3)).castShadow = false;
+    const jack = cyl(g, 0.5, 0.2, 0x2b2b2b, ...onFace(3.6, 1.9, 0.3)); jack.rotation.x = Math.PI / 2 - tilt;
+    const hole = cyl(g, 0.2, 0.22, 0x050505, ...onFace(3.6, 1.9, 0.34)); hole.rotation.x = Math.PI / 2 - tilt;
     return g;
   }
-  if (!flat) {
-    satellite(27, -2, 0.25);
-    satellite(74, -6, -0.1);
-    tube(room, [[27, 0.3, -2], [30, 0.4, -20], [10, 0.4, -34], [-30, 0.4, -12], [-36, 0.4, -3]], 0.18, 0x2a2d30);
-    tube(room, [[74, 0.3, -6], [72, 0.4, -24], [40, 0.4, -36], [-20, 0.4, -36], [-38, 0.4, -4]], 0.18, 0x2a2d30);
+  if (flat) speaker(-37, 1, 0.35);               // narrow layout: one speaker left of the PC
+  else {
+    speaker(27.3, -2.5, 0.3);
+    speaker(74.5, -6.5, -0.2);
+    tube(room, [[27, 0.3, -5], [28, 0.4, -14], [20, 0.4, -23], [9, 0.6, -20.6]], 0.18, 0x2a2d30);            // into the PC
+    tube(room, [[74.5, 0.3, -9], [72, 0.4, -24], [48, 0.4, -32], [30, 0.4, -12], [27.5, 0.3, -5]], 0.18, 0x2a2d30);   // right to left
   }
 
   if (!flat) {

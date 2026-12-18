@@ -27,6 +27,7 @@ export function buildMachine(scene) {
   box(shell, 0.6, 0.6, 0.2, glow(0x3ddc68), -10.6, 6.5, 20.08);
   const hddLed = box(shell, 0.6, 0.6, 0.2, glow(0xffb02e), -9.4, 6.5, 20.08);
   label(shell, 'KALIN STOEV · PERSONAL COMPUTER', 15, 1.1, -12.5, 8.6, 20.02, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
+  applauseSticker(shell, 13.75, 7.55, 20.03);
 
   /* motherboard → Education */
   const board = part('board', 0);
@@ -149,4 +150,48 @@ export function buildMachine(scene) {
   outline(cdrom);
 
   return { parts, shell, fan, hddLed };
+}
+
+// ApplauseLab's pixel-hand mark, one string per row: g = green, w = white, . = empty.
+const CLAP = [
+  '..........w...w.',
+  '..gg......w..w..',
+  'gg...gg.....w...',
+  'gg.gg.gg........',
+  '..g.gg.gg..g..ww',
+  'g.gg.gg.gg.gg...',
+  'gg.gg.gg.gg.gg..',
+  '..g.gg.gg.gg.gg.',
+  'g.gg.gg.ggggggg.',
+  'gg.gg.ggggggggg.',
+  '.gg.gg.gggggggg.',
+  '..gg.gggggggggg.',
+  '...gg.gggggggggg',
+  '....gg.ggggggggg',
+  '......g.gggggggg',
+  '..........gggggg',
+];
+
+/** A square vinyl sticker of the ApplauseLab mark on the front bezel (faces +z). */
+function applauseSticker(p, x, y, z) {
+  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#f2efe4'; g.beginPath(); g.roundRect(0, 0, S, S, 28); g.fill();      // white vinyl edge
+  g.fillStyle = '#050a05'; g.beginPath(); g.roundRect(10, 10, S - 20, S - 20, 20); g.fill();
+  const halo = g.createRadialGradient(S * 0.48, S * 0.58, 4, S * 0.48, S * 0.58, S * 0.5);
+  halo.addColorStop(0, 'rgba(118,255,106,.22)'); halo.addColorStop(1, 'rgba(118,255,106,0)');
+  g.fillStyle = halo; g.fillRect(10, 10, S - 20, S - 20);
+  const cell = 11, o = (S - cell * 16) / 2;
+  CLAP.forEach((row, r) => [...row].forEach((c, k) => {
+    if (c === '.') return;
+    g.fillStyle = c === 'w' ? '#ffffff' : '#76ff6a';
+    g.fillRect(o + k * cell, o + r * cell, cell - 0.5, cell - 0.5);
+  }));
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, transparent: true, alphaTest: 0.5 }));
+  m.position.set(x, y, z); m.rotation.z = -0.06; m.receiveShadow = true;
+  p.add(m);
+  return m;
 }
