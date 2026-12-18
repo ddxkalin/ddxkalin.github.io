@@ -322,18 +322,62 @@ export function buildRoom(scene, { flat, reduce = false }) {
   if (!flat) {
     // keyboard in front of the monitor
     const kb = new THREE.Group(); kb.position.set(50, 0, 15); kb.rotation.y = 0.15; room.add(kb);
-    const base = box(kb, 31, 1.8, 11.5, C.BEIGE, 0, 0.9, 0); base.rotation.x = -0.05;
+    const base = box(kb, 31, 1.8, 11.5, C.BEIGE, 0, 0.9, 0); base.rotation.x = 0.05;   // back edge higher
+    const keyY = z => 1.8 - 0.05 * z + 0.25;                                                    // sits slightly into the tilted base
+    // legends, back row first; '' = no key (spacebar gap). Row 2 col 5 (G) has been pulled off.
+    const LEGENDS = [
+      ['Esc', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '←', 'Ins', 'Del'],
+      ['Tab', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\', 'Hm', 'PgU'],
+      ['Caps', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", 'Ent', '', 'End', 'PgD'],
+      ['Shft', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', 'Shft', '', '↑', '', ''],
+      ['Ctrl', 'Win', 'Alt', 'Fn', '', '', '', '', '', '', '', 'Alt', 'Ctrl', '←', '↓', '→'],
+    ];
+    const WORN = new Set(['W', 'A', 'S', 'D', 'E', 'Ent', 'Shft', 'Ctrl', 'C', 'V', 'Esc', 'R']);   // most-pressed keys lose the most ink
+    const MISSING = [2, 5];
+    const keyX = (r, c) => -13 + c * 1.75 + (r % 2) * 0.4, rowZ = r => -3.5 + r * 1.85;
     const keyGeo = new THREE.BoxGeometry(1.5, 0.7, 1.5);
-    const keys = new THREE.InstancedMesh(keyGeo, std({ color: 0xece5cf }), 90);
+    const keys = new THREE.InstancedMesh(keyGeo, std({ color: 0xece5cf }), 80);
     keys.castShadow = true;
     const m4 = new THREE.Matrix4(); let k = 0;
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 16; c++) {
-      if (r === 4 && c > 3 && c < 11) continue;                                                  // spacebar gap
-      m4.makeTranslation(-13 + c * 1.75 + (r % 2) * 0.4, 2.05 + r * 0.06, 3.9 - r * 1.85);
-      keys.setMatrixAt(k++, m4);
-    }
+    const PX = 44, X0 = -14.2, X1 = 15.6;                                                       // legend canvas: px per unit, row extent
+    LEGENDS.forEach((row, r) => {
+      const z = rowZ(r), y = keyY(z);
+      const tex = paint(Math.round((X1 - X0) * PX), Math.round(1.5 * PX), (g, w, h) => {
+        g.fillStyle = '#4a463d'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        row.forEach((t, c) => {
+          if (!t || (r === MISSING[0] && c === MISSING[1])) return;
+          const cx = (keyX(r, c) - X0) * PX;
+          g.font = `600 ${t.length > 2 ? 13 : 22}px "IBM Plex Sans", Arial, sans-serif`;
+          g.fillText(t, cx, h * 0.48);
+          // wear: scratch the ink off, heavily on the keys everyone hammers
+          const n = WORN.has(t) ? 90 : 14;
+          g.save(); g.globalCompositeOperation = 'destination-out';
+          for (let i = 0; i < n; i++) {
+            const sx = cx + (rand() - 0.5) * 30, sy = h * 0.48 + (rand() - 0.5) * 26;
+            if (rand() < 0.75) { g.fillStyle = `rgba(0,0,0,${0.4 + rand() * 0.6})`; g.fillRect(sx, sy, 1 + rand() * 3, 1 + rand() * 3); }
+            else { g.strokeStyle = 'rgba(0,0,0,.9)'; g.lineWidth = 0.8 + rand(); g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + (rand() - 0.5) * 16, sy + (rand() - 0.5) * 6); g.stroke(); }
+          }
+          if (WORN.has(t)) { g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(cx, h * 0.5, 9, 8, 0, 0, 7); g.fill(); }   // fingertip-polished centre
+          g.restore();
+        });
+      });
+      const lg = add(kb, new THREE.PlaneGeometry(X1 - X0, 1.5),
+        std({ map: tex, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }),
+        (X0 + X1) / 2, y + 0.352, z);
+      lg.rotation.x = -Math.PI / 2; lg.castShadow = false;
+      row.forEach((t, c) => {
+        if (r === 4 && c > 3 && c < 11) return;                                                  // spacebar gap
+        if (r === MISSING[0] && c === MISSING[1]) return;
+        m4.makeTranslation(keyX(r, c), y, z); keys.setMatrixAt(k++, m4);
+      });
+    });
     keys.count = k; kb.add(keys);
-    box(kb, 11.5, 0.7, 1.5, 0xece5cf, -1.6, 2.05, -3.5);                                         // spacebar
+    box(kb, 11.5, 0.7, 1.5, 0xece5cf, -0.75, keyY(rowZ(4)), rowZ(4));                           // spacebar, front row
+    { // the missing key: a dark well with its bare cross-shaped stem
+      const x = keyX(...MISSING), z = rowZ(MISSING[0]), y = 1.8 - 0.05 * z;
+      box(kb, 1.4, 0.06, 1.4, 0x1c1b18, x, y + 0.02, z).castShadow = false;
+      box(kb, 0.5, 0.45, 0.14, 0xd9d2bd, x, y + 0.24, z); box(kb, 0.14, 0.45, 0.5, 0xd9d2bd, x, y + 0.24, z);
+    }
     tube(room, [[50, 1.2, 9.5], [49, 0.6, 4], [51, 0.5, -10], [53, 0.6, -22]], 0.3, 0xcfc6ad);
 
     // mouse on a pad

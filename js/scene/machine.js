@@ -28,6 +28,8 @@ export function buildMachine(scene) {
   const hddLed = box(shell, 0.6, 0.6, 0.2, glow(0xffb02e), -9.4, 6.5, 20.08);
   label(shell, 'KALIN STOEV · PERSONAL COMPUTER', 15, 1.1, -12.5, 8.6, 20.02, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
   applauseSticker(shell, 13.75, 7.55, 20.03);
+  dopeZooSticker(shell, 7.4, 7.3, 20.035);
+  raidSticker(shell, -15.6, 3.2, 20.03);
 
   /* motherboard → Education */
   const board = part('board', 0);
@@ -172,26 +174,81 @@ const CLAP = [
   '..........gggggg',
 ];
 
-/** A square vinyl sticker of the ApplauseLab mark on the front bezel (faces +z). */
-function applauseSticker(p, x, y, z) {
-  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S;
-  const g = cv.getContext('2d');
-  g.fillStyle = '#f2efe4'; g.beginPath(); g.roundRect(0, 0, S, S, 28); g.fill();      // white vinyl edge
-  g.fillStyle = '#050a05'; g.beginPath(); g.roundRect(10, 10, S - 20, S - 20, 20); g.fill();
-  const halo = g.createRadialGradient(S * 0.48, S * 0.58, 4, S * 0.48, S * 0.58, S * 0.5);
-  halo.addColorStop(0, 'rgba(118,255,106,.22)'); halo.addColorStop(1, 'rgba(118,255,106,0)');
-  g.fillStyle = halo; g.fillRect(10, 10, S - 20, S - 20);
-  const cell = 11, o = (S - cell * 16) / 2;
-  CLAP.forEach((row, r) => [...row].forEach((c, k) => {
-    if (c === '.') return;
-    g.fillStyle = c === 'w' ? '#ffffff' : '#76ff6a';
-    g.fillRect(o + k * cell, o + r * cell, cell - 0.5, cell - 0.5);
-  }));
+/** A vinyl decal drawn on a canvas, facing +z. draw(g, W, H) paints a W×H canvas; transparency is cut out. */
+function decal(p, w, h, x, y, z, rot, draw) {
+  const W = 256, H = Math.round(W * h / w), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  draw(cv.getContext('2d'), W, H);
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2),
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
     new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, transparent: true, alphaTest: 0.5 }));
-  m.position.set(x, y, z); m.rotation.z = -0.06; m.receiveShadow = true;
+  m.position.set(x, y, z); m.rotation.z = rot; m.receiveShadow = true;
   p.add(m);
   return m;
+}
+
+/** ApplauseLab's pixel-hand mark on a square sticker. */
+function applauseSticker(p, x, y, z) {
+  return decal(p, 4.2, 4.2, x, y, z, -0.06, (g, S) => {
+    g.fillStyle = '#f2efe4'; g.beginPath(); g.roundRect(0, 0, S, S, 28); g.fill();      // white vinyl edge
+    g.fillStyle = '#050a05'; g.beginPath(); g.roundRect(10, 10, S - 20, S - 20, 20); g.fill();
+    const halo = g.createRadialGradient(S * 0.48, S * 0.58, 4, S * 0.48, S * 0.58, S * 0.5);
+    halo.addColorStop(0, 'rgba(118,255,106,.22)'); halo.addColorStop(1, 'rgba(118,255,106,0)');
+    g.fillStyle = halo; g.fillRect(10, 10, S - 20, S - 20);
+    const cell = 11, o = (S - cell * 16) / 2;
+    CLAP.forEach((row, r) => [...row].forEach((c, k) => {
+      if (c === '.') return;
+      g.fillStyle = c === 'w' ? '#ffffff' : '#76ff6a';
+      g.fillRect(o + k * cell, o + r * cell, cell - 0.5, cell - 0.5);
+    }));
+  });
+}
+
+/** DopeZoo: round black sticker, white ring, holographic chrome lettering. */
+function dopeZooSticker(p, x, y, z) {
+  return decal(p, 4, 4, x, y, z, 0.12, (g, S) => {
+    const c = S / 2;
+    g.fillStyle = '#0c0c0e'; g.beginPath(); g.arc(c, c, c - 1, 0, 7); g.fill();
+    g.strokeStyle = '#f4f4f4'; g.lineWidth = 9; g.beginPath(); g.arc(c, c, c - 16, 0, 7); g.stroke();
+    const holo = g.createLinearGradient(40, 40, S - 40, S - 40);
+    ['#d9dde8', '#f2b8d8', '#b9e6f2', '#e9edf2', '#c8b8f0', '#f4e2b0', '#a9c6e8', '#e6e8ee'].forEach((col, i, a) => holo.addColorStop(i / (a.length - 1), col));
+    const font = 'italic 900 88px "Arial Rounded MT Bold", "Arial Black", "Helvetica Neue", sans-serif';
+    const word = (t, wx, wy, r) => {
+      g.save(); g.translate(wx, wy); g.rotate(r); g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineJoin = 'round'; g.strokeStyle = '#0c0c0e'; g.lineWidth = 16; g.strokeText(t, 0, 0);
+      g.fillStyle = holo; g.fillText(t, 0, 0);
+      g.strokeStyle = 'rgba(60,60,70,.55)'; g.lineWidth = 2; g.strokeText(t, 0, 0);
+      g.restore();
+    };
+    word('dope', c + 6, c - 34, -0.28);
+    word('zoo', c - 2, c + 46, -0.22);
+  });
+}
+
+/** An original gamer sticker: a red-rimmed shield with crossed axes. */
+function raidSticker(p, x, y, z) {
+  return decal(p, 3.4, 4, x, y, z, -0.1, (g, W, H) => {
+    const shield = inset => {
+      g.beginPath();
+      g.moveTo(inset, inset); g.lineTo(W - inset, inset); g.lineTo(W - inset, H * 0.55);
+      g.quadraticCurveTo(W - inset, H * 0.82, W / 2, H - inset);
+      g.quadraticCurveTo(inset, H * 0.82, inset, H * 0.55); g.closePath();
+    };
+    g.fillStyle = '#f2efe4'; shield(0); g.fill();                                        // vinyl edge
+    g.fillStyle = '#9e1b1b'; shield(8); g.fill();
+    g.fillStyle = '#1b0f0c'; shield(20); g.fill();
+    const axe = s => {                                                                   // handle + crescent blade
+      g.save(); g.translate(W / 2, H * 0.47); g.rotate(s * 0.72);
+      g.fillStyle = '#7a5230'; g.fillRect(-5, -88, 10, 176);
+      g.fillStyle = '#c9ccd0'; g.beginPath();
+      g.moveTo(4, -78); g.quadraticCurveTo(62, -96, 58, -40); g.quadraticCurveTo(40, -52, 4, -40); g.closePath(); g.fill();
+      g.restore();
+    };
+    axe(-1); axe(1);
+    g.fillStyle = '#e0b45a'; g.textAlign = 'center';
+    g.font = '700 30px Impact, "Arial Narrow Bold", "Arial Black", sans-serif';
+    g.fillText('RAID NIGHT', W / 2, H * 0.2);
+    g.font = '700 20px Impact, "Arial Narrow Bold", sans-serif'; g.fillStyle = '#c94a3a';
+    g.fillText('LVL 60 · NO AFK', W / 2, H * 0.8);
+  });
 }
