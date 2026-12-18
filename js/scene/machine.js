@@ -19,9 +19,16 @@ export function buildMachine(scene) {
   box(shell, 44, 0.5, 40, STEEL2, 0, 0.25, 0);
   box(shell, 44, 10.5, 0.4, STEEL, 0, 5.25, -19.8);
   box(shell, 44, 10.5, 2, BEIGE, 0, 5.25, 19);
-  box(shell, 14.5, 3.9, 0.2, BEIGE2, 13.75, 2.9, 20.05);      // CD tray face
-  box(shell, 11, 0.25, 0.1, 0x8e8469, 12.5, 2.2, 20.17);
-  box(shell, 1.4, 0.6, 0.15, 0x8e8469, 19.2, 1.7, 20.2);
+  box(shell, 14.5, 3.9, 0.2, BEIGE2, 13.75, 2.9, 20.05);      // CD drive face
+  box(shell, 1.4, 0.6, 0.15, 0x8e8469, 19.2, 1.7, 20.2);      // eject button
+  box(shell, 12.6, 1.1, 0.1, 0x0d0d0d, 13.75, 2.1, 20.16);    // open tray slot
+  { // the tray, half out, with a burned game CD in it
+    const trayMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2c, roughness: 0.6 });
+    box(shell, 12.4, 0.35, 8.6, trayMat, 13.75, 1.95, 24.3);
+    cyl(shell, 5.75, 0.08, 0x1b1b1d, 13.75, 2.15, 22.6);                               // recessed disc well
+    box(shell, 14.2, 1.3, 0.35, BEIGE2, 13.75, 2.1, 28.75);                            // tray front lip
+    gameDisc(shell, 13.75, 2.24, 22.6);
+  }
   cyl(shell, 1.1, 0.4, BEIGE2, -18.5, 6.5, 20.1).rotation.x = Math.PI / 2;   // power button
   box(shell, 3.4, 1.2, 0.3, BEIGE2, -14.2, 6.5, 20.1);                       // turbo button
   box(shell, 0.6, 0.6, 0.2, glow(0x3ddc68), -10.6, 6.5, 20.08);
@@ -204,25 +211,55 @@ function applauseSticker(p, x, y, z) {
   });
 }
 
-/** DopeZoo: round black sticker, white ring, holographic chrome lettering. */
+/** DopeZoo: the logo from the DopeZoo Instagram, cut out as a round sticker (media/img/dopezoo-sticker.png). */
 function dopeZooSticker(p, x, y, z) {
-  return decal(p, 4, 4, x, y, z, 0.12, (g, S) => {
-    const c = S / 2;
-    g.fillStyle = '#0c0c0e'; g.beginPath(); g.arc(c, c, c - 1, 0, 7); g.fill();
-    g.strokeStyle = '#f4f4f4'; g.lineWidth = 9; g.beginPath(); g.arc(c, c, c - 16, 0, 7); g.stroke();
-    const holo = g.createLinearGradient(40, 40, S - 40, S - 40);
-    ['#d9dde8', '#f2b8d8', '#b9e6f2', '#e9edf2', '#c8b8f0', '#f4e2b0', '#a9c6e8', '#e6e8ee'].forEach((col, i, a) => holo.addColorStop(i / (a.length - 1), col));
-    const font = 'italic 900 88px "Arial Rounded MT Bold", "Arial Black", "Helvetica Neue", sans-serif';
-    const word = (t, wx, wy, r) => {
-      g.save(); g.translate(wx, wy); g.rotate(r); g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.lineJoin = 'round'; g.strokeStyle = '#0c0c0e'; g.lineWidth = 16; g.strokeText(t, 0, 0);
-      g.fillStyle = holo; g.fillText(t, 0, 0);
-      g.strokeStyle = 'rgba(60,60,70,.55)'; g.lineWidth = 2; g.strokeText(t, 0, 0);
-      g.restore();
-    };
-    word('dope', c + 6, c - 34, -0.28);
-    word('zoo', c - 2, c + 46, -0.22);
+  const tex = new THREE.TextureLoader().load('media/img/dopezoo-sticker.png');
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 4),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, metalness: 0.1, transparent: true, alphaTest: 0.5 }));
+  m.position.set(x, y, z); m.rotation.z = 0.12; m.receiveShadow = true;
+  p.add(m);
+  return m;
+}
+
+/** A burned CD-R in the ejected tray: blank silver label side, the game's name scrawled on in black marker. Faces up. */
+function gameDisc(p, x, y, z) {
+  const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d'), c = S / 2;
+  const sheen = g.createConicGradient(0.4, c, c);                                    // brushed silver label side
+  ['#e9ecef', '#c3c9cf', '#f7f8f9', '#b9c0c7', '#e2e6ea', '#c8ced4', '#e9ecef'].forEach((col, i, a) => sheen.addColorStop(i / (a.length - 1), col));
+  g.fillStyle = sheen; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(120,128,136,.35)'; g.lineWidth = 1.5;
+  for (let r = 100; r < c - 4; r += 9) { g.beginPath(); g.arc(c, c, r, 0, 7); g.stroke(); }
+  // the blank's own small print around the edge
+  g.fillStyle = 'rgba(70,78,88,.75)'; g.font = '600 15px Arial, sans-serif'; g.textAlign = 'center';
+  [...'CD-R · 700 MB · 80 MIN · 52x · RECORDABLE · '].forEach((ch, i, a) => {
+    const t = -Math.PI / 2 + i / a.length * Math.PI * 0.9 - 0.9;
+    g.save(); g.translate(c + Math.cos(t) * (c - 20), c + Math.sin(t) * (c - 20)); g.rotate(t + Math.PI / 2); g.fillText(ch, 0, 0); g.restore();
   });
+  // marker handwriting, slightly crooked lines
+  const hand = '"Marker Felt", "Permanent Marker", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive';
+  g.fillStyle = '#121212'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const line = (t, size, ly, rot, lx = c) => { g.save(); g.translate(lx, ly); g.rotate(rot); g.font = `700 ${size}px ${hand}`; g.fillText(t, 0, 0); g.restore(); };
+  line('WoW', 64, 360, -0.06);
+  line('Burning Crusade', 40, 412, -0.04);
+  line('DISC 1', 30, 156, 0.05, c - 96);
+  line('crack inside!!', 26, 462, 0.03, c + 50);
+  g.strokeStyle = '#121212'; g.lineWidth = 4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(c - 140, 436); g.quadraticCurveTo(c, 446, c + 130, 430); g.stroke();       // underline
+  // clear hub, then the hole
+  g.fillStyle = '#d7dce0'; g.beginPath(); g.arc(c, c, 92, 0, 7); g.fill();
+  g.strokeStyle = '#9aa2a9'; g.lineWidth = 2; [92, 70, 52].forEach(r => { g.beginPath(); g.arc(c, c, r, 0, 7); g.stroke(); });
+  g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(c, c, 30, 0, 7); g.fill();
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const top = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3, metalness: 0.35, transparent: true, alphaTest: 0.5 });
+  const edge = new THREE.MeshStandardMaterial({ color: 0xc9ced3, metalness: 0.8, roughness: 0.25 });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 0.12, 64), [edge, top, edge]);
+  disc.position.set(x, y, z); disc.rotation.y = 0.6 + Math.PI / 2 - 0.25;   // writing toward the front
+  disc.castShadow = disc.receiveShadow = true;
+  p.add(disc);
+  return disc;
 }
 
 /** An original gamer sticker: a red-rimmed shield with crossed axes. */

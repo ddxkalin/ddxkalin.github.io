@@ -265,25 +265,9 @@ export const SECTIONS = [
  *   poster             → a still image (also the recording's first frame)
  * Set embed: true only after checking the site allows being framed.
  * embedOrigins: where the site allows framing; anywhere else (e.g. a local preview) the recording plays instead.
+ * The list order is the folder order: xHeal, ApplauseLab and Atelier always stay first; add new projects after them.
  */
 export const PROJECTS = [
-  {
-    slug: 'show-off', name: 'Show-Off',
-    summary: 'An open-source library for guided onboarding tours in React Native and Expo apps.',
-    role: 'Built at ApplauseLab', status: 'Open source · MIT · published on npm',
-    about: 'Guide users across screens, modals and bottom sheets. A tour can highlight a control, wait for the user to tap it and save progress so they can pick up where they left off.',
-    stack: ['React Native', 'Expo', 'TypeScript'],
-    url: 'https://showoff.applauselab.ai', urlLabel: 'Visit Show-Off',
-    links: [['View on npm', 'https://www.npmjs.com/package/@applauselab/show-off']],
-    install: 'npm install @applauselab/show-off',
-  },
-  {
-    slug: 'worktreetrim', name: 'worktreeTrim',
-    summary: 'A desktop app and terminal tool that show what each Git worktree is running.',
-    about: 'See which checkout owns a process, a listening port or a Docker Compose service. Compare resource usage across worktrees and review what will stop before you clean up.',
-    stack: ['Rust', 'Ratatui', 'GPUI'],
-    url: 'https://github.com/ddxkalin/worktreeTrim', urlLabel: 'View on GitHub',
-  },
   {
     slug: 'xheal', name: 'xHeal',
     summary: 'A personal health companion that makes health understandable before it becomes critical.',
@@ -333,6 +317,23 @@ export const PROJECTS = [
     stack: ['TypeScript', 'Effect', 'Anthropic', 'OpenAI', 'AWS'],
     url: 'https://app.atlr.ai/', embed: false,      // sends frame-ancestors 'self', so it can't be embedded
     recording: null, poster: 'media/projects/atelier/poster.svg',
+  },
+  {
+    slug: 'show-off', name: 'Show-Off',
+    summary: 'An open-source library for guided onboarding tours in React Native and Expo apps.',
+    role: 'Built at ApplauseLab', status: 'Open source · MIT · published on npm',
+    about: 'Guide users across screens, modals and bottom sheets. A tour can highlight a control, wait for the user to tap it and save progress so they can pick up where they left off.',
+    stack: ['React Native', 'Expo', 'TypeScript'],
+    url: 'https://showoff.applauselab.ai', urlLabel: 'Visit Show-Off',
+    links: [['View on npm', 'https://www.npmjs.com/package/@applauselab/show-off']],
+    install: 'npm install @applauselab/show-off',
+  },
+  {
+    slug: 'worktreetrim', name: 'worktreeTrim',
+    summary: 'A desktop app and terminal tool that show what each Git worktree is running.',
+    about: 'See which checkout owns a process, a listening port or a Docker Compose service. Compare resource usage across worktrees and review what will stop before you clean up.',
+    stack: ['Rust', 'Ratatui', 'GPUI'],
+    url: 'https://github.com/ddxkalin/worktreeTrim', urlLabel: 'View on GitHub',
   },
   {
     slug: 'hamal', name: 'Hamal',
