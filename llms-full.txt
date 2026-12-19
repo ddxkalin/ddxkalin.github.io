@@ -1,0 +1,386 @@
+# Kalin Stoev — Head of Engineering
+
+> Kalin Stoev is a Head of Engineering based in Balchik, Bulgaria. Co-founder of xHeal (an AI health companion) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.
+
+Source: https://ddxkalin.github.io/ (generated from the site's content on 2026-12-19).
+
+## About
+
+This machine is run by Kalin Stoev: start-up mind, founder ambition, too much coffee. Its main job is to find work people repeat every day and turn it into one-click automations that AI runs and humans approve. Uptime since the first start-up.
+
+- **Role:** Head of Engineering
+- **Base:** Balchik, Bulgaria
+- **Building:** An AI health companion (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)
+
+## Now
+
+### xHeal
+
+An AI-powered health app that makes health understandable before it becomes critical, so people act early instead of reacting late. Live on the App Store in the US and EU.
+
+### ApplauseLab
+
+Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.
+
+### Latest products
+
+- Show-Off: [App tours for React Native and Expo](https://showoff.applauselab.ai)
+- worktreeTrim: [Git worktree resource monitor](https://github.com/ddxkalin/worktreeTrim)
+
+- **Focus:** Agentic AI, system architecture
+
+## Skills
+
+- **Agents:** Agentic AI, Hermes agents, harness building, MCP servers, LangGraph, LangChain, Flowise
+- **Agent protocols:** Model Context Protocol (MCP): building servers and connecting tools and data to agents · Agent-to-Agent (A2A): agents that discover each other and hand work over
+- **Harnesses & AI coding:** Durable agent runs, agent memory, context budgets and compaction, Claude Code, OpenCode, context engineering (AGENTS.md, CONTEXT.md), spec-driven development
+- **Models I work with:** APIs: Anthropic, OpenAI, Amazon Bedrock · Open-weight SLMs and LLMs: GLM, Kimi, DeepSeek, Mistral, HY4
+- **Model engineering:** Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management
+- **Retrieval & documents:** RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos
+- **Back end:** Microservices, Python, FastAPI, Pydantic, Temporal workflows, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)
+- **TypeScript:** TypeScript, Effect, React, TanStack (Query, Router, Table, Virtual), Zustand, Angular, DevExpress, terminal UIs (TUIs), Remotion (programmatic video in React)
+- **Vercel stack:** Vercel (hosting and deployments), Vercel AI SDK, UI SDK (agent-ready UI behaviors), json-render (generative UI from JSON specs)
+- **Mobile:** iOS and Android apps with React Native; author of react-native-apple-sleep-chart on npm
+- **Testing:** Jest, Playwright, pytest
+- **Security & compliance:** OAuth 2.0, OpenID Connect, JWT, Google sign-in, HIPAA- and GDPR-aware health data
+- **Data & workflows:** PostgreSQL, SQL Server, Temporal, RabbitMQ, Kafka, Apache Flink, MinIO, Quix Streams, data quality and validation, Stripe billing and subscriptions
+- **Observability:** Grafana, Prometheus, SigNoz, Sentry
+- **Cloud & platforms:** AWS, Terraform, Docker and Docker Compose, Kubernetes (canary releases, AWS ALB ingress), CI/CD, GitOps, ServiceNow, ITSM
+- **Leadership:** Led engineering teams successfully twice; supervised and mentored an intern at ApplauseLab for five months
+- **Practice:** System architecture, Mermaid diagrams, Agile, Scrum, Kanban, Jira, Git
+- **Consulting & pre-sales:** AI adoption consulting for businesses, pre-sales, product demos, client workshops
+- **How I run:** Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred
+
+## Experience
+
+- **Co-Founder & Head of Engineering**, xHeal.ai (Jun 2025 – now, Miami · remote). Designed and built xHeal from the ground up: AI-powered wellness, live in the US and EU.
+- **Co-Founder & Head of Engineering**, ApplauseLab (Jan 2025 – now, Varna · remote). Lead engineering of Atelier (app.atlr.ai), the AI operating system we build AI-native companies on, plus AgentPacks, integrations, evaluation systems and security. Consulted many client businesses on adopting AI: where it pays off, which workflow to start with and how to keep people in control.
+- **Founder & CEO**, BrainTech (Sep 2022 – now, Sofia · remote). Boutique consultancy: AI-native applications, custom agent workflows, enterprise integrations.
+- **Head of Engineering**, MindNest (Mar 2025 – Jul 2026, Varna · remote). Technical strategy and architecture for an AI learning and mentorship platform.
+- **Senior IT Consultant**, Do IT Wise (now Inetum) (Dec 2023 – Jun 2025, remote). Integrated SAP with ServiceNow, ran client workshops, mentored junior engineers.
+- **Co-Founder & Host**, BalchikCon (Aug 2023 – Aug 2025, Balchik). Co-led an IT career event for 300+ attendees, with 85% year-on-year growth.
+- **Full-stack Software Engineer**, PSIT Software (Feb 2023 – Nov 2023, Trondheim · remote). ERP development with ASP.NET Core, Angular, React and SQL Server.
+- **Full-stack Software Engineer**, bet365 (Mar 2022 – Sep 2022, Sofia). Gaming features, RESTful APIs and data integrations with ASP.NET Core, React and SQL Server.
+- **Software Engineer**, Sensata Technologies (Dec 2020 – Mar 2022, Sofia). Control software for in-house production lines, vision systems and robotics.
+- **Software Engineer Intern**, U.S. Embassy in Bulgaria (Apr 2018 – Dec 2019, Sofia). Internal applications with ASP.NET MVC, Entity Framework and Azure.
+
+## Education
+
+- **BSc, Computer Science**, New Bulgarian University (2016 – Jan 2026). Software development, OOP, design patterns, data structures and algorithms, databases, operating systems, cloud, Linux, mathematics.
+- **Software Engineering**, Software University (SoftUni) (2016 – 2018). OOP, SOLID, design patterns, SQL, C#, ASP.NET, HTML, CSS, JavaScript.
+
+### Certificates
+
+- **Claude in Amazon Bedrock**, Anthropic
+- **Certified Application Developer**, ServiceNow
+- **Certified Implementation Specialist – IT Service Management**, ServiceNow
+- **Certified System Administrator**, ServiceNow
+- **Team Leader**, Software University (SoftUni) (Feb 2024)
+- **Kanban System Design**, Kanban University
+- **Software Technologies**, SoftUni (Feb 2017 · 6.00/6.00)
+- **Programming Basics**, SoftUni (Oct 2016 · 6.00/6.00)
+
+### Anthropic Academy · May 2026
+
+- Claude Code in Action: [verify](https://verify.skilljar.com/c/vki8w42pbsag)
+- Claude Code 101: [verify](https://verify.skilljar.com/c/co2w5c3pxjzd)
+- Introduction to Model Context Protocol: [verify](https://verify.skilljar.com/c/mw43wd2crzvg)
+- Model Context Protocol: Advanced Topics: [verify](https://verify.skilljar.com/c/mzcjzk88hnes)
+- Introduction to agent skills: [verify](https://verify.skilljar.com/c/vhqyh899iivq)
+- Introduction to subagents: [verify](https://verify.skilljar.com/c/69og93s4jwgq)
+- Claude with Google Cloud's Vertex AI: [verify](https://verify.skilljar.com/c/3uhyynuc6cdc)
+- Claude 101: [verify](https://verify.skilljar.com/c/ycwa7t9kq9i6)
+- Introduction to Claude Cowork: [verify](https://verify.skilljar.com/c/9v9sc7tbnop4)
+- AI Capabilities and Limitations: [verify](https://verify.skilljar.com/c/wz9qidqcatnt)
+
+### Anthropic · AI Fluency · May 2026
+
+- AI Fluency: Framework & Foundations: [verify](https://verify.skilljar.com/c/vwcqn767em9n)
+- Teaching the AI Fluency Framework: [verify](https://verify.skilljar.com/c/gvpuo9wgca4a)
+- AI Fluency for educators: [verify](https://verify.skilljar.com/c/3kdou9kuvqtb)
+- AI Fluency for nonprofits: [verify](https://verify.skilljar.com/c/uiyrpyjp8oew)
+- AI Fluency for small businesses: [verify](https://verify.skilljar.com/c/nq8joycrzn9k)
+- AI Fluency for students: [verify](https://verify.skilljar.com/c/5vd4h7q6tii4)
+
+## How I work
+
+Start with one valuable workflow. Build a supervised pilot, validate it with the people who know the work, then move it into production step by step.
+
+- Architecture first: design before code
+- Automate the boring: CI/CD, best practices
+- Teach as I go: workshops, mentoring
+
+## What drives me
+
+- +12V: working from anywhere
+- +5V: new places, new cultures
+- +3.3V: software that helps people
+
+## Interests
+
+- Track 1: coffee
+- Track 2: helping people into IT
+- Track 3: adrenaline sports
+- Track 4: the sea
+
+## Recommendations
+
+> I worked with Kalin during my internship at ApplauseLab, where he was my supervisor. He was the reason I could take on as much as I did. Kalin was always available for a quick face-to-face chat when I got stuck, and I never felt like a question was too basic to ask. He trusted me to run with things without micromanaging, which is exactly what helped me grow the most. When something needed fixing, his feedback was always honest and direct rather than sugar-coated. I learned a lot from him, not just about the codebase but about how to work as an engineer. I'm grateful for everything I learned from Kalin, and would gladly work with him again.
+>
+> — Samuil Georgiev, Technical Administrator at ILUX (reported to Kalin at ApplauseLab, Oct 2026)
+
+> Working with Kalin was an exceptional experience. As a Team Lead, he demonstrated outstanding leadership, technical expertise, and a deep understanding of modern web technologies. Kalin knows how to create an environment where every team member feels motivated and supported to do their best work. His clear communication, mentorship, and problem-solving skills made a real difference in our projects. I'm truly grateful for the opportunity to learn from him.
+>
+> — Iliyan Paskov, Logistics Specialist (reported to Kalin, Oct 2025)
+
+> During Kalin's tenure as our team lead, I was consistently impressed by their exceptional leadership skills and dedication to our projects. Kalin's ability to motivate and guide the team towards success was instrumental in achieving our goals. Their strong work ethic, attention to detail, and proactive approach make them an invaluable asset to any organization.
+>
+> — Ivaylo Milanov, .NET Developer (reported to Kalin, Mar 2024)
+
+> I had the opportunity to work with Kalin for three months. He always kept me motivated and shared his knowledge continuously during that time. His advice was always accurate, and his attitude positive. He is not only a great colleague but also a very good developer with many years of valuable experience. His work ethic is immaculate. He goes out of his way when you ask for help and guidance. It was a pleasure to be managed by him. Thank you for everything, Kalin!
+>
+> — Ivaylo Ivanov, JS Web Developer (reported to Kalin, Feb 2024)
+
+> I have had the pleasure of working with Kalin, and I can confidently say that he brings invaluable contributions to projects, consistently enhancing outcomes, while maintaining a stress-free process. He is adept at recognizing individual strengths and effectively delegating tasks, which has greatly contributed to every team's productivity and overall success.
+>
+> — Anton Todorov, Junior Full-Stack Developer (reported to Kalin, Feb 2024)
+
+> Kalin is very inordinately creative person. His ideas always amazed me when we worked together on projects. His consistency is one of his strongest traits and his originality is his uniqueness. He always had ideas for something to add or change, so that things could pop out more and nothing is left unnoticed in his hands.
+>
+> — Alexander Karaatanasov, Lead iOS Engineer (worked on the same team, Jul 2018)
+
+> Working with Kalin was really good experience. He contributed a lot to the team and to the project by adding features, no one else thought about and fixing bugs no one else manage to fix. Every team will be lucky to have him because he never complains about the job, he just do it.
+>
+> — Dimitar Nikolov, Software Engineer (studied together, Jul 2018)
+
+## Contact
+
+CONNECT 56000
+
+- GitHub: [github.com/ddxkalin](https://github.com/ddxkalin)
+- LinkedIn: [in/kalinstoev9316](https://www.linkedin.com/in/kalinstoev9316/)
+- DEV Community: [dev.to/ddxkalin](https://dev.to/ddxkalin)
+- Email: [kstoev9316@gmail.com](mailto:kstoev9316@gmail.com)
+- Phone: [+359 882 289 991](tel:+359882289991)
+
+## CV
+
+- CV.PDF: 1 file
+
+Take the short version with you.
+
+- [Download the CV (PDF)](https://ddxkalin.github.io/media/Kalin_Stoev_CV.pdf)
+
+## Projects
+
+### xHeal
+
+A personal health companion that makes health understandable before it becomes critical.
+
+*Co-Founder & Head of Engineering · Live on the App Store and Google Play · US and EU*
+
+xHeal brings health records, wearable data and daily notes into one place. People ask questions about their health, see patterns over time and arrive at appointments with a clear, doctor-ready history. A provider side lets practices follow their patients.
+
+- Designed and built the platform from the ground up as co-founder
+- Mobile apps for iOS and Android, a web app and a provider portal
+- Health data ingestion from wearables, Apple Health, lab reports and photos
+- AI chat and agent workflows over each person’s own health history
+- Cloud infrastructure, observability and HIPAA, GDPR and SOC 2 readiness
+
+Stack: React Native, React, Python, FastAPI, Temporal, PostgreSQL, LLMs, AWS, Kubernetes, Grafana
+
+- [Website](https://xheal.ai)
+
+### ApplauseLab
+
+AI-native workflows with human control: repeatable work runs as a system, people approve the decisions.
+
+*Co-Founder & Head of Engineering · Operating with clients*
+
+ApplauseLab takes repeatable work off a team’s desk and turns it into supervised AI workflows. The client sets the rules and approval points; the workflow prepares, checks and follows through. Work starts with one workflow, a definition workshop and a proposal, then moves into production step by step.
+
+- Lead engineering of Atelier (app.atlr.ai), the AI operating system ApplauseLab builds AI-native companies on: governed agents with receipts and approvals, one data spine, CRM/ERP modules, and deployment as SaaS or in the customer’s own cloud (see the Atelier project)
+- Consulted many client businesses on AI adoption: workshops to find the right first workflow, then pilots that grew into daily use
+- AgentPacks: packaged agents and skills for recurring business work
+- Integrations with the tools clients already use, including Model Context Protocol (MCP) servers and Agent-to-Agent (A2A) hand-offs
+- Evaluation systems and security for agents in production
+
+Stack: TypeScript, Effect, Anthropic, OpenAI, AWS
+
+- [Website](https://applauselab.ai)
+
+### Atelier
+
+The AI operating system for an organisation: website, CRM, ERP, AI agents and workflow automation on one governed data spine.
+
+*Built at ApplauseLab · app.atlr.ai*
+
+Instead of eight tools that each trap context, a company runs on one versioned, permissioned workspace it owns, hosted or in its own cloud. Describe an app and it gets built on live data; docs are multiplayer, with agent sessions anchored inline.
+
+- AI agents as durable workers with versioned definitions, given authority per run, never standing
+- Every agent action leaves a receipt, and revoking access removes an agent’s presence instantly
+- Human-in-the-loop approvals: internal writes run freely, anything external waits for a yes
+- One data spine where every read and write is receipted
+- CRM, ERP, websites and customer portals, generated apps bound to live data, and multiplayer docs
+- Enterprise integrations through connectors and webhooks, plus Voice AI
+- Runs as SaaS or inside a customer’s own infrastructure, with Claude, ChatGPT, Gemini or local models
+- Ready-made accelerators (websites, portals, CRM, ERP, voice and sales assistants, knowledge bases), built from Atelier’s own components
+
+Stack: TypeScript, Effect, Anthropic, OpenAI, AWS
+
+- [Website](https://app.atlr.ai/)
+
+### Show-Off
+
+An open-source library for guided onboarding tours in React Native and Expo apps.
+
+*Built at ApplauseLab · Open source · MIT · published on npm*
+
+Guide users across screens, modals and bottom sheets. A tour can highlight a control, wait for the user to tap it and save progress so they can pick up where they left off.
+
+Stack: React Native, Expo, TypeScript
+
+- [Visit Show-Off](https://showoff.applauselab.ai)
+- [View on npm](https://www.npmjs.com/package/@applauselab/show-off)
+
+Install: `npm install @applauselab/show-off`
+
+### worktreeTrim
+
+A desktop app and terminal tool that show what each Git worktree is running.
+
+See which checkout owns a process, a listening port or a Docker Compose service. Compare resource usage across worktrees and review what will stop before you clean up.
+
+Stack: Rust, Ratatui, GPUI
+
+- [View on GitHub](https://github.com/ddxkalin/worktreeTrim)
+
+### Hamal
+
+A local agentic harness for coding agents: durable runs, typed capabilities and explicit safety boundaries.
+
+*Built at ApplauseLab · Experimental private preview*
+
+Most coding agents look simple while they are still a prompt box. Hamal makes the hard part explicit: which project the model may touch, whether it was trusted, what needs a confirmation, and what happens when a run is interrupted. The model proposes actions; the harness decides how they become local repository work.
+
+- Project trust and boundaries that every tool call is checked against
+- Durable sessions in SQLite: runs can pause, resume and be steered
+- Context budgets and compaction for long coding sessions
+- Typed, hot-reloading capabilities that keep the last good version on failure
+- An interactive terminal UI and a plain headless mode
+
+Stack: TypeScript, Effect, Bun, SQLite, OpenTUI, Anthropic, OpenAI
+
+- [Website](https://applauselab.ai/blog/hamal-agentic-harness/)
+
+### Apple Sleep Chart (npm)
+
+An open-source React Native component that draws sleep stages the way the iOS Health app does. Anyone can install it from npm.
+
+*Author & maintainer · Open source · MIT · published on npm*
+
+A hypnogram of Awake, REM, Core and Deep sleep for React Native apps on iOS and Android. Drag across the chart and a cursor shows the stage and times under your finger. The phone gives a light haptic tick each time you cross into a new stage. It is free to use under the MIT licence: install it from npm and pass in your sleep segments.
+
+- Designed and published the package to npm, with an example app for iOS and Android
+- Pan-gesture cursor with an info card, and spring animations with Reanimated
+- Optional haptic feedback at segment boundaries, turned off quietly if the haptics library is not installed
+- Themes: override any colour or stage label, with dark mode built in on iOS
+- TypeScript first: all types exported, plus an onSegmentChange callback for the host app
+
+Stack: React Native, TypeScript, Reanimated, Gesture Handler, react-native-svg, npm
+
+- [View on npm](https://www.npmjs.com/package/react-native-apple-sleep-chart)
+- [Source on GitHub](https://github.com/ddxkalin/react-native-apple-sleep-chart)
+
+Install: `npm install react-native-apple-sleep-chart`
+
+### Personal Assistants
+
+AI personal assistants, built on Hermes agents, that run a charity’s whole online presence from one place.
+
+*Built at ApplauseLab · For a European charity organisation*
+
+- Agents that manage the organisation’s social profiles, website and CMS
+- The agents write the content and create the images themselves, then schedule when each post goes out
+- The team stays in charge: they decide what gets built and published
+
+Stack: Hermes agents
+
+### MindNest
+
+A calm mind for ambitious people: short, practical notes for people who overthink or run close to empty.
+
+*Head of Engineering · Mar 2025 – Jul 2026*
+
+MindNest started as an AI learning and mentorship app for the creator economy. The team paused to listen to its users, and it now shares calm, practical notes every week, including a free seven-day Calm Week guide.
+
+- Technical strategy and system architecture for the platform
+- Back-end services, background workflows and an AI agent framework
+- Led the engineering team from first version to production
+
+Stack: Python, FastAPI, Temporal, Go, Kubernetes, AWS
+
+- [Website](https://mindnestai.com/)
+
+### FDAAS
+
+Foundation data as a service: take messy customer spreadsheets and load them into ServiceNow, mapped and validated.
+
+*Co-founder & engineer · Feb – Aug 2024 · start-up before xHeal*
+
+Getting a company’s foundation data (locations, companies, configuration items) into ServiceNow usually means weeks of manual spreadsheet mapping. FDAAS automated it: it reads the target tables’ schemas from ServiceNow, uses LLMs to map the customer’s columns to the right fields, then streams the file through transformation, profiling and validation before loading it.
+
+- Schema discovery over the ServiceNow REST API, orchestrated as Temporal workflows with retries
+- AI field mapping with LangChain and GPT: exact matches, AI-assisted matches and multi-field splits (e.g. one address into street, city and postcode), combined into one mapping
+- Retrieval over ServiceNow data-model docs with FAISS and Pinecone, plus a chat-style onboarding prototype
+- Streaming ETL: uploads land in MinIO, events fan rows into Kafka topics, a Quix Streams processor applies the mapping and tracks progress per pipeline
+- Data validation against the target schema: mandatory fields, lengths, types, and country and city checks
+- Flask API for uploads, mappings, pipeline progress and results, used by a terminal UI built with Ink
+
+Stack: Python, Temporal, Kafka, Quix Streams, Apache Flink, MinIO, Flask, SQLAlchemy, pandas, LangChain, OpenAI, FAISS, Pinecone, ServiceNow, TypeScript, Ink
+
+### BalchikCon
+
+An event that helps people break into IT: talks, workshops and mentors.
+
+*Co-Founder & Host · Aug 2023 – Aug 2025 · Balchik*
+
+BalchikCon brings developers, students and career changers together by the sea for a day of talks, hands-on workshops and mentoring, with the goal of getting more people into tech.
+
+- Co-founded the event and hosted it on stage
+- Grew it to 300+ attendees, with 85% growth year on year
+- Brought in speakers, mentors and partners from the local tech scene
+
+### MovieDB
+
+A web app that lists movie titles by category, with an admin area for managing the catalogue.
+
+*Early project*
+
+Built while learning ASP.NET MVC: visitors browse films and festivals by category, and an admin area manages the catalogue.
+
+### Meow
+
+A friendly platform for cats and their owners: show off your cat, or adopt one through volunteer rescue groups.
+
+*Early project*
+
+A template for connecting cat owners with volunteer rescue groups. Owners show off their cats, and anyone can find a kitty to adopt.
+
+### Dating App
+
+A dating app built to compare Angular and React on the same .NET back end.
+
+*Early project*
+
+Built to compare Angular and React on the same .NET Web API, and to choose the stack for a pet-dating start-up idea.
+
+Stack: Angular 9, .NET Core 3 Web API, Entity Framework Core, SQL Server
+
+### DopeZoo
+
+A site for a collective of extreme-sports riders, artists, musicians and traceurs.
+
+*Early project*
+
+A site for a collective of riders, artists, musicians and freerunners whose hobbies come together in one community.

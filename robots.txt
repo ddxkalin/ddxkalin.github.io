@@ -1,0 +1,7 @@
+# Kalin Stoev — portfolio. Search engines and AI agents are welcome.
+# The site is a 3D scene; for the same content as text, read /llms.txt or /llms-full.txt.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ddxkalin.github.io/sitemap.xml
