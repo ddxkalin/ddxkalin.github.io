@@ -10,12 +10,14 @@
  *   { download: 'cv' }            CV download button (uses PROFILE.cv)
  * guide: what Floppy, the on-screen tour guide, says about the section.
  * A value of null renders as "to be added".
+ *
+ * After editing, run `node scripts/build-agent-files.mjs` to refresh llms.txt, llms-full.txt and sitemap.xml.
  */
 
 export const PROFILE = {
   name: 'Kalin Stoev',
   role: 'Head of Engineering',
-  city: 'Balchik, Bulgaria / Bangkok, Thailand',
+  city: 'Balchik, Bulgaria',
   github: 'https://github.com/ddxkalin',
   linkedin: 'https://www.linkedin.com/in/kalinstoev9316/',
   devto: 'https://dev.to/ddxkalin',
@@ -80,7 +82,7 @@ export const SECTIONS = [
         ['DIMM 2 · Models I work with', 'APIs: Anthropic, OpenAI, Amazon Bedrock · Open-weight SLMs and LLMs: GLM, Kimi, DeepSeek, Mistral, HY4'],
         ['DIMM 2a · Model engineering', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
         ['DIMM 2b · Retrieval & documents', 'RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos'],
-        ['DIMM 3 · Back end', 'Python, FastAPI, Pydantic, Temporal workflows, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
+        ['DIMM 3 · Back end', 'Microservices, Python, FastAPI, Pydantic, Temporal workflows, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
         ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, TanStack (Query, Router, Table, Virtual), Zustand, Angular, DevExpress, terminal UIs (TUIs), Remotion (programmatic video in React)'],
         ['DIMM 4b · Vercel stack', 'Vercel (hosting and deployments), Vercel AI SDK, UI SDK (agent-ready UI behaviors), json-render (generative UI from JSON specs)'],
         ['Expansion slot · Mobile', 'iOS and Android apps with React Native; author of react-native-apple-sleep-chart on npm'],
@@ -88,9 +90,9 @@ export const SECTIONS = [
         ['TPM · Security & compliance', 'OAuth 2.0, OpenID Connect, JWT, Google sign-in, HIPAA- and GDPR-aware health data'],
         ['L2 cache · Data & workflows', 'PostgreSQL, SQL Server, Temporal, RabbitMQ, Kafka, Apache Flink, MinIO, Quix Streams, data quality and validation, Stripe billing and subscriptions'],
         ['Bus · Observability', 'Grafana, Prometheus, SigNoz, Sentry'],
-        ['BIOS · Cloud & platforms', 'AWS, Terraform, Docker and Docker Compose, Kubernetes (canary releases, AWS ALB ingress), CI/CD, ServiceNow, ITSM'],
+        ['BIOS · Cloud & platforms', 'AWS, Terraform, Docker and Docker Compose, Kubernetes (canary releases, AWS ALB ingress), CI/CD, GitOps, ServiceNow, ITSM'],
         ['Control unit · Leadership', 'Led engineering teams successfully twice; supervised and mentored an intern at ApplauseLab for five months'],
-        ['Firmware · Practice', 'System architecture, Mermaid diagrams, Agile, Kanban, Jira, Git'],
+        ['Firmware · Practice', 'System architecture, Mermaid diagrams, Agile, Scrum, Kanban, Jira, Git'],
         ['I/O · Consulting & pre-sales', 'AI adoption consulting for businesses, pre-sales, product demos, client workshops'],
         ['CPU flags · How I run', 'Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred'],
       ] },
