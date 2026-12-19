@@ -191,14 +191,49 @@ export function buildRoom(scene, { flat, reduce = false }) {
   cyl(mug, 2.15, 0.2, 0x2a170d, 0, 4.4, 0);                                                        // coffee
   add(mug, new THREE.TorusGeometry(1.4, 0.35, 8, 20, Math.PI), 0xb23a3a, 2.3, 2.7, 0).rotation.z = -Math.PI / 2;
 
-  // stack of 3.5" floppies
+  // stack of 3.5" floppies, with a 3" compact floppy half out of its card sleeve on top
   const disks = new THREE.Group(); disks.position.set(30, 0, 21); disks.rotation.y = -0.25; room.add(disks);
-  [0x1c1c1c, 0x2d4ea3, 0xd8cdb0, 0x1c1c1c, 0xb23a3a].forEach((c, i) => {
+  [0x1c1c1c, 0x2d4ea3, 0xd8cdb0, 0xb23a3a].forEach((c, i) => {
     const d = box(disks, 9, 0.34, 9.3, c, (rand() - 0.5) * 0.8, 0.2 + i * 0.36, (rand() - 0.5) * 0.8);
     d.rotation.y = (rand() - 0.5) * 0.25;
   });
-  box(disks, 5, 0.06, 3, 0xaab1b4, 0, 1.96, -3);
-  box(disks, 6.2, 0.06, 4, 0xf2efe4, 0, 1.96, 1.8);
+  const penned = '"Marker Felt", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive';
+  const cf = new THREE.Group(); cf.position.set(2.2, 1.45, 0.3); cf.rotation.y = 0.3; disks.add(cf);
+  const shellTex = paint(400, 500, (g, w, h) => {                                   // 80 × 100 mm hard case, seen from above
+    g.fillStyle = '#1a1a1b'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 2;                       // moulded grid
+    for (let x = 14; x < w; x += 18) { g.beginPath(); g.moveTo(x, 20); g.lineTo(x, h * 0.56); g.stroke(); }
+    for (let y = 20; y < h * 0.56; y += 18) { g.beginPath(); g.moveTo(8, y); g.lineTo(w - 8, y); g.stroke(); }
+    g.fillStyle = '#c9c2a8'; g.beginPath(); g.arc(w * 0.64, h * 0.3, 30, 0, 7); g.fill();         // hub
+    g.fillStyle = '#6f6a5c'; g.beginPath(); g.arc(w * 0.64, h * 0.3, 9, 0, 7); g.fill();
+    // paper label, bottom right, filled in by hand
+    const lx = w * 0.53, ly = h * 0.6, lw = w * 0.44, lh = h * 0.36;
+    g.fillStyle = '#f3efe2'; g.fillRect(lx, ly, lw, lh);
+    g.strokeStyle = '#5a78b4'; g.lineWidth = 2;
+    for (let i = 1; i <= 4; i++) { g.beginPath(); g.moveTo(lx + 8, ly + i * lh / 4.6); g.lineTo(lx + lw - 8, ly + i * lh / 4.6); g.stroke(); }
+    g.fillStyle = '#16233f'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const write = (t, size, y, rot) => { g.save(); g.translate(lx + lw / 2, y); g.rotate(rot); g.font = `700 ${size}px ${penned}`; g.fillText(t, 0, 0); g.restore(); };
+    write('DirectX', 42, ly + lh * 0.4, -0.05);
+    write('driver', 42, ly + lh * 0.82, -0.03);
+  });
+  const sleeveTex = paint(440, 520, (g, w, h) => {                                 // card sleeve; brand set in plain type, not the real logotype
+    g.fillStyle = '#efece3'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(90,70,40,${rand() * 0.06})`; g.fillRect(rand() * w, rand() * h, 2 + rand() * 3, 2 + rand() * 3); }
+    g.fillStyle = '#141414'; g.textAlign = 'left';
+    g.font = '900 76px "Arial Black", "Helvetica Neue", Arial, sans-serif'; g.fillText('maxell', 22, 84);
+    g.font = '600 19px Arial, sans-serif';
+    ['COMPACT FLOPPY DISK', 'COMPACT-DISKETTE', 'DISQUETTE COMPACTE'].forEach((t, i) => g.fillText(t, 26, 118 + i * 23));
+    g.fillStyle = '#d5232a'; g.font = '900 150px "Arial Black", "Helvetica Neue", Arial, sans-serif'; g.fillText('CF2', 18, 320);
+    g.fillStyle = '#141414'; g.font = '600 15px Arial, sans-serif'; g.fillText('■ Double Sided   ■ For Single Head Drive', 26, 352);
+    g.fillStyle = '#d5232a'; g.beginPath(); g.moveTo(0, 396); g.lineTo(w, 372); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+    g.strokeStyle = '#efece3'; g.lineWidth = 9;                                     // diagonal flashes on the red band
+    for (let x = 30; x < 250; x += 34) { g.beginPath(); g.moveTo(x, 392); g.lineTo(x + 26, 366); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '500 13px Arial, sans-serif';
+    ['Protect from dust, heat and magnetic fields.', 'Return the disk to its sleeve after use.'].forEach((t, i) => g.fillText(t, 26, 440 + i * 20));
+  });
+  const dark = std({ color: 0x1a1a1b, roughness: 0.6 }), card = std({ color: 0xe4e0d4, roughness: 0.9 });
+  add(cf, new THREE.BoxGeometry(8, 0.5, 10), [dark, dark, std({ map: shellTex, roughness: 0.6 }), dark, dark, dark], 0, 0.25, 0);
+  add(cf, new THREE.BoxGeometry(8.6, 0.62, 10.4), [card, card, std({ map: sleeveTex, roughness: 0.9 }), card, card, card], -4.2, 0.26, 0.1).rotation.y = 0.04;
 
   // power strip with cables to the PC and the monitor
   const strip = new THREE.Group(); strip.position.set(22, 0, -36); room.add(strip);
@@ -394,12 +429,12 @@ export function buildRoom(scene, { flat, reduce = false }) {
   quiet(room);
 
   return {
-    update(t) {
+    update(t, powered = true) {
       if (!reduce) {
         placeSmoke(t);
         ember.material.emissiveIntensity = 1.8 + Math.sin(t / 260) * 0.5 + Math.sin(t / 97) * 0.2;
       }
-      if (crtLight) crtLight.intensity = 150 + Math.sin(t / 90) * 6 + Math.sin(t / 1300) * 10;      // faint CRT flicker
+      if (crtLight) crtLight.intensity = !powered ? 0 : 150 + Math.sin(t / 90) * 6 + Math.sin(t / 1300) * 10;      // faint CRT flicker
     },
   };
 }
