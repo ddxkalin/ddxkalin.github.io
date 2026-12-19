@@ -12,6 +12,9 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
   // seated at the desk, eyes on the screen: the opening point-of-view shot
   const POV = flat ? { at: V(6, 26, 66), look: V(0, 5, 0) } : { at: V(31, 29, 80), look: V(27, 10, -6) };
 
+  // …then a glance left at the PC's power button
+  const REACH = flat ? { at: V(2, 24, 62), look: V(-10, 5, 14) } : { at: V(24, 28, 78), look: V(2, 6, 10) };
+
   let aspect = 1.6, placed = false, idle = !reduce, fly = false, last = 0, turning = false, pov = false;
   let mode = { kind: 'home' }, goalT = HOME_T.clone(), goalD = BASE_D, goalDir = null;
   const off = new THREE.Vector3();
@@ -58,11 +61,11 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
     /** Cut straight to the home framing (used when the opening shot is skipped). */
     homeNow() { pov = false; fly = false; turning = false; idle = false; mode = { kind: 'home' }; place(); },
     /** Opening shot. k: 0 = head still lowered, 1 = looking straight at the desk. Holds until home(). */
-    pov(k) {
+    pov(k, turn = 0) {                                 // turn: 0 = eyes on the desk, 1 = eyes on the power button
       pov = true; idle = false; fly = false; placed = true;
       const down = 1 - k;
-      camera.position.set(POV.at.x, POV.at.y - 5 * down, POV.at.z + 3 * down);
-      controls.target.set(POV.look.x, POV.look.y - 9 * down, POV.look.z + 6 * down);
+      camera.position.set(POV.at.x, POV.at.y - 5 * down, POV.at.z + 3 * down).lerp(REACH.at, turn);
+      controls.target.set(POV.look.x, POV.look.y - 9 * down, POV.look.z + 6 * down).lerp(REACH.look, turn);
     },
     still() { idle = false; },                        // stop the sway without cancelling a fly
 

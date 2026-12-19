@@ -107,6 +107,12 @@ export function createScreen(el) {
     if (open) (moved ? think() : say());
   };
 
+  // the tube itself: 'off' (black), 'warm' (the picture snaps on from a bright line), 'on'
+  const tube = document.createElement('div');
+  tube.className = 'crt-power'; tube.setAttribute('aria-hidden', 'true');
+  el.append(tube);
+  const power = state => { el.classList.toggle('is-off', state === 'off'); el.classList.toggle('is-warm', state === 'warm'); };
+
   function frame(t, p, html, footer) {
     el.classList.remove('is-proj');
     title.textContent = t; part.textContent = p;
@@ -208,6 +214,8 @@ export function createScreen(el) {
       rd.addEventListener('scroll', more, { passive: true }); requestAnimationFrame(more);
       body.querySelector('video')?.play?.().catch(() => {});
     },
+
+    power,
 
     focus() { body.querySelector('h2')?.focus({ preventScroll: true }); },
   };

@@ -101,22 +101,40 @@ function onHover(id, x, y) {
 function onPick(id) { go(route.section?.id === id && !route.project ? '#/' : `#/${byId[id].slug}`); }
 
 /* ------------------------------------------------------------------- boot */
-const BOOT = [
-  `<span class="wh">${PROFILE.name.toUpperCase()} BIOS</span>`,
-  `Main processor ..... <span class="wh">${PROFILE.role}</span>`,
-  'Memory test ........ <span class="wh">OK</span>',
-  'Primary master ..... <span class="wh">projects drive</span>',
-  'Floppy drive A: .... <span class="wh">CV, 1.44 MB</span>',
-  `<span class="hi">${SECTIONS.length} components detected.</span>`,
-];
-function boot() {
+// The opening: eyes open, glasses on, a hand presses the power button, the tube warms up, the BIOS posts.
+// Any key or click skips straight to the menu.
+const MEM = 32768, memLine = kb => `Memory test ........ <span class="wh">${kb}K${kb >= MEM ? ' OK' : ''}</span>`;
+function post(b, at) {
   const shown = [];
-  booting = { timers: [] };
-  BOOT.forEach((line, i) => booting.timers.push(setTimeout(() => { shown.push(line); screen.boot(shown); }, 250 + i * 320)));
-  booting.timers.push(setTimeout(() => { stopBoot(); render(); }, 250 + BOOT.length * 320 + 700));
-  screen.boot(shown);
+  const later = (fn, wait) => b.timers.push(setTimeout(fn, at += wait));
+  const say = line => { shown.push(line); screen.boot(shown); };
+  later(() => say(`<span class="wh">${PROFILE.name.toUpperCase()} BIOS</span> v4.51, 1997`), 250);
+  later(() => say(`Main processor ..... <span class="wh">${PROFILE.role}</span>`), 380);
+  later(() => say(memLine(0)), 320);
+  for (let i = 1; i <= 16; i++) later(() => { shown[shown.length - 1] = memLine(MEM / 16 * i); screen.boot(shown); }, 45);   // counting up
+  later(() => say('Primary master ..... <span class="wh">projects drive</span>'), 340);
+  later(() => say('Floppy drive A: .... <span class="wh">CV, 1.44 MB</span>'), 320);
+  later(() => say(`<span class="hi">${SECTIONS.length} components detected.</span>`), 320);
+  later(() => { stopBoot(); render(); }, 800);
 }
-function stopBoot() { if (booting) { booting.timers.forEach(clearTimeout); booting = null; } }
+async function opening() {
+  const mine = booting = { timers: [] };
+  const alive = () => booting === mine;
+  screen.boot([]); screen.power('off'); view?.power(false);
+  if (view) {
+    const ok = await playIntro({ onPose: k => view.pov(k), focus: stageEl })
+      && alive() && await view.pressPower({ alive });
+    if (!ok || !alive()) { view.homeNow(); return; }
+    view.show(null);                                            // lean back while the monitor comes on
+  }
+  mine.timers.push(setTimeout(() => { screen.power('warm'); view?.power(true); }, 350));
+  post(mine, 350 + 1150);
+}
+function stopBoot() {
+  if (!booting) return;
+  booting.timers.forEach(clearTimeout); booting = null;
+  screen.power('on'); view?.power(true);
+}
 addEventListener('pointerdown', () => { if (booting) { stopBoot(); render(); } });
 
 /* ------------------------------------------------- diagnostics (?debug) */
@@ -152,12 +170,11 @@ async function start() {
   const hint = stageEl.querySelector('.hint');
   if (hint) hint.textContent = [touch ? 'Drag to turn' : 'Drag to rotate', touch ? 'Pinch to zoom' : 'Scroll to zoom',
     `${touch ? 'Tap' : 'Click'} a part${view?.hasMonitor ? ' or the monitor' : ''}`].join(' · ');
-  // Landing on the home view: open your eyes, put your glasses on, the machine boots.
+  // Landing on the home view: open your eyes, put your glasses on, press power, the machine boots.
   // Deep links and reduced motion go straight to the content.
   const landing = !location.hash || location.hash === '#/' || location.hash === '#';
   if (landing && !reduce) {
-    route = parse(); boot();
-    if (view) playIntro({ onPose: k => view.pov(k), focus: stageEl }).then(done => (done ? view.show(null) : view.homeNow()));
+    route = parse(); opening();
   } else apply();
 }
 start();

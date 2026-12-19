@@ -7,6 +7,28 @@ export const SLOTS = [-19.5, -17.5, -15.5, -13.5, -11.5];   // expansion slot x 
 export function buildMachine(scene) {
   const { BEIGE, BEIGE2, STEEL, STEEL2, PCB, BLACK, CREAM, GOLD, CAP } = C;
   const parts = {};
+  const quiet = m => { m.raycast = () => {}; return m; };
+  /** A flat grey ribbon cable along a path (half-width W across x), with the red pin-1 stripe. */
+  function ribbon(g, path, W) {
+    const curve = new THREE.CatmullRomCurve3(path.map(a => new THREE.Vector3(...a)));
+    const pos = [], idx = [], N = 32;
+    for (let i = 0; i <= N; i++) {
+      const q = curve.getPoint(i / N);
+      pos.push(q.x - W, q.y, q.z, q.x + W, q.y, q.z);
+      if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    add(g, geo, new THREE.MeshStandardMaterial({ color: 0xb9bdbf, side: THREE.DoubleSide, roughness: 0.9 }), 0, 0, 0);
+    tube(g, path.map(([x, y, z]) => [x - W, y, z]), 0.09, 0xc0392b);
+  }
+  /** Four screw heads on the top face of a w × d box centred at (x, z). */
+  function screws(g, x, y, z, w, d) {
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+      cyl(g, 0.32, 0.08, STEEL2, x + sx * (w / 2 - 0.7), y + 0.04, z + sz * (d / 2 - 0.7));
+      box(g, 0.44, 0.02, 0.08, BLACK, x + sx * (w / 2 - 0.7), y + 0.09, z + sz * (d / 2 - 0.7));
+    });
+  }
   function part(id, lift) {
     const g = new THREE.Group();
     g.userData = { id, lift };
@@ -29,14 +51,30 @@ export function buildMachine(scene) {
     box(shell, 14.2, 1.3, 0.35, BEIGE2, 13.75, 2.1, 28.75);                            // tray front lip
     gameDisc(shell, 13.75, 2.24, 22.6);
   }
-  cyl(shell, 1.1, 0.4, BEIGE2, -18.5, 6.5, 20.1).rotation.x = Math.PI / 2;   // power button
+  const powerBtn = cyl(shell, 1.1, 0.4, BEIGE2, -18.5, 6.5, 20.1); powerBtn.rotation.x = Math.PI / 2;   // power button
   box(shell, 3.4, 1.2, 0.3, BEIGE2, -14.2, 6.5, 20.1);                       // turbo button
-  box(shell, 0.6, 0.6, 0.2, glow(0x3ddc68), -10.6, 6.5, 20.08);
+  const powerLed = box(shell, 0.6, 0.6, 0.2, glow(0x3ddc68), -10.6, 6.5, 20.08);
   const hddLed = box(shell, 0.6, 0.6, 0.2, glow(0xffb02e), -9.4, 6.5, 20.08);
   label(shell, 'KALIN STOEV · PERSONAL COMPUTER', 15, 1.1, -12.5, 8.6, 20.02, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
   applauseSticker(shell, 13.75, 7.55, 20.03);
   dopeZooSticker(shell, 7.4, 7.3, 20.035);
-  raidSticker(shell, -15.6, 3.2, 20.03);
+  hordeSticker(shell, -15.6, 3.3, 20.03);
+
+  // PC speaker on the floor, front-panel LED wires to the board, a case fan on the rear panel
+  cyl(shell, 1.9, 1.1, BLACK, -19.6, 1.05, 14.5); cyl(shell, 1.3, 0.1, 0x3b3b3b, -19.6, 1.62, 14.5); cyl(shell, 0.5, 0.14, STEEL, -19.6, 1.66, 14.5);
+  [0xd23b3b, 0xf2efe4, 0x3ddc68, 0x2d4ea3].forEach((c, i) =>
+    quiet(tube(shell, [[-10.8 + i * 0.4, 6.4, 18], [-13 + i * 0.3, 3.4, 16], [-18.8 + i * 0.25, 2.2, 9], [-18.6 + i * 0.3, 1.7, 5.1]], 0.1, c)));
+  box(shell, 2.2, 0.5, 0.5, BLACK, -18.1, 1.6, 4.85);                                    // front-panel header
+  box(shell, 7.4, 7.4, 1.6, 0x1b1b1b, -5.5, 6.4, -18.8);
+  const caseFan = new THREE.Group(); caseFan.position.set(-5.5, 6.4, -17.95); shell.add(caseFan);
+  cyl(caseFan, 1.2, 0.3, 0x2a2a2a, 0, 0, 0).rotation.x = Math.PI / 2;
+  for (let i = 0; i < 7; i++) {
+    const a = i / 7 * Math.PI * 2;
+    box(caseFan, 2.2, 1.1, 0.08, 0x3d3d3d, Math.cos(a) * 2.1, Math.sin(a) * 2.1, 0).rotation.set(0.35, 0, a, 'ZXY');
+  }
+  add(shell, new THREE.TorusGeometry(3.4, 0.14, 6, 40), STEEL, -5.5, 6.4, -17.8);
+  [1.2, 2.3].forEach(r => add(shell, new THREE.TorusGeometry(r, 0.09, 6, 32), STEEL, -5.5, 6.4, -17.8));
+  quiet(tube(shell, [[-5.5, 3, -18.4], [-6.5, 2, -17.2], [-9.6, 1.8, -15]], 0.1, 0xb3261e));
 
   /* motherboard → Education */
   const board = part('board', 0);
@@ -52,6 +90,33 @@ export function buildMachine(scene) {
     cyl(board, 0.42, 1.3, CAP, x, 2, z); cyl(board, 0.43, 0.06, STEEL, x, 2.68, z);
   });
   [1, 2.4, 3.8].forEach(z => box(board, 3.4, 0.4, 0.9, BLACK, -18, 1.55, z));
+  { // copper traces and solder points, drawn once
+    const cv = document.createElement('canvas'); cv.width = 520; cv.height = 480;
+    const g = cv.getContext('2d'); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.strokeStyle = 'rgba(150,225,175,.38)'; g.fillStyle = 'rgba(214,196,120,.7)'; g.lineWidth = 2;
+    for (let i = 0; i < 46; i++) {
+      let x = rnd() * 520, y = rnd() * 480; g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 3; k++) {
+        const len = 30 + rnd() * 90;
+        if (k % 2 === (i % 2)) x += (rnd() > 0.5 ? 1 : -1) * len; else { const d = (rnd() > 0.5 ? 1 : -1) * 16; x += d; y += rnd() > 0.5 ? 16 : -16; g.lineTo(x, y); y += (rnd() > 0.5 ? 1 : -1) * len; }
+        g.lineTo(x, y);
+      }
+      g.stroke(); g.fillRect(x - 3, y - 3, 6, 6);
+    }
+    for (let i = 0; i < 5; i++) for (let k = 0; k < 9; k++) g.fillRect(30 + k * 7, 300 + i * 7, 3, 3);       // a via field
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const t = add(board, new THREE.PlaneGeometry(26, 24), new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -1 }), -8, 1.36, -7);
+    t.rotation.x = -Math.PI / 2; t.castShadow = false;
+  }
+  // voltage regulators: finned heat sink, two copper chokes, a crystal, jumpers, small ICs, a floppy header
+  box(board, 3.2, 0.5, 1.6, BLACK, -5.6, 1.6, -15.2);
+  for (let i = 0; i < 6; i++) box(board, 0.2, 1.5, 1.6, STEEL, -6.9 + i * 0.52, 2.6, -15.2);
+  [[-2.4, -16], [-2.4, -13.2]].forEach(([x, z]) => { add(board, new THREE.TorusGeometry(0.75, 0.38, 8, 20), 0xb87333, x, 1.75, z).rotation.x = Math.PI / 2; });
+  cyl(board, 0.45, 1.5, 0xc9ced2, -9.2, 1.8, -13.2).rotation.z = Math.PI / 2;
+  [0, 1, 2].forEach(i => box(board, 0.45, 0.6, 0.9, i === 1 ? 0x2d4ea3 : 0xd23b3b, -9.8 + i * 0.7, 1.65, 1.6));
+  [[-8.4, -0.6, 2.2, 1], [-6.6, 1.4, 1.2, 2], [-10, -9.6, 1.6, 1], [3, -3.9, 1, 1.6], [-20, -1, 0.9, 1.8]].forEach(([x, z, w, d]) => box(board, w, 0.28, d, BLACK, x, 1.49, z));
+  for (let i = 0; i < 7; i++) box(board, 0.3, 0.16, 0.7, i % 2 ? 0x2a2a2a : 0xc9b68a, -9 + i * 0.6, 1.43, -2.4);   // resistor row
+  box(board, 3.4, 0.7, 0.8, BLACK, 0.5, 1.7, 4.35);                                           // floppy header
   label(board, 'KALIN STOEV MAINBOARD', 9, 0.8, -6.5, 1.37, 3.4, { bg: '#1e6b45', fg: '#d5ecdb' });
 
   /* CPU → About */
@@ -76,6 +141,7 @@ export function buildMachine(scene) {
     for (let k = 0; k < 6; k++) box(ram, 0.34, 1.4, 1.5, BLACK, x, 3.5, -17.3 + k * 2);
     box(ram, 0.2, 0.3, 12.2, GOLD, x, 2.0, -12.3);
   }
+  label(ram, '32MB SDRAM · PC100', 6, 0.8, 2.61, 4.2, -12.3, { face: 'side' });
   outline(ram);
 
   /* chipset → How I work */
@@ -111,6 +177,10 @@ export function buildMachine(scene) {
   const psu = part('psu', 4);
   box(psu, 14, 8.6, 14, STEEL, 14, 4.8, -12.4);
   outline(psu);
+  for (let i = 0; i < 9; i++) box(psu, 0.55, 3.2, 0.08, 0x3a4144, 9.6 + i * 1.15, 6.7, -5.37);     // vent slots
+  label(psu, '⚠ NO USER SERVICEABLE PARTS', 6, 0.9, 12.6, 4.4, -5.36, { bg: '#e8c21a', fg: '#1b1b1b', face: 'front' });
+  box(psu, 1.4, 1, 0.3, BLACK, 19.4, 3, -5.3); box(psu, 0.5, 0.5, 0.34, 0xb3261e, 19.4, 3, -5.3);   // voltage switch
+  screws(psu, 14, 9.1, -12.4, 14, 14);
   label(psu, '200W AT POWER SUPPLY', 7, 3.2, 10.6, 9.13, -15.4);
   cyl(psu, 3.6, 0.1, 0x5f686c, 16.4, 9.12, -10.6);
   [3.3, 2.3, 1.3].forEach(r => { add(psu, new THREE.TorusGeometry(r, 0.12, 8, 40), 0xd0d5d8, 16.4, 9.2, -10.6).rotation.x = Math.PI / 2; });
@@ -127,20 +197,8 @@ export function buildMachine(scene) {
   cyl(hdd, 3.6, 0.12, 0xb0b7ba, -13.6, 3.22, 12.6); cyl(hdd, 0.8, 0.2, STEEL2, -13.6, 3.26, 12.6);
   box(hdd, 4.2, 0.16, 0.6, STEEL2, -10.4, 3.3, 14.6).rotation.y = 0.5;
   cyl(hdd, 0.8, 0.24, STEEL2, -8.7, 3.3, 15.6);
-  { // IDE ribbon: a flat strip from the board header into the back of the drive
-    const path = [[-12, 2, 3.6], [-12, 4.9, 3.2], [-12, 5.3, 5], [-12, 2.6, 6]];
-    const curve = new THREE.CatmullRomCurve3(path.map(a => new THREE.Vector3(...a)));
-    const pos = [], idx = [], N = 32, W = 2.4;
-    for (let i = 0; i <= N; i++) {
-      const q = curve.getPoint(i / N);
-      pos.push(q.x - W, q.y, q.z, q.x + W, q.y, q.z);
-      if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-    add(hdd, geo, new THREE.MeshStandardMaterial({ color: 0xb9bdbf, side: THREE.DoubleSide, roughness: 0.9 }), 0, 0, 0);
-    tube(hdd, path.map(([x, y, z]) => [x - 2.4, y, z]), 0.09, 0xc0392b);
-  }
+  ribbon(hdd, [[-12, 2, 3.6], [-12, 4.9, 3.2], [-12, 5.3, 5], [-12, 2.6, 6]], 2.4);   // IDE ribbon from the board header
+  screws(hdd, -12, 3.2, 12, 10, 12);
 
   /* floppy drive → CV */
   const floppy = part('floppy', 5);
@@ -150,15 +208,20 @@ export function buildMachine(scene) {
   box(floppy, 9, 0.34, 6, 0x2d4ea3, 0, 2.2, 21);        // the disk, half ejected
   label(floppy, 'CV.PDF', 5.6, 2, 0, 2.39, 22.6);
   label(floppy, 'FDD 1.44', 4, 1.2, -2, 3.33, 9);
+  ribbon(floppy, [[0.5, 2.05, 4.35], [0.5, 4.3, 4.2], [0.5, 4.7, 5.5], [0.5, 2.9, 6.05]], 1.6);
+  screws(floppy, 0, 3.3, 12, 10, 12);
   outline(floppy);
 
   /* CD-ROM → Interests */
   const cdrom = part('cdrom', 5);
   box(cdrom, 14.5, 4.2, 13, 0xb9c0c3, 13.75, 2.9, 11.5);
   label(cdrom, 'CD-ROM 24X', 7, 2.4, 11.4, 5.03, 9);
+  screws(cdrom, 13.75, 5, 11.5, 14.5, 13);
+  label(cdrom, 'CLASS 1 LASER PRODUCT', 5, 0.9, 17, 5.03, 15.4, { bg: '#e8c21a', fg: '#1b1b1b' });
+  quiet(tube(cdrom, [[8, 4.2, 5], [3, 6, 2.5], [-8, 8.6, -3], [-17.5, 9.6, -7], [-19.4, 9.3, -9]], 0.13, 0x6f767a));   // audio cable to the sound card
   outline(cdrom);
 
-  return { parts, shell, fan, hddLed };
+  return { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn };
 }
 
 // ApplauseLab's pixel-hand mark, one string per row: g = green, w = white, . = empty.
@@ -262,30 +325,36 @@ function gameDisc(p, x, y, z) {
   return disc;
 }
 
-/** An original gamer sticker: a red-rimmed shield with crossed axes. */
-function raidSticker(p, x, y, z) {
-  return decal(p, 3.4, 4, x, y, z, -0.1, (g, W, H) => {
-    const shield = inset => {
-      g.beginPath();
-      g.moveTo(inset, inset); g.lineTo(W - inset, inset); g.lineTo(W - inset, H * 0.55);
-      g.quadraticCurveTo(W - inset, H * 0.82, W / 2, H - inset);
-      g.quadraticCurveTo(inset, H * 0.82, inset, H * 0.55); g.closePath();
+/** A round "For the Horde" fan sticker: an original red horned war-helm on charcoal (not the game's crest). */
+function hordeSticker(p, x, y, z) {
+  return decal(p, 4.2, 4.2, x, y, z, -0.1, (g, S) => {
+    const c = S / 2;
+    g.fillStyle = '#f2efe4'; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill();            // vinyl edge
+    g.fillStyle = '#1c1f1e'; g.beginPath(); g.arc(c, c, c - 6, 0, 7); g.fill();
+    g.strokeStyle = '#c8261c'; g.lineWidth = 4; g.beginPath(); g.arc(c, c, c - 14, 0, 7); g.stroke();
+    const red = g.createLinearGradient(0, 30, 0, 200); red.addColorStop(0, '#ff4a3a'); red.addColorStop(1, '#a8140e');
+    g.save(); g.translate(c, c - 14); g.scale(0.86, 0.86); g.translate(-128, -128);
+    g.fillStyle = red;
+    const horn = s => {                                                                // s: -1 left, 1 right
+      const X = v => 128 + s * (128 - v);
+      g.beginPath(); g.moveTo(X(92), 122);
+      g.bezierCurveTo(X(40), 122, X(30), 72, X(56), 40);
+      g.bezierCurveTo(X(52), 76, X(68), 96, X(98), 98); g.closePath(); g.fill();
     };
-    g.fillStyle = '#f2efe4'; shield(0); g.fill();                                        // vinyl edge
-    g.fillStyle = '#9e1b1b'; shield(8); g.fill();
-    g.fillStyle = '#1b0f0c'; shield(20); g.fill();
-    const axe = s => {                                                                   // handle + crescent blade
-      g.save(); g.translate(W / 2, H * 0.47); g.rotate(s * 0.72);
-      g.fillStyle = '#7a5230'; g.fillRect(-5, -88, 10, 176);
-      g.fillStyle = '#c9ccd0'; g.beginPath();
-      g.moveTo(4, -78); g.quadraticCurveTo(62, -96, 58, -40); g.quadraticCurveTo(40, -52, 4, -40); g.closePath(); g.fill();
-      g.restore();
-    };
-    axe(-1); axe(1);
-    g.fillStyle = '#e0b45a'; g.textAlign = 'center';
-    g.font = '700 30px Impact, "Arial Narrow Bold", "Arial Black", sans-serif';
-    g.fillText('RAID NIGHT', W / 2, H * 0.2);
-    g.font = '700 20px Impact, "Arial Narrow Bold", sans-serif'; g.fillStyle = '#c94a3a';
-    g.fillText('LVL 60 · NO AFK', W / 2, H * 0.8);
+    horn(-1); horn(1);
+    g.beginPath(); g.moveTo(88, 152);                                                  // helm: dome, cheek guards, nose point
+    g.bezierCurveTo(84, 96, 104, 78, 128, 78); g.bezierCurveTo(152, 78, 172, 96, 168, 152);
+    g.lineTo(160, 198); g.lineTo(141, 172); g.lineTo(128, 208); g.lineTo(115, 172); g.lineTo(96, 198); g.closePath(); g.fill();
+    g.fillStyle = '#1c1f1e';                                                           // visor: slanted eye slits and a nose slot
+    g.beginPath(); g.moveTo(100, 126); g.lineTo(124, 136); g.lineTo(124, 146); g.lineTo(100, 138); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(156, 126); g.lineTo(132, 136); g.lineTo(132, 146); g.lineTo(156, 138); g.closePath(); g.fill();
+    g.fillRect(125, 150, 6, 26);
+    g.restore();
+    g.fillStyle = '#e8e2d0'; g.font = '700 21px Impact, "Arial Narrow Bold", "Arial Black", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const text = 'FOR THE HORDE', r = c - 30;
+    [...text].forEach((ch, i) => {
+      const a = Math.PI / 2 + 0.78 - i / (text.length - 1) * 1.56;
+      g.save(); g.translate(c + Math.cos(a) * r, c + Math.sin(a) * r); g.rotate(a - Math.PI / 2); g.fillText(ch, 0, 0); g.restore();
+    });
   });
 }

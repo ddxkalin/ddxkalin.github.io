@@ -23,7 +23,7 @@ export function buildMonitor(scene, shell, screenEl, stageEl) {
   box(head, 31, 25, 12, BEIGE2, 0, 14.5, -6);
   box(head, 23, 19, 9, BEIGE2, 0, 14, -16);
   box(head, 30.4, 23.2, 0.4, 0x10131a, 0, 15.8, 9.05);
-  box(head, 30, 22.8, 0.1, new THREE.MeshBasicMaterial({ color: 0x0000aa }), 0, 15.8, 9.3);
+  const glass = box(head, 30, 22.8, 0.1, new THREE.MeshBasicMaterial({ color: 0x0000aa }), 0, 15.8, 9.3);
   label(head, 'KALIN STOEV · VISION 15', 10, 1, -9.5, 2.2, 9.03, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
   box(head, 0.6, 0.6, 0.2, glow(0x3ddc68), 13.5, 2.2, 9.05);
   cyl(head, 0.9, 0.4, BEIGE2, 10.5, 2.2, 9.1).rotation.x = Math.PI / 2;
@@ -48,5 +48,5 @@ export function buildMonitor(scene, shell, screenEl, stageEl) {
   box(shell, 1.7, 1.1, 1.4, 0x2a5db0, SLOTS[2], 5.2, -20.7);
   tube(shell, [[SLOTS[2], 5.2, -21.3], [-15, 1.2, -25], [-6, 0.5, -29], [20, 0.5, -31], [40, 0.5, -31], [46.5, 3, -30], [47, 13, -26.5]], 0.45, 0x8a8f92);
 
-  return { mon, css, cssRenderer, center, normal };
+  return { mon, css, cssRenderer, center, normal, glass };
 }

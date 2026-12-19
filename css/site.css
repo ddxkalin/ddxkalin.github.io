@@ -207,6 +207,18 @@ html.flat, html.flat body { height: auto; }
 @media (max-width: 600px) { .flat .menu { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .flat .screen { font-size: 19px; } }
 
+/* ---------- the tube switching on (opening shot) ---------- */
+.crt-power { display: none; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit; }
+.screen.is-off .crt-power { display: block; background: #050607; }
+.screen.is-warm .crt-power { display: block; animation: crt-open 1.25s linear forwards;
+  background: linear-gradient(#050607 0 0) top / 100% 50.5% no-repeat, linear-gradient(#050607 0 0) bottom / 100% 50.5% no-repeat; }
+.screen.is-warm .crt-power::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 2px); height: 4px;
+  background: #fff; box-shadow: 0 0 22px 6px #cfe0ff; transform: scaleX(0); animation: crt-line 1.25s ease-out forwards; }
+.screen.is-warm .crt-power::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #e4ecff; opacity: 0; animation: crt-flash 1.25s linear forwards; }
+@keyframes crt-line { 0% { transform: scaleX(0); opacity: 1; } 8% { transform: scaleX(.02); } 30% { transform: scaleX(1); opacity: 1; } 55%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes crt-open { 0%, 30% { background-size: 100% 50.5%, 100% 50.5%; } 58%, 100% { background-size: 100% 0, 100% 0; } }
+@keyframes crt-flash { 0%, 30% { opacity: 0; } 44% { opacity: .6; } 60% { opacity: .18; } 68% { opacity: .3; } 100% { opacity: 0; } }
+
 /* ---------- Floppy, the tour guide (js/screen.js) ---------- */
 .guide { position: absolute; right: 18px; bottom: 34px; z-index: 3; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
 .guide[hidden] { display: none; }

@@ -5,6 +5,10 @@ import { buildMachine } from './machine.js';
 import { buildMonitor } from './monitor.js';
 import { createRig } from './camera.js';
 import { buildRoom, ROOM_BG } from './room.js';
+import { buildHand } from './hand.js';
+
+const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const outCubic = k => 1 - (1 - k) ** 3, inCubic = k => k * k * k, inOut = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 
 export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, onMonitor }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -24,7 +28,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   sun.target.position.set(15, 0, 0); scene.add(sun, sun.target);
   const room = buildRoom(scene, { flat, reduce });
 
-  const { parts, shell, fan, hddLed } = buildMachine(scene);
+  const { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn } = buildMachine(scene);
   const monitor = flat ? null : buildMonitor(scene, shell, screenEl, stageEl);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 1, 600);
@@ -33,6 +37,39 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   controls.minDistance = 22; controls.maxPolarAngle = 1.5;
   if (!flat) { controls.minAzimuthAngle = -0.75; controls.maxAzimuthAngle = 1.45; }   // the monitor never ends up behind the PC
   const rig = createRig(camera, controls, { flat, reduce, screen: monitor });
+
+  /* power: the opening shot starts with the machine off, then a hand presses the button */
+  let powered = true, lit = true, press = null;
+  const hand = buildHand(scene);
+  hand.rotation.order = 'YXZ'; hand.rotation.set(-0.07, flat ? 0.56 : 0.72, 0.12);   // reaching in from the viewer's right
+  const BTN = new THREE.Vector3(-18.5, 6.5, 20.34), ARM = new THREE.Vector3(0, 0, 1).applyEuler(hand.rotation);
+  const BTN_Z = powerBtn.position.z;
+  const ledOn = powerLed.material.color.clone();
+  function setPower(on, tube = on) {                              // tube: the monitor lags a moment behind the PC
+    powered = on; lit = tube;
+    powerLed.material.emissiveIntensity = on ? 0.9 : 0; powerLed.material.color.copy(ledOn).multiplyScalar(on ? 1 : 0.25);
+    monitor?.glass.material.color.set(tube ? 0x0000aa : 0x050607);
+  }
+  function endPress(ok) {
+    const p = press; press = null;
+    hand.visible = false; powerBtn.position.z = BTN_Z;
+    if (!p.resolved) p.resolve(ok);
+  }
+  function stepPress(t) {
+    const p = press; p.t0 ??= t;
+    const ms = p.freeze ?? t - p.t0;
+    if (!p.alive()) return endPress(false);
+    const reach = outCubic(span(ms, 250, 1150)), push = Math.sin(Math.PI * span(ms, 1250, 1650)), away = inCubic(span(ms, 1700, 2300));
+    const back = 1 - reach + away;                                  // 1 = arm pulled out of frame
+    hand.visible = true;
+    hand.position.copy(BTN).addScaledVector(ARM, 1.3 * (1 - push) + back * 46);
+    hand.position.y -= back * 5; hand.position.z -= 0.35 * push;
+    powerBtn.position.z = BTN_Z - 0.35 * push;
+    if (!p.resolved) rig.pov(1, inOut(span(ms, 0, 900)));           // glance at the button
+    if (!p.fired && ms >= 1450) { p.fired = true; setPower(true, false); p.onContact?.(); }
+    if (!p.resolved && ms >= 1750) { p.resolved = true; p.resolve(true); }   // the caller moves on while the arm withdraws
+    if (ms >= 2300) endPress(true);
+  }
 
   /* picking */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -86,10 +123,12 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
       g.position.y += (goal - g.position.y) * (reduce ? 1 : 0.12);
       u.outline.visible = id === selected || id === hover || id === hinted;
     }
-    if (!reduce) fan.rotation.y -= selected === 'cpu' || hover === 'cpu' ? 0.5 : 0.16;
+    if (press) stepPress(t);
+    if (!reduce && powered) caseFan.rotation.z -= 0.22;
+    if (!reduce && powered) fan.rotation.y -= selected === 'cpu' || hover === 'cpu' ? 0.5 : 0.16;
     const blink = t % 1700;
-    hddLed.material.emissiveIntensity = blink < 120 || (blink > 400 && blink < 520) ? 1.2 : 0.1;
-    room.update(t);
+    hddLed.material.emissiveIntensity = powered && (blink < 120 || (blink > 400 && blink < 520)) ? 1.2 : 0.1;
+    room.update(t, lit);
     rig.update(t);
     renderer.render(scene, camera);
     if (monitor) {
@@ -106,6 +145,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
         if (pick({ clientX: x, clientY: y }) === id) return { x, y };
       return null;
     };
+    window.__hand = ms => { rig.pov(1, 1); press = { alive: () => true, resolve() {}, resolved: true, freeze: ms }; };   // hold the power-button press at a moment
     window.__cam = (pos, look) => { rig.interrupt(); camera.position.set(...pos); controls.target.set(...look); controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; controls.minDistance = 1; };
     window.__elev = () => { const o = camera.position.clone().sub(controls.target); return o.y / o.length(); };
     window.__where = id => {
@@ -129,6 +169,13 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
       else rig.home();
     },
     pov(k) { rig.pov(k); },
+    /** Machine on or off: power LED, fans, drive light, the glow of the tube on the desk. */
+    power: setPower,
+    /** Opening shot, part two: a hand reaches in and presses the power button. Resolves false if alive() goes false. */
+    pressPower({ alive, onContact }) {
+      if (press) endPress(false);
+      return new Promise(resolve => { press = { alive, onContact, resolve }; });
+    },
     homeNow() { selected = null; rig.homeNow(); },
     setDock(on) { if (!monitor) return; if (on) rig.dock(); else if (selected) rig.part(parts[selected]); else rig.home(); },
     hint(id) { hinted = id || null; },
