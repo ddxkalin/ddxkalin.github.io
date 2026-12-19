@@ -325,36 +325,18 @@ function gameDisc(p, x, y, z) {
   return disc;
 }
 
-/** A round "For the Horde" fan sticker: an original red horned war-helm on charcoal (not the game's crest). */
+/** A die-cut sticker from an image file (transparent PNG), facing +z. */
+function imageSticker(p, url, w, h, x, y, z, rot) {
+  const tex = new THREE.TextureLoader().load(url);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, transparent: true, alphaTest: 0.5 }));
+  m.position.set(x, y, z); m.rotation.z = rot; m.receiveShadow = true;
+  p.add(m);
+  return m;
+}
+
+/** Horde sticker: the crest from the image Kalin supplied, die-cut with a white edge (media/img/horde-sticker.png). */
 function hordeSticker(p, x, y, z) {
-  return decal(p, 4.2, 4.2, x, y, z, -0.1, (g, S) => {
-    const c = S / 2;
-    g.fillStyle = '#f2efe4'; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill();            // vinyl edge
-    g.fillStyle = '#1c1f1e'; g.beginPath(); g.arc(c, c, c - 6, 0, 7); g.fill();
-    g.strokeStyle = '#c8261c'; g.lineWidth = 4; g.beginPath(); g.arc(c, c, c - 14, 0, 7); g.stroke();
-    const red = g.createLinearGradient(0, 30, 0, 200); red.addColorStop(0, '#ff4a3a'); red.addColorStop(1, '#a8140e');
-    g.save(); g.translate(c, c - 14); g.scale(0.86, 0.86); g.translate(-128, -128);
-    g.fillStyle = red;
-    const horn = s => {                                                                // s: -1 left, 1 right
-      const X = v => 128 + s * (128 - v);
-      g.beginPath(); g.moveTo(X(92), 122);
-      g.bezierCurveTo(X(40), 122, X(30), 72, X(56), 40);
-      g.bezierCurveTo(X(52), 76, X(68), 96, X(98), 98); g.closePath(); g.fill();
-    };
-    horn(-1); horn(1);
-    g.beginPath(); g.moveTo(88, 152);                                                  // helm: dome, cheek guards, nose point
-    g.bezierCurveTo(84, 96, 104, 78, 128, 78); g.bezierCurveTo(152, 78, 172, 96, 168, 152);
-    g.lineTo(160, 198); g.lineTo(141, 172); g.lineTo(128, 208); g.lineTo(115, 172); g.lineTo(96, 198); g.closePath(); g.fill();
-    g.fillStyle = '#1c1f1e';                                                           // visor: slanted eye slits and a nose slot
-    g.beginPath(); g.moveTo(100, 126); g.lineTo(124, 136); g.lineTo(124, 146); g.lineTo(100, 138); g.closePath(); g.fill();
-    g.beginPath(); g.moveTo(156, 126); g.lineTo(132, 136); g.lineTo(132, 146); g.lineTo(156, 138); g.closePath(); g.fill();
-    g.fillRect(125, 150, 6, 26);
-    g.restore();
-    g.fillStyle = '#e8e2d0'; g.font = '700 21px Impact, "Arial Narrow Bold", "Arial Black", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const text = 'FOR THE HORDE', r = c - 30;
-    [...text].forEach((ch, i) => {
-      const a = Math.PI / 2 + 0.78 - i / (text.length - 1) * 1.56;
-      g.save(); g.translate(c + Math.cos(a) * r, c + Math.sin(a) * r); g.rotate(a - Math.PI / 2); g.fillText(ch, 0, 0); g.restore();
-    });
-  });
+  return imageSticker(p, 'media/img/horde-sticker.png', 2.6, 2.6 * 392 / 256, x, y, z, -0.08);
 }

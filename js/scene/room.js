@@ -235,6 +235,16 @@ export function buildRoom(scene, { flat, reduce = false }) {
   add(cf, new THREE.BoxGeometry(8, 0.5, 10), [dark, dark, std({ map: shellTex, roughness: 0.6 }), dark, dark, dark], 0, 0.25, 0);
   add(cf, new THREE.BoxGeometry(8.6, 0.62, 10.4), [card, card, std({ map: sleeveTex, roughness: 0.9 }), card, card, card], -4.2, 0.26, 0.1).rotation.y = 0.04;
 
+  // a tin of nicotine pouches in front of the PC; lid printed from the photo Kalin supplied (media/img/zyn-lid.png)
+  const zyn = new THREE.Group(); zyn.position.set(-14, 0, 30); zyn.rotation.y = 0.5; room.add(zyn);
+  const tinWhite = std({ color: 0xf4f4f6, roughness: 0.35 });
+  const lidTex = new THREE.TextureLoader().load('media/img/zyn-lid.png');
+  lidTex.colorSpace = THREE.SRGBColorSpace; lidTex.anisotropy = 8;
+  add(zyn, new THREE.CylinderGeometry(3.3, 3.3, 1.1, 48), tinWhite, 0, 0.55, 0);                     // base
+  add(zyn, new THREE.CylinderGeometry(3.45, 3.45, 0.6, 48), tinWhite, 0, 1.35, 0);                   // lid rim
+  add(zyn, new THREE.CylinderGeometry(3.42, 3.42, 0.02, 64),
+    [tinWhite, std({ map: lidTex, roughness: 0.3, transparent: true, alphaTest: 0.5 }), tinWhite], 0, 1.66, 0).castShadow = false;
+
   // power strip with cables to the PC and the monitor
   const strip = new THREE.Group(); strip.position.set(22, 0, -36); room.add(strip);
   box(strip, 18, 1.6, 3.2, 0xe8e3d3, 0, 0.8, 0);
