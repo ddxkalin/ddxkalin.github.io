@@ -50,7 +50,7 @@ export const SECTIONS = [
       { h: 'xHeal' },
       { p: 'An AI-powered health app that makes health understandable before it becomes critical, so people act early instead of reacting late. Live on the App Store in the US and EU.' },
       { h: 'ApplauseLab' },
-      { p: 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security.' },
+      { p: 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.' },
       { h: 'Latest products' },
       { list: [
         ['Show-Off', 'App tours for React Native and Expo ↗', 'https://showoff.applauselab.ai'],
@@ -75,6 +75,7 @@ export const SECTIONS = [
     blocks: [
       { stack: [
         ['DIMM 1 · Agents', 'Agentic AI, Hermes agents, harness building, MCP servers, LangGraph, LangChain, Flowise'],
+        ['DIMM 1a · Agent protocols', 'Model Context Protocol (MCP): building servers and connecting tools and data to agents · Agent-to-Agent (A2A): agents that discover each other and hand work over'],
         ['DIMM 1b · Harnesses & AI coding', 'Durable agent runs, agent memory, context budgets and compaction, Claude Code, OpenCode, context engineering (AGENTS.md, CONTEXT.md), spec-driven development'],
         ['DIMM 2 · Models I work with', 'APIs: Anthropic, OpenAI, Amazon Bedrock · Open-weight SLMs and LLMs: GLM, Kimi, DeepSeek, Mistral, HY4'],
         ['DIMM 2a · Model engineering', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
@@ -90,7 +91,7 @@ export const SECTIONS = [
         ['BIOS · Cloud & platforms', 'AWS, Terraform, Docker and Docker Compose, Kubernetes (canary releases, AWS ALB ingress), CI/CD, ServiceNow, ITSM'],
         ['Control unit · Leadership', 'Led engineering teams successfully twice; supervised and mentored an intern at ApplauseLab for five months'],
         ['Firmware · Practice', 'System architecture, Mermaid diagrams, Agile, Kanban, Jira, Git'],
-        ['I/O · Pre-sales', 'Pre-sales, product demos, client workshops'],
+        ['I/O · Consulting & pre-sales', 'AI adoption consulting for businesses, pre-sales, product demos, client workshops'],
         ['CPU flags · How I run', 'Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred'],
       ] },
     ],
@@ -104,7 +105,7 @@ export const SECTIONS = [
         { role: 'Co-Founder & Head of Engineering', org: 'xHeal.ai', now: true, dates: 'Jun 2025 – now', place: 'Miami · remote',
           note: 'Designed and built xHeal from the ground up: AI-powered wellness, live in the US and EU.' },
         { role: 'Co-Founder & Head of Engineering', org: 'ApplauseLab', now: true, dates: 'Jan 2025 – now', place: 'Varna · remote',
-          note: 'Lead engineering of Atelier (app.atlr.ai), the AI operating system we build AI-native companies on, plus AgentPacks, integrations, evaluation systems and security.' },
+          note: 'Lead engineering of Atelier (app.atlr.ai), the AI operating system we build AI-native companies on, plus AgentPacks, integrations, evaluation systems and security. Consulted many client businesses on adopting AI: where it pays off, which workflow to start with and how to keep people in control.' },
         { role: 'Founder & CEO', org: 'BrainTech', now: true, dates: 'Sep 2022 – now', place: 'Sofia · remote',
           note: 'Boutique consultancy: AI-native applications, custom agent workflows, enterprise integrations.' },
         { role: 'Head of Engineering', org: 'MindNest', dates: 'Mar 2025 – Jul 2026', place: 'Varna · remote',
@@ -291,8 +292,9 @@ export const PROJECTS = [
     about: 'ApplauseLab takes repeatable work off a team’s desk and turns it into supervised AI workflows. The client sets the rules and approval points; the workflow prepares, checks and follows through. Work starts with one workflow, a definition workshop and a proposal, then moves into production step by step.',
     did: [
       'Lead engineering of Atelier (app.atlr.ai), the AI operating system ApplauseLab builds AI-native companies on: governed agents with receipts and approvals, one data spine, CRM/ERP modules, and deployment as SaaS or in the customer’s own cloud (see the Atelier project)',
+      'Consulted many client businesses on AI adoption: workshops to find the right first workflow, then pilots that grew into daily use',
       'AgentPacks: packaged agents and skills for recurring business work',
-      'Integrations with the tools clients already use',
+      'Integrations with the tools clients already use, including Model Context Protocol (MCP) servers and Agent-to-Agent (A2A) hand-offs',
       'Evaluation systems and security for agents in production',
     ],
     stack: ['TypeScript', 'Effect', 'Anthropic', 'OpenAI', 'AWS'],
