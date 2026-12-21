@@ -104,24 +104,29 @@ Supervised AI operations for growing companies. I lead the engineering of Atelie
 
 ## How I work
 
-Start with one valuable workflow. Build a supervised pilot, validate it with the people who know the work, then move it into production step by step.
+1. **Start:** with one valuable workflow
+2. **Pilot:** build it, supervised
+3. **Validate:** with the people who know the work
+4. **Production:** move it in step by step
 
-- Architecture first: design before code
-- Automate the boring: CI/CD, best practices
-- Teach as I go: workshops, mentoring
+### On every project
+
+- **Architecture first:** Design before code.
+- **Automate the boring:** CI/CD and best practices.
+- **Teach as I go:** Workshops and mentoring.
 
 ## What drives me
 
-- Freedom: working from anywhere
-- Travel: new places, new cultures
-- Impact: software that helps people
+- **Freedom:** Working from anywhere.
+- **Travel:** New places, new cultures.
+- **Impact:** Software that helps people.
 
 ## Interests
 
-- Track 1: coffee
-- Track 2: helping people into IT
-- Track 3: adrenaline sports
-- Track 4: the sea
+- **Coffee:** See the mug on the desk
+- **Helping people into IT:** BalchikCon: talks, workshops and mentors
+- **Adrenaline sports:** DopeZoo: riders and freerunners
+- **The sea:** Balchik, on the Black Sea
 
 ## Recommendations
 

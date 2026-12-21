@@ -6,10 +6,14 @@
  *   { h: 'text' }                 sub-heading
  *   { dl: [[label, value], …] }   label : value rows
  *   { list: [[left, right, href?], …] }   two-column rows, optional link
+ *   { steps: [[icon, title, text], …] }   a numbered flow, left to right
+ *   { cards: [[icon, title, text], …] }   one panel each, icon on the left
+ *   { tracks: [[icon, title, text], …] }  the CD player's track list
  *   { projects: true }            the project folder list
  *   { download: 'cv' }            CV download button (uses PROFILE.cv)
  * guide: what Floppy, the on-screen tour guide, says about the section.
  * desk: the section's icon on the KS/OS desktop: pixel icon name (js/os/icons.js), label, and its 8.3 file name in the terminal.
+ * view (optional): a window of its own instead of Notepad: { title, w } or { player: true }.
  * A value of null renders as "to be added".
  *
  * After editing, run `node scripts/build-agent-files.mjs` to refresh llms.txt, llms-full.txt and sitemap.xml.
@@ -207,42 +211,48 @@ export const SECTIONS = [
   },
   {
     slug: 'how-i-work', title: 'How I work',
-    desk: { icon: 'gear', label: 'How I work', file: 'HOWIWORK.TXT' },
+    desk: { icon: 'gear', label: 'How I work', file: 'HOWIWORK.TXT' }, view: { title: 'Project plan', w: 560 },
     guide: 'How Kalin runs a project: start with one workflow, pilot it, then grow it.',
     heading: 'How I run a project',
     blocks: [
-      { p: 'Start with one valuable workflow. Build a supervised pilot, validate it with the people who know the work, then move it into production step by step.' },
-      { list: [
-        ['Architecture first', 'design before code'],
-        ['Automate the boring', 'CI/CD, best practices'],
-        ['Teach as I go', 'workshops, mentoring'],
+      { steps: [
+        ['zoom', 'Start', 'with one valuable workflow'],
+        ['gear', 'Pilot', 'build it, supervised'],
+        ['quote', 'Validate', 'with the people who know the work'],
+        ['flag', 'Production', 'move it in step by step'],
+      ] },
+      { h: 'On every project' },
+      { cards: [
+        ['notepad', 'Architecture first', 'Design before code.'],
+        ['terminal', 'Automate the boring', 'CI/CD and best practices.'],
+        ['books', 'Teach as I go', 'Workshops and mentoring.'],
       ] },
     ],
   },
   {
     slug: 'what-drives-me', title: 'What drives me',
-    desk: { icon: 'bolt', label: 'What drives me', file: 'DRIVES.TXT' },
+    desk: { icon: 'bolt', label: 'What drives me', file: 'DRIVES.TXT' }, view: { title: 'What drives me', w: 400 },
     guide: 'What keeps him going, in three lines.',
     heading: 'What keeps me going',
     blocks: [
-      { list: [
-        ['Freedom', 'working from anywhere'],
-        ['Travel', 'new places, new cultures'],
-        ['Impact', 'software that helps people'],
+      { cards: [
+        ['globe', 'Freedom', 'Working from anywhere.'],
+        ['plane', 'Travel', 'New places, new cultures.'],
+        ['heart', 'Impact', 'Software that helps people.'],
       ] },
     ],
   },
   {
     slug: 'interests', title: 'Interests',
-    desk: { icon: 'cd', label: 'Interests', file: 'INTEREST.TXT' },
+    desk: { icon: 'cd', label: 'Interests', file: 'INTEREST.TXT' }, view: { player: true },
     guide: 'The things he plays on repeat away from the keyboard.',
     heading: 'Now playing',
     blocks: [
-      { list: [
-        ['Track 1', 'coffee'],
-        ['Track 2', 'helping people into IT'],
-        ['Track 3', 'adrenaline sports'],
-        ['Track 4', 'the sea'],
+      { tracks: [
+        ['coffee', 'Coffee', 'See the mug on the desk'],
+        ['computer', 'Helping people into IT', 'BalchikCon: talks, workshops and mentors'],
+        ['bolt', 'Adrenaline sports', 'DopeZoo: riders and freerunners'],
+        ['wave', 'The sea', 'Balchik, on the Black Sea'],
       ] },
     ],
   },

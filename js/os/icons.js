@@ -7,6 +7,9 @@ const PAL = {
 };
 
 const ART = {
+  plane: ['................', '.......kk.......', '......kwwk......', '......kwwk......', '......kwwk......', '.....kkwwkk.....', '...kkwwwwwwkk...', '.kkwwwwwwwwwwkk.', 'kwwwwwwwwwwwwwwk', 'kkkkkkwwwwkkkkkk', '......kwwk......', '......kwwk......', '.....kwwwwk.....', '....kwwrrwwk....', '....kkkkkkkk....', '................'],
+  heart: ['................', '..kkkk....kkkk..', '.krrrrk..krrrrk.', 'krwwrrrkkrrrrrrk', 'krwrrrrrrrrrrrrk', 'krrrrrrrrrrrrrrk', 'krrrrrrrrrrrrrRk', '.krrrrrrrrrrrRk.', '..krrrrrrrrrRk..', '...krrrrrrrRk...', '....krrrrrRk....', '.....krrrRk.....', '......krRk......', '.......kk.......'],
+  wave: ['................', '...........yy...', '......kkk.yyyy..', '....kkwwwkyyyy..', '...kwwBBBwkyy...', '..kwBBBkBBwk....', '..kBBBk.kBk.....', '.kBBBBk..k......', '.kBBBBBkk...kkk.', 'kBBBBBBBBkkkBBBk', 'kBBCCBBBBBBBBCBk', 'kBCBBCCBBCCBCBBk', 'kBBBBBBCCBBCBBBk', 'kkkkkkkkkkkkkkkk'],
   computer: ['................', '..kkkkkkkkkkkk..', '..ksssssssssk...', '..ksbbbbbbbsk...', '..ksbCCbbbbsk...', '..ksbbGbbbbsk...', '..ksbbbbbbbsk...', '..ksssssssssk...', '..kkkkkkkkkkk...', '.....kSSSk......', '...kkkkkkkkk....', '..ksssssssssk...', '..ksSSSSSGSsk...', '..kkkkkkkkkkk...'],
   folder: ['................', '..kkkkk.........', '.kyyyyyk........', '.kyyyyyykkkkkkk.', '.kywwwwwwwwwwyk.', '.kyyyyyyyyyyyok.', '.kyyyyyyyyyyyok.', '.kyyyyyyyyyyyok.', '.kyyyyyyyyyyyok.', '.kyyyyyyyyyyyok.', '.kyyyyyyyyyyyok.', '.kooooooooooook.', '.kkkkkkkkkkkkkk.'],
   notepad: ['..kkkkkkkkkk....', '..kwwwwwwwwkk...', '..kwkkkkkwwkwk..', '..kwwwwwwwwkkkk.', '..kwkkkkkkkwwwk.', '..kwwwwwwwwwwwk.', '..kwkkkkkkkkwwk.', '..kwwwwwwwwwwwk.', '..kwkkkkkkwwwwk.', '..kwwwwwwwwwwwk.', '..kwkkkkkkkkwwk.', '..kwwwwwwwwwwwk.', '..kkkkkkkkkkkkk.'],

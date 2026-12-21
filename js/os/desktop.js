@@ -137,9 +137,37 @@ export function createDesktop(screenEl, hooks) {
     if (s.slug === 'projects') return openExplorer(s);
     if (s.slug === 'contact') return openDialUp(s);
     if (s.slug === 'cv') return openDriveA(s, fromUser);
-    open({ id: 'doc', ico: s.desk.icon, title: `${s.desk.file} - Notepad`, x: 84, y: 14, w: 462, h: 384, menu: MENU, onClose: goHome,
+    if (s.view?.player) return openPlayer(s);
+    const own = s.view ? { title: s.view.title, x: 64, y: 12, w: s.view.w, h: 'auto' } : { title: `${s.desk.file} - Notepad`, x: 84, y: 14, w: 462, h: 384, menu: MENU };
+    open({ id: 'doc', ico: s.desk.icon, ...own, onClose: goHome,
       body: `<div class="ks-doc ks-sunk" tabindex="0"><h2 tabindex="-1">${esc(s.heading)}</h2>${s.blocks.map(blockHTML).join('')}</div>`,
-      status: `<span>${SECTIONS.indexOf(s) + 1} / ${SECTIONS.length}</span><span><button type="button" data-act="prev">◂ Prev</button> <button type="button" data-act="next">Next ▸</button></span>` });
+      status: pager(s) });
+  }
+  const pager = s => `<span><button type="button" data-act="prev">◂ Prev</button> ${SECTIONS.indexOf(s) + 1} / ${SECTIONS.length} <button type="button" data-act="next">Next ▸</button></span>`;
+  // Interests: a CD player. The display counts and moves on by itself; there is no audio.
+  function openPlayer(s) {
+    const list = s.blocks.find(b => b.tracks).tracks, two = n => String(n).padStart(2, '0');
+    const el = open({ id: 'doc', ico: 'cd', title: 'CD Player', x: 84, y: 14, w: 420, h: 'auto', onClose: goHome,
+      body: `<div class="ks-cd"><div class="ks-lcd ks-sunk"><h2 tabindex="-1">${esc(s.heading)}</h2><b data-cd="no"></b><span data-cd="time"></span><p data-cd="name"></p>
+          <div class="ks-eq" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${-(i * 7 % 10) / 10}s;animation-duration:${0.7 + (i * 5 % 6) / 10}s"></i>`).join('')}</div></div>
+        <div class="ks-cdbtns"><button class="ks-b" type="button" data-cdb="-1" aria-label="Previous track">|◂◂</button><button class="ks-b" type="button" data-cdb="0"></button><button class="ks-b" type="button" data-cdb="1" aria-label="Next track">▸▸|</button></div>
+        <ol class="ks-tracks ks-sunk">${list.map(([ico, t, d], i) => `<li><button type="button" data-track="${i}"><span class="n">${two(i + 1)}</span>${icon(ico)}<span><b>${esc(t)}</b><br><small>${esc(d)}</small></span></button></li>`).join('')}</ol></div>`,
+      status: pager(s) });
+    const cd = el.querySelector('.ks-cd'), part = k => cd.querySelector(`[data-cd="${k}"]`), pause = cd.querySelector('[data-cdb="0"]');
+    let at = 0, sec = 0, playing = !still;
+    const draw = () => {
+      part('no').textContent = `[${two(at + 1)}]`; part('time').textContent = `00:${two(sec)}`; part('name').textContent = list[at][1];
+      pause.textContent = playing ? 'Pause' : 'Play'; cd.classList.toggle('paused', !playing);
+      cd.querySelectorAll('[data-track]').forEach((b, i) => b.setAttribute('aria-current', String(i === at)));
+    };
+    const pick = i => { at = (i + list.length) % list.length; sec = 0; draw(); };
+    cd.addEventListener('click', e => {
+      const t = e.target.closest('[data-track]'), b = e.target.closest('[data-cdb]'); if (!t && !b) return;
+      sfx.click();
+      if (t) pick(+t.dataset.track); else if (+b.dataset.cdb) pick(at + +b.dataset.cdb); else { playing = !playing; draw(); }
+    });
+    draw();
+    const tick = setInterval(() => { if (!cd.isConnected) return clearInterval(tick); if (!playing) return; if (++sec > 20) pick(at + 1); else draw(); }, 1000);
   }
   function openExplorer(s) {
     open({ id: 'doc', ico: 'folder', title: 'C:\\PROJECTS', x: 70, y: 18, w: 500, h: 360, menu: MENU.replace('<u>S</u>earch', '<u>V</u>iew'), onClose: goHome,

@@ -24,6 +24,8 @@ function blockMd(b) {
   if (b.h) return `### ${b.h}`;
   if (b.dl) return b.dl.filter(([, v]) => v).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
   if (b.list) return b.list.filter(([, r]) => r).map(([l, r, href]) => `- ${l}: ${href ? `[${r.replace(/\s*↗$/, '')}](${abs(href)})` : r}`).join('\n');
+  if (b.steps) return b.steps.map(([, t, d], i) => `${i + 1}. **${t}:** ${d}`).join('\n');
+  if (b.cards || b.tracks) return (b.cards || b.tracks).map(([, t, d]) => `- **${t}:** ${d}`).join('\n');
   if (b.stack) return b.stack.map(([l, items]) => `- **${l}:** ${items}`).join('\n');
   if (b.jobs) return b.jobs.map(j => `- **${j.role}**, ${j.org}${j.dates ? ` (${j.dates}${j.place ? `, ${j.place}` : ''})` : ''}${j.note ? `. ${j.note}` : ''}`).join('\n');
   if (b.quotes) return b.quotes.map(q => `> ${q.text}\n>\n> — ${q.name}, ${q.title} (${q.relation}, ${q.date})`).join('\n\n');
@@ -122,6 +124,8 @@ const blockHtml = b => {
   if (b.h) return `<h3>${esc(b.h)}</h3>`;
   if (b.dl) return `<ul>${b.dl.filter(([, v]) => v).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join('')}</ul>`;
   if (b.list) return `<ul>${b.list.filter(([, r]) => r).map(([l, r, h]) => `<li>${esc(l)}: ${h ? `<a href="${esc(abs(h))}">${esc(r.replace(/\s*↗$/, ''))}</a>` : esc(r)}</li>`).join('')}</ul>`;
+  if (b.steps) return `<ol>${b.steps.map(([, t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join('')}</ol>`;
+  if (b.cards || b.tracks) return `<ul>${(b.cards || b.tracks).map(([, t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join('')}</ul>`;
   if (b.stack) return `<ul>${b.stack.map(([l, i]) => `<li>${esc(l)}: ${esc(i)}</li>`).join('')}</ul>`;
   if (b.jobs) return `<ul>${b.jobs.map(j => `<li>${esc(j.role)}, ${esc(j.org)}${j.dates ? ` (${esc(j.dates)})` : ''}${j.note ? `. ${esc(j.note)}` : ''}</li>`).join('')}</ul>`;
   if (b.quotes) return b.quotes.map(q => `<blockquote>${esc(q.text)} — ${esc(q.name)}, ${esc(q.title)}</blockquote>`).join('');
