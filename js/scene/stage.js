@@ -6,6 +6,7 @@ import { buildMonitor } from './monitor.js';
 import { createRig } from './camera.js';
 import { buildRoom, ROOM_BG } from './room.js';
 import { buildHand } from './hand.js';
+import { buildModem } from './modem.js';
 
 const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const outCubic = k => 1 - (1 - k) ** 3, inCubic = k => k * k * k, inOut = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
@@ -28,8 +29,9 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   sun.target.position.set(15, 0, 0); scene.add(sun, sun.target);
   const room = buildRoom(scene, { flat, reduce });
 
-  const { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn } = buildMachine(scene);
+  const { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn, turboBtn, turboLed, mhz } = buildMachine(scene);
   const monitor = flat ? null : buildMonitor(scene, shell, screenEl, stageEl);
+  const modem = buildModem(scene);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 1, 600);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -45,11 +47,18 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   const BTN = new THREE.Vector3(-18.5, 6.5, 20.34), ARM = new THREE.Vector3(0, 0, 1).applyEuler(hand.rotation);
   const BTN_Z = powerBtn.position.z;
   const ledOn = powerLed.material.color.clone();
+  let turbo = true, spd = 1;
+  const monLedOn = monitor?.led.material.color.clone();
   function setPower(on, tube = on) {                              // tube: the monitor lags a moment behind the PC
     powered = on; lit = tube;
     powerLed.material.emissiveIntensity = on ? 0.9 : 0; powerLed.material.color.copy(ledOn).multiplyScalar(on ? 1 : 0.25);
     monitor?.glass.material.color.set(tube ? 0x0000aa : 0x050607);
+    if (monitor) { monitor.led.material.emissiveIntensity = tube ? 0.9 : 0; monitor.led.material.color.copy(monLedOn).multiplyScalar(tube ? 1 : 0.25); }
+    mhz.set(on ? String(mhzNow) : null); showTurbo(); modem.power(on);
   }
+  let mhzNow = 66;
+  function showTurbo() { turboLed.material.emissiveIntensity = powered && turbo ? 1 : 0; turboLed.material.color.set(powered && turbo ? 0xffd23a : 0x3a2c20); }
+  const TURBO_Z = turboBtn.position.z;
   function endPress(ok) {
     const p = press; press = null;
     hand.visible = false; powerBtn.position.z = BTN_Z;
@@ -98,7 +107,16 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
     const id = pick(e);
     if (id === 'monitor') onMonitor(); else if (id) onPick(id);
+    if (id === 'turbo' || id === 'degauss' || id === 'monpower') press3d(id);
   });
+
+  // small buttons dip in when clicked
+  const pressed = {};
+  function press3d(id) {
+    const o = id === 'turbo' ? turboBtn : null;
+    if (!o) return;
+    o.position.z = TURBO_Z - 0.18; clearTimeout(pressed[id]); pressed[id] = setTimeout(() => { o.position.z = TURBO_Z - (turbo ? 0.1 : 0); }, 140);
+  }
 
   /* sizing and visibility */
   let visible = true;
@@ -124,8 +142,9 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
       u.outline.visible = id === selected || id === hover || id === hinted;
     }
     if (press) stepPress(t);
-    if (!reduce && powered) caseFan.rotation.z -= 0.22;
-    if (!reduce && powered) fan.rotation.y -= selected === 'cpu' || hover === 'cpu' ? 0.5 : 0.16;
+    if (!reduce && powered) caseFan.rotation.z -= 0.22 / spd;
+    if (!reduce && powered) fan.rotation.y -= (selected === 'cpu' || hover === 'cpu' ? 0.5 : 0.16) / spd;
+    modem.update(t, spd);
     const blink = t % 1700;
     hddLed.material.emissiveIntensity = powered && (blink < 120 || (blink > 400 && blink < 520)) ? 1.2 : 0.1;
     room.update(t, lit);
@@ -147,6 +166,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     };
     window.__hand = ms => { rig.pov(1, 1); press = { alive: () => true, resolve() {}, resolved: true, freeze: ms }; };   // hold the power-button press at a moment
     window.__cam = (pos, look) => { rig.interrupt(); camera.position.set(...pos); controls.target.set(...look); controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; controls.minDistance = 1; };
+    window.__scene = { scene, camera, THREE };
     window.__elev = () => { const o = camera.position.clone().sub(controls.target); return o.y / o.length(); };
     window.__where = id => {
       const g = id === 'monitor' ? monitor?.mon : parts[id]; if (!g) return null;
@@ -179,5 +199,9 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     homeNow() { selected = null; rig.homeNow(); },
     setDock(on) { if (!monitor) return; if (on) rig.dock(); else if (selected) rig.part(parts[selected]); else rig.home(); },
     hint(id) { hinted = id || null; },
+    /** Turbo on or off: the MHz display, the turbo LED, and the fans slow down. mhz overrides the number (cheat). */
+    turbo(on, mhzValue) { turbo = on; spd = on ? 1 : 2; mhzNow = mhzValue || (on ? 66 : 33); if (powered) mhz.set(String(mhzNow)); showTurbo(); turboBtn.position.z = TURBO_Z - (on ? 0.1 : 0); },
+    /** The external modem's lights: dialing while Contact connects. */
+    modem(on) { modem.dial(on); },
   };
 }

@@ -52,9 +52,13 @@ export function buildMachine(scene) {
     gameDisc(shell, 13.75, 2.24, 22.6);
   }
   const powerBtn = cyl(shell, 1.1, 0.4, BEIGE2, -18.5, 6.5, 20.1); powerBtn.rotation.x = Math.PI / 2;   // power button
-  box(shell, 3.4, 1.2, 0.3, BEIGE2, -14.2, 6.5, 20.1);                       // turbo button
+  const turboBtn = box(shell, 3.4, 1.2, 0.3, BEIGE2, -14.2, 6.5, 20.1);     // turbo button: it works
+  turboBtn.userData = { id: 'turbo' };
+  label(shell, 'TURBO', 2.6, 0.5, -14.2, 5.55, 20.02, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
   const powerLed = box(shell, 0.6, 0.6, 0.2, glow(0x3ddc68), -10.6, 6.5, 20.08);
   const hddLed = box(shell, 0.6, 0.6, 0.2, glow(0xffb02e), -9.4, 6.5, 20.08);
+  const turboLed = box(shell, 0.6, 0.6, 0.2, glow(0xffd23a), -8.2, 6.5, 20.08);
+  const mhz = mhzDisplay(shell, -4.6, 6.45, 20.03);
   label(shell, 'KALIN STOEV · PERSONAL COMPUTER', 15, 1.1, -12.5, 8.6, 20.02, { bg: '#d8cdb0', fg: '#8e8469', face: 'front' });
   applauseSticker(shell, 13.75, 7.55, 20.03);
   dopeZooSticker(shell, 7.4, 7.3, 20.035);
@@ -221,7 +225,7 @@ export function buildMachine(scene) {
   quiet(tube(cdrom, [[8, 4.2, 5], [3, 6, 2.5], [-8, 8.6, -3], [-17.5, 9.6, -7], [-19.4, 9.3, -9]], 0.13, 0x6f767a));   // audio cable to the sound card
   outline(cdrom);
 
-  return { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn };
+  return { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn, turboBtn, turboLed, mhz };
 }
 
 // ApplauseLab's pixel-hand mark, one string per row: g = green, w = white, . = empty.
@@ -339,4 +343,38 @@ function imageSticker(p, url, w, h, x, y, z, rot) {
 /** Horde sticker: the crest from the image Kalin supplied, die-cut with a white edge (media/img/horde-sticker.png). */
 function hordeSticker(p, x, y, z) {
   return imageSticker(p, 'media/img/horde-sticker.png', 2.6, 2.6 * 392 / 256, x, y, z, -0.08);
+}
+
+/** The red 7-segment clock display next to the turbo button. set(text) redraws it; set(null) turns it dark. */
+function mhzDisplay(p, x, y, z) {
+  const W = 256, H = 112, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', ' ': '' };
+  function digit(ch, ox, lit) {                                   // a classic slanted 7-segment digit
+    const w = 44, h = 76, t = 9, oy = 18, k = 0.12;
+    const at = (sx, sy) => [ox + sx + (h - sy) * k, oy + sy];
+    const seg = { a: [[t, 0], [w - t, 0], [w - t * 1.6, t], [t * 1.6, t]], d: [[t * 1.6, h - t], [w - t * 1.6, h - t], [w - t, h], [t, h]],
+      g: [[t, h / 2 - t / 2], [w - t, h / 2 - t / 2], [w - t, h / 2 + t / 2], [t, h / 2 + t / 2]],
+      f: [[0, t], [t, t * 1.6], [t, h / 2 - t], [0, h / 2 - t / 2]], b: [[w, t], [w, h / 2 - t / 2], [w - t, h / 2 - t], [w - t, t * 1.6]],
+      e: [[0, h / 2 + t / 2], [t, h / 2 + t], [t, h - t * 1.6], [0, h - t]], c: [[w, h / 2 + t / 2], [w, h - t], [w - t, h - t * 1.6], [w - t, h / 2 + t]] };
+    for (const [s, pts] of Object.entries(seg)) {
+      const on = lit && (SEG[ch] || '').includes(s);
+      g.fillStyle = on ? '#ff3b22' : 'rgba(255,60,30,.08)';
+      g.shadowColor = on ? 'rgba(255,60,30,.9)' : 'transparent'; g.shadowBlur = on ? 10 : 0;
+      g.beginPath(); pts.forEach(([sx, sy], i) => g[i ? 'lineTo' : 'moveTo'](...at(sx, sy))); g.closePath(); g.fill();
+    }
+  }
+  function set(text) {
+    g.shadowBlur = 0; g.fillStyle = '#1a0905'; g.fillRect(0, 0, W, H);
+    const s = String(text ?? '  ').padStart(2, ' ').slice(-2);
+    digit(s[0], 22, text != null); digit(s[1], 84, text != null);
+    g.shadowBlur = 0; g.fillStyle = text != null ? '#c0301c' : 'rgba(192,48,28,.25)'; g.font = '700 26px "IBM Plex Sans", Arial, sans-serif'; g.fillText('MHz', 160, 92);
+    tex.needsUpdate = true;
+  }
+  set('66');
+  box(p, 4.4, 2.1, 0.12, 0x0c0402, x, y, z);                     // bezel window
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(4.1, 1.8), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  m.position.set(x, y, z + 0.07); p.add(m);
+  return { set };
 }

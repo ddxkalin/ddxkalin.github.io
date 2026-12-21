@@ -9,6 +9,7 @@
  *   { projects: true }            the project folder list
  *   { download: 'cv' }            CV download button (uses PROFILE.cv)
  * guide: what Floppy, the on-screen tour guide, says about the section.
+ * desk: the section's icon on the KS/OS desktop: pixel icon name (js/os/icons.js), label, and its 8.3 file name in the terminal.
  * A value of null renders as "to be added".
  *
  * After editing, run `node scripts/build-agent-files.mjs` to refresh llms.txt, llms-full.txt and sitemap.xml.
@@ -30,13 +31,32 @@ export const PROFILE = {
 export const GUIDE = {
   menu: 'Hi, I\'m Floppy! Each item on this menu is a part inside the PC. Want me to walk you through them one by one?',
   boot: 'Booting up. Give me a second…',
-  project: 'This is one project from the hard drive. Use ◂ ▸ to flip through the others, or × to go back to the folder list.',
+  project: 'This is one project from the hard drive. Back and Forward flip through the others; × goes back to the folder.',
+  desktop: 'Welcome to KS/OS! Each icon is a part of Kalin’s story: click one to open it. Old-school? Open the Terminal and type help.',
+};
+
+// KS/OS, the desktop that loads after the BIOS: the extras that are not sections.
+export const DESKTOP = {
+  trash: [
+    ['node_modules\\', '1,204,331 files'],
+    ['TODO_final_v2_REAL.txt', '3 KB'],
+    ['jquery.plugin.min.js', 'from 2009'],
+    ['my-first-website.html', '14 marquees'],
+    ['password.txt', 'hunter2'],
+  ],
+  trashEmpty: 'Cannot delete node_modules: it is being used by another program.',
+  homepage: {
+    title: 'Welcome to Kalin’s Homepage!',
+    marquee: '*** Thanks for stopping by! *** Best viewed at 800 × 600 in 256 colours *** Sign my guestbook before you leave! ***',
+    guestbook: 'Leave your name and one line. It goes straight to my inbox, and I read every entry.',
+  },
 };
 
 // id = the part in the 3D machine, slug = the address (#/slug)
 export const SECTIONS = [
   {
     id: 'cpu', slug: 'about', part: 'CPU', title: 'About',
+    desk: { icon: 'computer', label: 'About', file: 'ABOUT.TXT' },
     guide: 'The CPU is the brain, so this is the short version of who Kalin is, where he works from and what he is building.',
     heading: 'Who is running this machine',
     blocks: [
@@ -46,6 +66,7 @@ export const SECTIONS = [
   },
   {
     id: 'gpu', slug: 'now', part: 'Video card', title: 'Now',
+    desk: { icon: 'notepad', label: 'Now', file: 'NOW.TXT' },
     guide: 'The video card shows what is on screen right now: xHeal, ApplauseLab and the latest products he has shipped.',
     heading: 'On screen right now',
     blocks: [
@@ -63,6 +84,7 @@ export const SECTIONS = [
   },
   {
     id: 'hdd', slug: 'projects', part: 'Hard drive', title: 'Projects',
+    desk: { icon: 'folder', label: 'Projects', file: 'PROJECTS' },
     guide: 'The hard drive holds every project. Open a folder to see the product, what Kalin built and the stack behind it.',
     heading: 'C:\\PROJECTS> dir',
     blocks: [
@@ -72,6 +94,7 @@ export const SECTIONS = [
   },
   {
     id: 'ram', slug: 'skills', part: 'Memory', title: 'Skills',
+    desk: { icon: 'ram', label: 'Skills', file: 'SKILLS.TXT' },
     guide: 'Memory is what is loaded right now: agents, models, back end, front end, cloud and leadership, one module per area.',
     heading: 'What is loaded right now',
     blocks: [
@@ -100,6 +123,7 @@ export const SECTIONS = [
   },
   {
     id: 'bios', slug: 'experience', part: 'BIOS + clock battery', title: 'Experience',
+    desk: { icon: 'log', label: 'Experience', file: 'EXPERIEN.TXT' },
     guide: 'The BIOS remembers everything since power-on, so this is the work history, newest job first.',
     heading: 'What the machine remembers',
     blocks: [
@@ -129,6 +153,7 @@ export const SECTIONS = [
   },
   {
     id: 'board', slug: 'education', part: 'Motherboard', title: 'Education',
+    desk: { icon: 'books', label: 'Education', file: 'EDUCATIO.TXT' },
     guide: 'The motherboard is what everything plugs into: his degree, certificates and the Anthropic courses, each with a verify link.',
     heading: 'What everything is plugged into',
     blocks: [
@@ -175,6 +200,7 @@ export const SECTIONS = [
   },
   {
     id: 'chipset', slug: 'how-i-work', part: 'Chipset', title: 'How I work',
+    desk: { icon: 'gear', label: 'How I work', file: 'HOWIWORK.TXT' },
     guide: 'The chipset connects the parts, so this is how Kalin runs a project: start with one workflow, pilot it, then grow it.',
     heading: 'How the parts talk to each other',
     blocks: [
@@ -188,6 +214,7 @@ export const SECTIONS = [
   },
   {
     id: 'psu', slug: 'what-drives-me', part: 'Power supply', title: 'What drives me',
+    desk: { icon: 'bolt', label: 'What drives me', file: 'DRIVES.TXT' },
     guide: 'The power supply: what keeps him going, on three voltage rails.',
     heading: 'Where the power comes from',
     blocks: [
@@ -200,6 +227,7 @@ export const SECTIONS = [
   },
   {
     id: 'cdrom', slug: 'interests', part: 'CD-ROM', title: 'Interests',
+    desk: { icon: 'cd', label: 'Interests', file: 'INTEREST.TXT' },
     guide: 'The CD-ROM tray holds the things he plays on repeat away from the keyboard.',
     heading: 'What is in the tray',
     blocks: [
@@ -213,6 +241,7 @@ export const SECTIONS = [
   },
   {
     id: 'sound', slug: 'recommendations', part: 'Sound card', title: 'Recommendations',
+    desk: { icon: 'quote', label: 'Recommen\u00addations', file: 'RECOMMEN.TXT' },
     guide: 'The sound card plays what other people say: recommendations from people who worked with and for Kalin.',
     heading: 'What other people say',
     blocks: [
@@ -236,6 +265,7 @@ export const SECTIONS = [
   },
   {
     id: 'modem', slug: 'contact', part: 'Modem', title: 'Contact',
+    desk: { icon: 'modem', label: 'Dial-Up Contact', file: 'CONTACT.TXT' },
     guide: 'The modem dials out. GitHub, LinkedIn, DEV, email and phone are all here.',
     heading: 'ATDT KALIN',
     blocks: [
@@ -251,6 +281,7 @@ export const SECTIONS = [
   },
   {
     id: 'floppy', slug: 'cv', part: 'Floppy drive', title: 'CV',
+    desk: { icon: 'floppy', label: 'A: CV', file: 'CV.PDF' },
     guide: 'The floppy drive: take the CV with you as a PDF. That is the end of the tour!',
     heading: 'A:\\> dir',
     blocks: [
