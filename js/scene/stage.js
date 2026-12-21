@@ -52,11 +52,11 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   function setPower(on, tube = on) {                              // tube: the monitor lags a moment behind the PC
     powered = on; lit = tube;
     powerLed.material.emissiveIntensity = on ? 0.9 : 0; powerLed.material.color.copy(ledOn).multiplyScalar(on ? 1 : 0.25);
-    monitor?.glass.material.color.set(tube ? 0x0000aa : 0x050607);
+    monitor?.glass.material.color.set(tube ? 0x0b0e11 : 0x050607);
     if (monitor) { monitor.led.material.emissiveIntensity = tube ? 0.9 : 0; monitor.led.material.color.copy(monLedOn).multiplyScalar(tube ? 1 : 0.25); }
     mhz.set(on ? String(mhzNow) : null); showTurbo(); modem.power(on);
   }
-  let mhzNow = 66;
+  let mhzNow = 233;
   function showTurbo() { turboLed.material.emissiveIntensity = powered && turbo ? 1 : 0; turboLed.material.color.set(powered && turbo ? 0xffd23a : 0x3a2c20); }
   const TURBO_Z = turboBtn.position.z;
   function endPress(ok) {
@@ -82,7 +82,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
 
   /* picking */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-  let hover = null, hinted = null, selected = null, down = null;
+  let hover = null, selected = null, down = null, cpuAt = null;
   const idOf = o => { while (o) { if (o.userData?.id) return o.userData.id; o = o.parent; } return null; };
   function pick(e) {
     const r = renderer.domElement.getBoundingClientRect();
@@ -105,7 +105,10 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   el.addEventListener('pointerleave', () => { hover = null; stageEl.classList.remove('is-hot'); onHover(null); });
   el.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    const id = pick(e);
+    // the camera moves in on the first click: rapid clicks on the same spot still mean the CPU (it overheats)
+    const again = cpuAt && performance.now() - cpuAt.t < 2500 && Math.hypot(e.clientX - cpuAt.x, e.clientY - cpuAt.y) < 12;
+    const id = again ? 'cpu' : pick(e);
+    cpuAt = id === 'cpu' ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
     if (id === 'monitor') onMonitor(); else if (id) onPick(id);
     if (id === 'turbo' || id === 'degauss' || id === 'monpower') press3d(id);
   });
@@ -139,7 +142,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
       const g = parts[id], u = g.userData;
       const goal = id === selected ? u.lift : id === hover && u.lift ? 0.6 : 0;
       g.position.y += (goal - g.position.y) * (reduce ? 1 : 0.12);
-      u.outline.visible = id === selected || id === hover || id === hinted;
+      u.outline.visible = id === selected || id === hover;
     }
     if (press) stepPress(t);
     if (!reduce && powered) caseFan.rotation.z -= 0.22 / spd;
@@ -181,13 +184,12 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   return {
     hasMonitor: !!monitor,
     get docked() { return rig.docked; },
-    /** Lift a part (or none) and frame it. dock: also move in on the monitor. */
-    show(id, { dock = false } = {}) {
-      selected = id && parts[id] ? id : null;
-      if (dock && monitor) rig.dock();
-      else if (selected) rig.part(parts[selected]);
-      else rig.home();
+    /** Lift a part and frame it, or put it back (null). */
+    select(id) {
+      const had = selected; selected = id && parts[id] ? id : null;
+      if (selected) rig.part(parts[selected]); else if (had && !rig.docked) rig.home();
     },
+    home() { selected = null; rig.home(); },
     pov(k) { rig.pov(k); },
     /** Machine on or off: power LED, fans, drive light, the glow of the tube on the desk. */
     power: setPower,
@@ -198,9 +200,8 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     },
     homeNow() { selected = null; rig.homeNow(); },
     setDock(on) { if (!monitor) return; if (on) rig.dock(); else if (selected) rig.part(parts[selected]); else rig.home(); },
-    hint(id) { hinted = id || null; },
     /** Turbo on or off: the MHz display, the turbo LED, and the fans slow down. mhz overrides the number (cheat). */
-    turbo(on, mhzValue) { turbo = on; spd = on ? 1 : 2; mhzNow = mhzValue || (on ? 66 : 33); if (powered) mhz.set(String(mhzNow)); showTurbo(); turboBtn.position.z = TURBO_Z - (on ? 0.1 : 0); },
+    turbo(on, mhzValue) { turbo = on; spd = on ? 1 : 2; mhzNow = mhzValue; if (powered) mhz.set(String(mhzNow)); showTurbo(); turboBtn.position.z = TURBO_Z - (on ? 0.1 : 0); },
     /** The external modem's lights: dialing while Contact connects. */
     modem(on) { modem.dial(on); },
   };

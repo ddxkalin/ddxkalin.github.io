@@ -112,9 +112,9 @@ Start with one valuable workflow. Build a supervised pilot, validate it with the
 
 ## What drives me
 
-- +12V: working from anywhere
-- +5V: new places, new cultures
-- +3.3V: software that helps people
+- Freedom: working from anywhere
+- Travel: new places, new cultures
+- Impact: software that helps people
 
 ## Interests
 

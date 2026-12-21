@@ -61,7 +61,7 @@ export function createTerminal(el, ctx) {
     'c:': { about: 'back to the hard drive', run: () => { cwd = 'C:\\'; return ''; } },
     whoami: { about: 'who is logged in', run: () => `kalin\\stoev — ${esc(PROFILE.role)}, ${esc(PROFILE.city)}` },
     ver: { about: 'version', run: () => `\nKS/OS Version 1.0  (c) 1997-${new Date().getFullYear()} ${esc(PROFILE.name)}\n` },
-    mem: { about: 'memory report', run: () => `   32,768K total memory\n   32,767K used by ideas\n        1K free for sleep\n\n   Largest executable program size: one more feature` },
+    mem: { about: 'memory report', run: () => `   65,536K total memory\n   65,535K used by ideas\n        1K free for sleep\n\n   Largest executable program size: one more feature` },
     date: { about: 'current date', run: () => `Current date is ${new Date().toLocaleDateString('en-US', { weekday: 'short', month: '2-digit', day: '2-digit', year: 'numeric' })}` },
     time: { about: 'current time', run: () => `Current time is ${new Date().toLocaleTimeString('en-US')}` },
     ping: { about: 'ping a host', usage: 'ping xheal.ai', run: arg => {

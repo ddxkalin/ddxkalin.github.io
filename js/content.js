@@ -29,10 +29,10 @@ export const PROFILE = {
 
 // Floppy, the on-screen tour guide: what it says outside the sections.
 export const GUIDE = {
-  menu: 'Hi, I\'m Floppy! Each item on this menu is a part inside the PC. Want me to walk you through them one by one?',
+  menu: 'Hi, I\'m Floppy! Each item on this menu opens one part of Kalin’s story. Want me to walk you through them one by one?',
   boot: 'Booting up. Give me a second…',
-  project: 'This is one project from the hard drive. Back and Forward flip through the others; × goes back to the folder.',
-  desktop: 'Welcome to KS/OS! Each icon is a part of Kalin’s story: click one to open it. Old-school? Open the Terminal and type help.',
+  project: 'This is one project from the Projects folder. Back and Forward flip through the others; × goes back to the folder.',
+  desktop: 'Welcome to KS/OS! Each icon is a chapter of Kalin’s story: click one to open it. Old-school? Open the Terminal and type help.',
 };
 
 // KS/OS, the desktop that loads after the BIOS: the extras that are not sections.
@@ -52,12 +52,12 @@ export const DESKTOP = {
   },
 };
 
-// id = the part in the 3D machine, slug = the address (#/slug)
+// slug = the address (#/slug). Sections live only on the monitor; the PC parts have their own list, HARDWARE.
 export const SECTIONS = [
   {
-    id: 'cpu', slug: 'about', part: 'CPU', title: 'About',
+    slug: 'about', title: 'About',
     desk: { icon: 'computer', label: 'About', file: 'ABOUT.TXT' },
-    guide: 'The CPU is the brain, so this is the short version of who Kalin is, where he works from and what he is building.',
+    guide: 'The short version: who Kalin is, where he works from and what he is building.',
     heading: 'Who is running this machine',
     blocks: [
       { p: 'This machine is run by Kalin Stoev: start-up mind, founder ambition, too much coffee. Its main job is to find work people repeat every day and turn it into one-click automations that AI runs and humans approve. Uptime since the first start-up.' },
@@ -65,10 +65,10 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'gpu', slug: 'now', part: 'Video card', title: 'Now',
+    slug: 'now', title: 'Now',
     desk: { icon: 'notepad', label: 'Now', file: 'NOW.TXT' },
-    guide: 'The video card shows what is on screen right now: xHeal, ApplauseLab and the latest products he has shipped.',
-    heading: 'On screen right now',
+    guide: 'What he is working on right now: xHeal, ApplauseLab and the latest products he has shipped.',
+    heading: 'What I am working on now',
     blocks: [
       { h: 'xHeal' },
       { p: 'An AI-powered health app that makes health understandable before it becomes critical, so people act early instead of reacting late. Live on the App Store in the US and EU.' },
@@ -83,9 +83,9 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'hdd', slug: 'projects', part: 'Hard drive', title: 'Projects',
+    slug: 'projects', title: 'Projects',
     desk: { icon: 'folder', label: 'Projects', file: 'PROJECTS' },
-    guide: 'The hard drive holds every project. Open a folder to see the product, what Kalin built and the stack behind it.',
+    guide: 'Every project lives in this folder. Open a folder to see the product, what Kalin built and the stack behind it.',
     heading: 'C:\\PROJECTS> dir',
     blocks: [
       { projects: true },
@@ -93,39 +93,39 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'ram', slug: 'skills', part: 'Memory', title: 'Skills',
+    slug: 'skills', title: 'Skills',
     desk: { icon: 'ram', label: 'Skills', file: 'SKILLS.TXT' },
-    guide: 'Memory is what is loaded right now: agents, models, back end, front end, cloud and leadership, one module per area.',
-    heading: 'What is loaded right now',
+    guide: 'The tools he works with, by area: agents, models, back end, front end, cloud and leadership.',
+    heading: 'What I work with',
     blocks: [
       { stack: [
-        ['DIMM 1 · Agents', 'Agentic AI, Hermes agents, harness building, MCP servers, LangGraph, LangChain, Flowise'],
-        ['DIMM 1a · Agent protocols', 'Model Context Protocol (MCP): building servers and connecting tools and data to agents · Agent-to-Agent (A2A): agents that discover each other and hand work over'],
-        ['DIMM 1b · Harnesses & AI coding', 'Durable agent runs, agent memory, context budgets and compaction, Claude Code, OpenCode, context engineering (AGENTS.md, CONTEXT.md), spec-driven development'],
-        ['DIMM 2 · Models I work with', 'APIs: Anthropic, OpenAI, Amazon Bedrock · Open-weight SLMs and LLMs: GLM, Kimi, DeepSeek, Mistral, HY4'],
-        ['DIMM 2a · Model engineering', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
-        ['DIMM 2b · Retrieval & documents', 'RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos'],
-        ['DIMM 3 · Back end', 'Microservices, Python, FastAPI, Pydantic, Temporal workflows, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
-        ['DIMM 4 · TypeScript', 'TypeScript, Effect, React, TanStack (Query, Router, Table, Virtual), Zustand, Angular, DevExpress, terminal UIs (TUIs), Remotion (programmatic video in React)'],
-        ['DIMM 4b · Vercel stack', 'Vercel (hosting and deployments), Vercel AI SDK, UI SDK (agent-ready UI behaviors), json-render (generative UI from JSON specs)'],
-        ['Expansion slot · Mobile', 'iOS and Android apps with React Native; author of react-native-apple-sleep-chart on npm'],
-        ['POST · Testing', 'Jest, Playwright, pytest'],
-        ['TPM · Security & compliance', 'OAuth 2.0, OpenID Connect, JWT, Google sign-in, HIPAA- and GDPR-aware health data'],
-        ['L2 cache · Data & workflows', 'PostgreSQL, SQL Server, Temporal, RabbitMQ, Kafka, Apache Flink, MinIO, Quix Streams, data quality and validation, Stripe billing and subscriptions'],
-        ['Bus · Observability', 'Grafana, Prometheus, SigNoz, Sentry'],
-        ['BIOS · Cloud & platforms', 'AWS, Terraform, Docker and Docker Compose, Kubernetes (canary releases, AWS ALB ingress), CI/CD, GitOps, ServiceNow, ITSM'],
-        ['Control unit · Leadership', 'Led engineering teams successfully twice; supervised and mentored an intern at ApplauseLab for five months'],
-        ['Firmware · Practice', 'System architecture, Mermaid diagrams, Agile, Scrum, Kanban, Jira, Git'],
-        ['I/O · Consulting & pre-sales', 'AI adoption consulting for businesses, pre-sales, product demos, client workshops'],
-        ['CPU flags · How I run', 'Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred'],
+        ['Agents', 'Agentic AI, Hermes agents, harness building, MCP servers, LangGraph, LangChain, Flowise'],
+        ['Agent protocols', 'Model Context Protocol (MCP): building servers and connecting tools and data to agents · Agent-to-Agent (A2A): agents that discover each other and hand work over'],
+        ['Harnesses & AI coding', 'Durable agent runs, agent memory, context budgets and compaction, Claude Code, OpenCode, context engineering (AGENTS.md, CONTEXT.md), spec-driven development'],
+        ['Models I work with', 'APIs: Anthropic, OpenAI, Amazon Bedrock · Open-weight SLMs and LLMs: GLM, Kimi, DeepSeek, Mistral, HY4'],
+        ['Model engineering', 'Multi-model inference with routing, model evaluation, fine-tuning with MLX, LLM cost management'],
+        ['Retrieval & documents', 'RAG patterns, vector databases, OCR, structured LLM extraction from PDFs and photos'],
+        ['Back end', 'Microservices, Python, FastAPI, Pydantic, Temporal workflows, Bun, ASP.NET Core, C#, Go, Redis (caching and sessions)'],
+        ['TypeScript', 'TypeScript, Effect, React, TanStack (Query, Router, Table, Virtual), Zustand, Angular, DevExpress, terminal UIs (TUIs), Remotion (programmatic video in React)'],
+        ['Vercel stack', 'Vercel (hosting and deployments), Vercel AI SDK, UI SDK (agent-ready UI behaviors), json-render (generative UI from JSON specs)'],
+        ['Mobile', 'iOS and Android apps with React Native; author of react-native-apple-sleep-chart on npm'],
+        ['Testing', 'Jest, Playwright, pytest'],
+        ['Security & compliance', 'OAuth 2.0, OpenID Connect, JWT, Google sign-in, HIPAA- and GDPR-aware health data'],
+        ['Data & workflows', 'PostgreSQL, SQL Server, Temporal, RabbitMQ, Kafka, Apache Flink, MinIO, Quix Streams, data quality and validation, Stripe billing and subscriptions'],
+        ['Observability', 'Grafana, Prometheus, SigNoz, Sentry'],
+        ['Cloud & platforms', 'AWS, Terraform, Docker and Docker Compose, Kubernetes (canary releases, AWS ALB ingress), CI/CD, GitOps, ServiceNow, ITSM'],
+        ['Leadership', 'Led engineering teams successfully twice; supervised and mentored an intern at ApplauseLab for five months'],
+        ['Practice', 'System architecture, Mermaid diagrams, Agile, Scrum, Kanban, Jira, Git'],
+        ['Consulting & pre-sales', 'AI adoption consulting for businesses, pre-sales, product demos, client workshops'],
+        ['How I run', 'Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred'],
       ] },
     ],
   },
   {
-    id: 'bios', slug: 'experience', part: 'BIOS + clock battery', title: 'Experience',
+    slug: 'experience', title: 'Experience',
     desk: { icon: 'log', label: 'Experience', file: 'EXPERIEN.TXT' },
-    guide: 'The BIOS remembers everything since power-on, so this is the work history, newest job first.',
-    heading: 'What the machine remembers',
+    guide: 'The work history, newest job first.',
+    heading: 'Where I have worked',
     blocks: [
       { jobs: [
         { role: 'Co-Founder & Head of Engineering', org: 'xHeal.ai', now: true, dates: 'Jun 2025 – now', place: 'Miami · remote',
@@ -152,10 +152,10 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'board', slug: 'education', part: 'Motherboard', title: 'Education',
+    slug: 'education', title: 'Education',
     desk: { icon: 'books', label: 'Education', file: 'EDUCATIO.TXT' },
-    guide: 'The motherboard is what everything plugs into: his degree, certificates and the Anthropic courses, each with a verify link.',
-    heading: 'What everything is plugged into',
+    guide: 'What everything else builds on: his degree, certificates and the Anthropic courses, each with a verify link.',
+    heading: 'Degree, courses and certificates',
     blocks: [
       { jobs: [
         { role: 'BSc, Computer Science', org: 'New Bulgarian University', dates: '2016 – Jan 2026',
@@ -199,10 +199,10 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'chipset', slug: 'how-i-work', part: 'Chipset', title: 'How I work',
+    slug: 'how-i-work', title: 'How I work',
     desk: { icon: 'gear', label: 'How I work', file: 'HOWIWORK.TXT' },
-    guide: 'The chipset connects the parts, so this is how Kalin runs a project: start with one workflow, pilot it, then grow it.',
-    heading: 'How the parts talk to each other',
+    guide: 'How Kalin runs a project: start with one workflow, pilot it, then grow it.',
+    heading: 'How I run a project',
     blocks: [
       { p: 'Start with one valuable workflow. Build a supervised pilot, validate it with the people who know the work, then move it into production step by step.' },
       { list: [
@@ -213,23 +213,23 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'psu', slug: 'what-drives-me', part: 'Power supply', title: 'What drives me',
+    slug: 'what-drives-me', title: 'What drives me',
     desk: { icon: 'bolt', label: 'What drives me', file: 'DRIVES.TXT' },
-    guide: 'The power supply: what keeps him going, on three voltage rails.',
-    heading: 'Where the power comes from',
+    guide: 'What keeps him going, in three lines.',
+    heading: 'What keeps me going',
     blocks: [
       { list: [
-        ['+12V', 'working from anywhere'],
-        ['+5V', 'new places, new cultures'],
-        ['+3.3V', 'software that helps people'],
+        ['Freedom', 'working from anywhere'],
+        ['Travel', 'new places, new cultures'],
+        ['Impact', 'software that helps people'],
       ] },
     ],
   },
   {
-    id: 'cdrom', slug: 'interests', part: 'CD-ROM', title: 'Interests',
+    slug: 'interests', title: 'Interests',
     desk: { icon: 'cd', label: 'Interests', file: 'INTEREST.TXT' },
-    guide: 'The CD-ROM tray holds the things he plays on repeat away from the keyboard.',
-    heading: 'What is in the tray',
+    guide: 'The things he plays on repeat away from the keyboard.',
+    heading: 'Now playing',
     blocks: [
       { list: [
         ['Track 1', 'coffee'],
@@ -240,9 +240,9 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'sound', slug: 'recommendations', part: 'Sound card', title: 'Recommendations',
+    slug: 'recommendations', title: 'Recommendations',
     desk: { icon: 'quote', label: 'Recommen\u00addations', file: 'RECOMMEN.TXT' },
-    guide: 'The sound card plays what other people say: recommendations from people who worked with and for Kalin.',
+    guide: 'What other people say: recommendations from people who worked with and for Kalin.',
     heading: 'What other people say',
     blocks: [
       { quotes: [
@@ -264,9 +264,9 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'modem', slug: 'contact', part: 'Modem', title: 'Contact',
+    slug: 'contact', title: 'Contact',
     desk: { icon: 'modem', label: 'Dial-Up Contact', file: 'CONTACT.TXT' },
-    guide: 'The modem dials out. GitHub, LinkedIn, DEV, email and phone are all here.',
+    guide: 'This one dials out. GitHub, LinkedIn, DEV, email and phone are all here.',
     heading: 'ATDT KALIN',
     blocks: [
       { p: 'CONNECT 56000' },
@@ -280,9 +280,9 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'floppy', slug: 'cv', part: 'Floppy drive', title: 'CV',
+    slug: 'cv', title: 'CV',
     desk: { icon: 'floppy', label: 'A: CV', file: 'CV.PDF' },
-    guide: 'The floppy drive: take the CV with you as a PDF. That is the end of the tour!',
+    guide: 'The CV is on the floppy: take it with you as a PDF. That is the end of the tour!',
     heading: 'A:\\> dir',
     blocks: [
       { list: [['CV.PDF', '1 file']] },
@@ -291,6 +291,26 @@ export const SECTIONS = [
     ],
   },
 ];
+
+/*
+ * The PC on the desk: what the card says when you click a part. Keys are the part ids in js/scene/machine.js.
+ * Brand names are printed as plain text on the 3D parts; no logos.
+ */
+export const HARDWARE = {
+  cpu: { type: 'Processor', name: 'Intel Pentium MMX 233', specs: [['Socket', 'Socket 7'], ['Clock', '233 MHz (66 × 3.5)'], ['L1 cache', '32 KB']], note: 'Runs hot if you keep poking it.' },
+  board: { type: 'Motherboard', name: 'ASUS TX97', specs: [['Socket', 'Socket 7'], ['Chipset', 'Intel 430TX'], ['Slots', 'ISA and PCI']] },
+  ram: { type: 'Memory', name: 'Kingston 64 MB EDO', specs: [['Modules', '2 × 32 MB SIMM'], ['Pins', '72'], ['Speed', '60 ns']], note: 'SIMMs go in pairs, or it will not boot.' },
+  chipset: { type: 'Chipset', name: 'Intel 430TX', specs: [['Memory', 'EDO and SDRAM'], ['Caches', 'the first 64 MB']], note: 'Which is why there are exactly 64 MB in it.' },
+  bios: { type: 'BIOS + clock battery', name: 'Award Modular BIOS', specs: [['Version', '4.51PG'], ['Battery', 'CR2032']] },
+  voodoo: { type: '3D accelerator', name: '3dfx Voodoo Graphics', specs: [['Memory', '4 MB'], ['Bus', 'PCI'], ['API', 'Glide']], note: '3D only: the picture from the S3 card passes through it.' },
+  s3: { type: 'Video card', name: 'S3 Trio64V+', specs: [['Memory', '2 MB'], ['Bus', 'PCI']], note: 'Does the 2D. The Voodoo does the rest.' },
+  sound: { type: 'Sound card', name: 'Creative Sound Blaster AWE64', specs: [['Voices', '64'], ['Synth', 'EMU8000'], ['Bus', 'ISA']] },
+  net: { type: 'Network card', name: '3Com EtherLink III', specs: [['Model', '3C509B'], ['Speed', '10 Mbps'], ['Bus', 'ISA']], note: 'For LAN parties.' },
+  psu: { type: 'Power supply', name: 'Enermax 250 W', specs: [['Form', 'AT'], ['Rails', '±5 V, ±12 V']] },
+  hdd: { type: 'Hard drive', name: 'Quantum Fireball ST', specs: [['Size', '4.3 GB'], ['Speed', '5,400 rpm'], ['Bus', 'IDE']] },
+  cdrom: { type: 'CD-ROM drive', name: 'Mitsumi FX240', specs: [['Speed', '24×'], ['Bus', 'IDE (ATAPI)']], note: 'The disc in the tray is a friend’s copy. Honest.' },
+  floppy: { type: 'Floppy drive', name: 'TEAC FD-235HF', specs: [['Disk', '3.5″, 1.44 MB'], ['Speed', '300 rpm']], note: 'The disk sticking out is the CV. Click it.' },
+};
 
 /*
  * Projects. What the browser window on the monitor shows:

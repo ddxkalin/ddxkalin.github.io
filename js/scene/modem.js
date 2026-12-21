@@ -16,7 +16,7 @@ export function buildModem(scene) {
   box(g, 12.4, 2, 8.2, shellMat, 0, 1.25, 0);
   box(g, 11.6, 0.3, 7.4, topMat, 0, 2.38, -0.1);                                  // raised top panel
   for (let i = 0; i < 5; i++) box(g, 3.2, 0.06, 0.28, 0x1c1d20, 3.4, 2.56, -2.6 + i * 0.7);   // vent slits
-  label(g, 'KS · 56K VOICE/FAX', 5.4, 1, -2.4, 2.54, 1.6, { bg: '#34373c', fg: '#a9afb5' });
+  label(g, 'U.S. ROBOTICS · SPORTSTER 56K', 7, 1, -2.4, 2.54, 1.6, { bg: '#34373c', fg: '#a9afb5' });
   [[-5.4, -3.4], [5.4, -3.4], [-5.4, 3.4], [5.4, 3.4]].forEach(([x, z]) => cyl(g, 0.5, 0.25, 0x111111, x, 0.13, z));
 
   // front strip: eight lights with their names printed below

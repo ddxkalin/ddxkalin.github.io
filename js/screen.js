@@ -134,8 +134,8 @@ export function createScreen(el, hooks) {
   function classic() {
     setMode('classic'); at({ kind: 'menu' });
     frame(`${BRAND} BIOS SETUP UTILITY`, '', `
-      <p class="wh">${esc(PROFILE.name)} — ${esc(PROFILE.role)}<br><span class="dim">${SECTIONS.length} components detected</span></p>
-      <nav class="menu" aria-label="Sections">${SECTIONS.map(s => `<a href="#/${s.slug}" data-part="${s.id}" data-classic>▸ ${esc(s.title)}</a>`).join('')}</nav>
+      <p class="wh">${esc(PROFILE.name)} — ${esc(PROFILE.role)}<br><span class="dim">${SECTIONS.length} sections</span></p>
+      <nav class="menu" aria-label="Sections">${SECTIONS.map(s => `<a href="#/${s.slug}" data-classic>▸ ${esc(s.title)}</a>`).join('')}</nav>
       <p>C:\\&gt;<span class="cursor"></span></p>`,
       '<span>Pick a section</span><button type="button" class="foot-btn" data-classic="exit">Esc: back to KS/OS</button>');
     body.querySelector('a')?.focus({ preventScroll: true });
@@ -154,7 +154,7 @@ export function createScreen(el, hooks) {
     /** The desktop, with windows matching the route. */
     desktop(route, opts = {}) {
       const key = `${route.section?.slug}/${route.project?.slug}`;
-      if (mode === 'classic' && key === lastKey) return;    // hovering parts must not close the BIOS menu
+      if (mode === 'classic' && key === lastKey) return;    // re-rendering (zoom, monitor click) must not close the BIOS menu
       lastKey = key;
       if (mode !== 'desk') setMode('desk');
       desk.sync(route, opts);

@@ -9,7 +9,7 @@ const store = {
 
 export const sys = {
   turbo: true,
-  mhz: 66,
+  mhz: 233,
   sound: false,
   cheat: false,
   /** 1 with turbo on, 2 with it off: multiply any delay or duration by this. */
@@ -17,7 +17,7 @@ export const sys = {
   on(ev, fn) { (listeners[ev] ||= []).push(fn); },
   emit(ev, ...a) { (listeners[ev] || []).forEach(fn => fn(...a)); },
   setTurbo(on) {
-    this.turbo = on; this.mhz = this.cheat ? 99 : on ? 66 : 33;
+    this.turbo = on; this.mhz = this.cheat ? 300 : on ? 233 : 66;
     document.documentElement.style.setProperty('--spd', this.spd);
     sfx.click(); this.emit('turbo', on);
   },

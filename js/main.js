@@ -1,5 +1,5 @@
 // State and routing. The address (#/section or #/projects/slug) is the single source of truth.
-import { PROFILE, SECTIONS, PROJECTS } from './content.js';
+import { PROFILE, SECTIONS, PROJECTS, HARDWARE } from './content.js';
 import { createScreen } from './screen.js';
 import { playIntro } from './intro.js';
 import { sys, sfx } from './system.js';
@@ -11,12 +11,12 @@ narrow.addEventListener('change', () => location.reload());   // the scene is bu
 const stageEl = document.getElementById('stage');
 const screenEl = document.getElementById('screen');
 const tip = document.getElementById('tip');
-const byId = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
+const specEl = document.getElementById('spec');
 const screen = createScreen(screenEl, { go: h => go(h), reboot: () => reboot(), render: () => render() });
 
 let view = null;
 let route = { section: null, project: null };
-let preview = null;          // section shown while hovering a part with nothing open
+let dockedBefore = false;    // was the monitor already zoomed in when a project opened?
 let kbd = false;             // last input was the keyboard: move focus into the screen
 let booting = null;
 let firstRender = true;      // a deep link opens its window directly (no drive A: joke on arrival)
@@ -25,7 +25,7 @@ let firstRender = true;      // a deep link opens its window directly (no drive 
 function parse() {
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
   const section = SECTIONS.find(s => s.slug === a) || null;
-  const project = section?.id === 'hdd' && b ? PROJECTS.find(p => p.slug === b) || null : null;
+  const project = section?.slug === 'projects' && b ? PROJECTS.find(p => p.slug === b) || null : null;
   return { section, project };
 }
 const go = hash => { if (location.hash === hash) apply(); else location.hash = hash; };
@@ -34,17 +34,17 @@ function render() {
   if (booting) return;
   const docked = !!view?.docked;
   document.body.classList.toggle('is-docked', docked);
-  screen.desktop(route, { preview, docked, dockable: !!view?.hasMonitor, fromUser: !firstRender });
+  screen.desktop(route, { docked, dockable: !!view?.hasMonitor, fromUser: !firstRender });
   firstRender = false;
 }
 
 function apply() {
   stopBoot();
   const was = route;
-  route = parse(); preview = null;
-  if (view) {
-    const dock = route.project ? true : was.project ? false : view.docked;   // leaving a project steps back
-    view.show(route.section?.id ?? null, { dock });
+  route = parse(); tip.classList.remove('on');
+  if (view && !!route.project !== !!was.project) {              // projects are read up close; leaving one steps back
+    if (route.project) { dockedBefore = view.docked; showSpec(null); view.setDock(true); }
+    else view.setDock(dockedBefore);
   }
   render();
   document.title = route.project ? `${route.project.name} — ${PROFILE.name}`
@@ -66,7 +66,7 @@ function back() {
   else if (route.section) go('#/');
   else if (view?.docked) toggleDock();
 }
-function toggleDock() { view?.setDock(!view.docked); render(); }
+function toggleDock() { if (!view) return; const on = !view.docked; if (on) showSpec(null); view.setDock(on); render(); }
 
 /* ------------------------------------------------------------------ input */
 addEventListener('hashchange', apply);
@@ -75,11 +75,12 @@ addEventListener('keydown', e => {
   kbd = true;
   if (booting) { if (!booting.locked) { stopBoot(); render(); } return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape' && spec) return showSpec(null);
   if (screen.key(e)) return;
   // arrows belong to whatever has focus on the desktop: icons, menus, the game, text fields
   if (e.key === 'Escape') return back();
-  if (e.target.closest?.('input, textarea, select, .ks-icons, .ks-start, .ks-grid, .ks-explorer')) return;
-  else if (e.key === 'ArrowRight') step(1);
+  if (e.target.closest?.('.spec, input, textarea, select, .ks-icons, .ks-start, .ks-grid, .ks-explorer')) return;
+  if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
 });
 screenEl.addEventListener('click', e => {
@@ -88,41 +89,55 @@ screenEl.addEventListener('click', e => {
   else if (act === 'next') step(1);
   else if (act === 'dock') toggleDock();
 });
-const hintFrom = e => view?.hint(e.target.closest('[data-part]')?.dataset.part);
-screenEl.addEventListener('pointerover', hintFrom);
-screenEl.addEventListener('focusin', hintFrom);
-screenEl.addEventListener('pointerleave', () => view?.hint(null));
-
-// things on the desk that do something instead of opening a section
+// things on the desk that do something; every other part shows its spec card
 const ACTIONS = {
   turbo: { tip: () => `Turbo → ${sys.turbo ? 'on' : 'off'} · ${sys.mhz} MHz`, run: () => sys.setTurbo(!sys.turbo) },
   degauss: { tip: () => 'Degauss → fix the colours', run: () => screen.degauss() },
   monpower: { tip: () => (screenOff ? 'Monitor power → turn on' : 'Monitor power → turn off'), run: () => monitorPower() },
-  dialup: { tip: () => 'External modem → Contact', run: () => go('#/contact') },
+  dialup: { tip: () => 'U.S. Robotics Sportster 56K → Contact', run: () => go('#/contact') },
+  cvdisk: { tip: () => 'Floppy disk → CV', run: () => go('#/cv') },
 };
 let cpuHeat = 0, cpuCool = 0;
 const temp = () => 41 + cpuHeat * 6;
+const partTip = id => `${HARDWARE[id].name}${id === 'cpu' && cpuHeat ? ` · ${temp()}°C` : ''}`;
 function onHover(id, x, y) {
   tip.classList.toggle('on', !!id);
-  if (id) {
-    tip.textContent = id === 'monitor' ? (view.docked ? 'Monitor → step back' : 'Monitor → look closer')
-      : ACTIONS[id] ? ACTIONS[id].tip()
-      : `${byId[id].part} → ${byId[id].title}${id === 'cpu' && cpuHeat ? ` · ${temp()}°C` : ''}`;
-    tip.style.left = `${x}px`; tip.style.top = `${y}px`;
-  }
-  const next = id && byId[id] && !route.section && !view.docked && !booting ? byId[id] : null;
-  if (next !== preview) { preview = next; render(); }
+  if (!id) return;
+  tip.textContent = id === 'monitor' ? (view.docked ? 'Monitor → step back' : 'Monitor → look closer') : ACTIONS[id] ? ACTIONS[id].tip() : partTip(id);
+  tip.style.left = `${x}px`; tip.style.top = `${y}px`;
 }
 function onPick(id) {
   if (ACTIONS[id]) { ACTIONS[id].run(); tip.textContent = ACTIONS[id].tip(); return; }
   if (id === 'cpu') {                                  // click the CPU ten times and it overheats
     cpuHeat++; clearTimeout(cpuCool); cpuCool = setTimeout(() => { cpuHeat = 0; }, 6000);
-    tip.textContent = `${byId.cpu.part} → ${byId.cpu.title} · ${temp()}°C`;
-    if (cpuHeat >= 10) { cpuHeat = 0; sfx.boom(); screen.panic(); return; }
+    tip.textContent = partTip(id);
+    if (cpuHeat >= 10) { cpuHeat = 0; showSpec(null); sfx.boom(); screen.panic(); return; }
     if (cpuHeat > 2) return;                           // past the second click it is clearly about the heat
   }
-  go(route.section?.id === id && !route.project ? '#/' : `#/${byId[id].slug}`);
+  showSpec(spec === id ? null : id);
 }
+
+/* the hardware tour: a clicked part lifts out and a card says what it is. The monitor and the address stay as they are. */
+let spec = null;
+function showSpec(id) {
+  if (id === spec) return;
+  spec = id; view?.select(id);
+  specEl.hidden = !id;
+  if (id) {
+    const h = HARDWARE[id];
+    specEl.innerHTML = `<div class="spec-head"><span>${h.type}</span><button type="button" data-spec="close" aria-label="Put the part back">×</button></div>
+      <h2>${h.name}</h2><dl>${h.specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${h.note ? `<p>${h.note}</p>` : ''}
+      <div class="spec-nav"><button type="button" data-spec="prev">◂ Previous</button><button type="button" data-spec="next">Next part ▸</button></div>`;
+  }
+  render();
+}
+specEl.addEventListener('click', e => {
+  const act = e.target.closest('[data-spec]')?.dataset.spec; if (!act) return;
+  if (act === 'close') return showSpec(null);
+  const ids = Object.keys(HARDWARE);
+  showSpec(ids[(ids.indexOf(spec) + (act === 'next' ? 1 : -1) + ids.length) % ids.length]);
+  specEl.querySelector(`[data-spec="${act}"]`).focus();
+});
 
 /* the monitor's own power button: the tube goes dark; on again, the machine posts */
 let screenOff = false;
@@ -136,20 +151,20 @@ function monitorPower() {
 /* ------------------------------------------------------------------- boot */
 // The opening: eyes open, glasses on, a hand presses the power button, the tube warms up, the BIOS posts.
 // Any key or click skips straight to the menu.
-const MEM = 32768, memLine = kb => `Memory test ........ <span class="wh">${kb}K${kb >= MEM ? ' OK' : ''}</span>`;
+const MEM = 65536, memLine = kb => `Memory test ........ <span class="wh">${kb}K${kb >= MEM ? ' OK' : ''}</span>`;
 function post(b, at) {
   const shown = [];
   const later = (fn, wait) => b.timers.push(setTimeout(fn, at += wait * sys.spd));   // turbo off: the POST takes twice as long
   const say = line => { shown.push(line); screen.boot(shown); };
   later(() => { sfx.post(); say(`<span class="wh">${PROFILE.name.toUpperCase()} BIOS</span> v4.51, 1997${sys.cheat ? ' <span class="hi">+30 lives</span>' : ''}`); }, 250);
-  later(() => say(`Main processor ..... <span class="wh">${PROFILE.role}</span>`), 380);
-  later(() => say(`CPU clock .......... <span class="wh">${sys.mhz} MHz</span>${sys.turbo ? ' (TURBO)' : ''}`), 300);
+  later(() => say(`Operator ........... <span class="wh">${PROFILE.role}</span>`), 380);
+  later(() => say(`Main processor ..... <span class="wh">Pentium MMX ${sys.mhz} MHz</span>${sys.turbo ? ' (TURBO)' : ''}`), 300);
   later(() => say(memLine(0)), 320);
   for (let i = 1; i <= 16; i++) later(() => { shown[shown.length - 1] = memLine(MEM / 16 * i); screen.boot(shown); }, 45);   // counting up
-  later(() => { sfx.seek(); say('Primary master ..... <span class="wh">projects drive</span>'); }, 340);
+  later(() => { sfx.seek(); say('Primary master ..... <span class="wh">Quantum Fireball 4.3 GB</span>'); }, 340);
   later(() => say('Floppy drive A: .... <span class="wh">CV, 1.44 MB</span>'), 320);
-  later(() => say('Modem COM2 ......... <span class="wh">56K voice/fax</span>'), 300);
-  later(() => say(`<span class="hi">${SECTIONS.length} components detected.</span>`), 320);
+  later(() => say('Modem COM2 ......... <span class="wh">Sportster 56K</span>'), 300);
+  later(() => say(`<span class="hi">${Object.keys(HARDWARE).length} components detected.</span>`), 320);
   const bar = k => `Starting KS/OS... <span class="loadbar"><i style="width:${k * 10}%"></i></span>`;
   later(() => say(bar(0)), 500);
   for (let k = 1; k <= 10; k++) later(() => { shown[shown.length - 1] = bar(k); screen.boot(shown); if (k % 4 === 0) sfx.seek(); }, 80);
@@ -163,7 +178,7 @@ async function opening() {
     const ok = await playIntro({ onPose: k => view.pov(k), focus: stageEl })
       && alive() && await view.pressPower({ alive });
     if (!ok || !alive()) { view.homeNow(); return; }
-    view.show(null);                                            // lean back while the monitor comes on
+    view.home();                                            // lean back while the monitor comes on
   }
   mine.timers.push(setTimeout(() => { screen.power('warm'); view?.power(true); }, 350));
   post(mine, 350 + 1150);

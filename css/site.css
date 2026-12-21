@@ -52,6 +52,25 @@ body.is-docked .hint, html:not(.flat) body.is-docked .top { opacity: 0; }
 }
 .tip.on { opacity: 1; }
 
+/* ---------- spec card for a clicked PC part ---------- */
+.spec { position: absolute; left: 28px; bottom: 60px; z-index: 3; width: 330px; background: #f2efe4; color: #1b1b1b; border: 2px solid #111; box-shadow: 4px 4px 0 rgba(0,0,0,.45); font: 20px/1.1 var(--term); }
+.spec[hidden] { display: none; }
+.spec-head { display: flex; justify-content: space-between; align-items: center; background: #1b1b1b; color: var(--case); padding: 3px 4px 3px 12px; }
+.spec h2 { font: 600 19px/1.2 var(--body); margin: 10px 12px 8px; }
+.spec dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 14px; margin: 0 12px 10px; }
+.spec dt { color: #6b6350; } .spec dd { margin: 0; }
+.spec p { margin: 0 12px 10px; }
+.spec-nav { display: flex; justify-content: space-between; border-top: 1px solid #bdb59c; }
+.spec button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; padding: 6px 12px; }
+.spec button:hover, .spec button:focus-visible { background: var(--bios-hi); color: #111; outline: none; }
+.spec-head button { padding: 0 8px 2px; }
+.flat .spec { left: 0; bottom: 0; width: min(330px, 100%); font-size: 18px; }
+.flat .spec p { display: none; }
+.flat .spec h2 { font-size: 17px; margin: 6px 12px 2px; }
+.flat .spec dl { display: flex; flex-wrap: wrap; gap: 0 7px; margin-bottom: 6px; }
+.flat .spec dd { margin-right: 6px; }
+.flat .spec-nav button { padding: 4px 12px; }
+
 /* Monitor layout with WebGL: the room fills the window and the name floats over the wall */
 html:not(.flat) body:not(.no-gl) { grid-template-rows: 1fr; }
 html:not(.flat) body:not(.no-gl) .top { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; }

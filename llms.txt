@@ -2,7 +2,7 @@
 
 > Kalin Stoev is a Head of Engineering based in Balchik, Bulgaria. Co-founder of xHeal (an AI health companion) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.
 
-This is the personal portfolio of Kalin Stoev. The site is an interactive 3D scene of a 90s PC: each part of the machine opens a section on the monitor. The links below reach the same content as plain text.
+This is the personal portfolio of Kalin Stoev. The site is an interactive 3D scene of a 90s PC: its monitor runs KS/OS, a small desktop where each icon opens a section. The links below reach the same content as plain text.
 
 ## Read this first
 
@@ -11,18 +11,18 @@ This is the personal portfolio of Kalin Stoev. The site is an interactive 3D sce
 
 ## Sections
 
-- [About](https://ddxkalin.github.io/#/about): The CPU is the brain, so this is the short version of who Kalin is, where he works from and what he is building.
-- [Now](https://ddxkalin.github.io/#/now): The video card shows what is on screen right now: xHeal, ApplauseLab and the latest products he has shipped.
-- [Projects](https://ddxkalin.github.io/#/projects): The hard drive holds every project. Open a folder to see the product, what Kalin built and the stack behind it.
-- [Skills](https://ddxkalin.github.io/#/skills): Memory is what is loaded right now: agents, models, back end, front end, cloud and leadership, one module per area.
-- [Experience](https://ddxkalin.github.io/#/experience): The BIOS remembers everything since power-on, so this is the work history, newest job first.
-- [Education](https://ddxkalin.github.io/#/education): The motherboard is what everything plugs into: his degree, certificates and the Anthropic courses, each with a verify link.
-- [How I work](https://ddxkalin.github.io/#/how-i-work): The chipset connects the parts, so this is how Kalin runs a project: start with one workflow, pilot it, then grow it.
-- [What drives me](https://ddxkalin.github.io/#/what-drives-me): The power supply: what keeps him going, on three voltage rails.
-- [Interests](https://ddxkalin.github.io/#/interests): The CD-ROM tray holds the things he plays on repeat away from the keyboard.
-- [Recommendations](https://ddxkalin.github.io/#/recommendations): The sound card plays what other people say: recommendations from people who worked with and for Kalin.
-- [Contact](https://ddxkalin.github.io/#/contact): The modem dials out. GitHub, LinkedIn, DEV, email and phone are all here.
-- [CV](https://ddxkalin.github.io/#/cv): The floppy drive: take the CV with you as a PDF. That is the end of the tour!
+- [About](https://ddxkalin.github.io/#/about): The short version: who Kalin is, where he works from and what he is building.
+- [Now](https://ddxkalin.github.io/#/now): What he is working on right now: xHeal, ApplauseLab and the latest products he has shipped.
+- [Projects](https://ddxkalin.github.io/#/projects): Every project lives in this folder. Open a folder to see the product, what Kalin built and the stack behind it.
+- [Skills](https://ddxkalin.github.io/#/skills): The tools he works with, by area: agents, models, back end, front end, cloud and leadership.
+- [Experience](https://ddxkalin.github.io/#/experience): The work history, newest job first.
+- [Education](https://ddxkalin.github.io/#/education): What everything else builds on: his degree, certificates and the Anthropic courses, each with a verify link.
+- [How I work](https://ddxkalin.github.io/#/how-i-work): How Kalin runs a project: start with one workflow, pilot it, then grow it.
+- [What drives me](https://ddxkalin.github.io/#/what-drives-me): What keeps him going, in three lines.
+- [Interests](https://ddxkalin.github.io/#/interests): The things he plays on repeat away from the keyboard.
+- [Recommendations](https://ddxkalin.github.io/#/recommendations): What other people say: recommendations from people who worked with and for Kalin.
+- [Contact](https://ddxkalin.github.io/#/contact): This one dials out. GitHub, LinkedIn, DEV, email and phone are all here.
+- [CV](https://ddxkalin.github.io/#/cv): The CV is on the floppy: take it with you as a PDF. That is the end of the tour!
 
 ## Projects
 

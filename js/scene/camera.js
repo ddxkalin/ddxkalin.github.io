@@ -36,8 +36,8 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
     } else if (mode.kind === 'part') {
       const u = mode.group.userData;
       goalT = u.center.clone(); goalT.y += u.lift;
-      if (flat) goalD = (30 + u.size * 1.15) * widen();
-      else { goalT = HOME_T.clone().lerp(goalT, 0.15); goalD = homeD() * 0.92; }  // lean toward the part, keep the monitor in frame
+      if (flat) { goalD = (30 + u.size * 1.15) * widen(); goalT.y -= goalD * 0.12; }     // the spec card covers the lower part of the view
+      else { goalT = HOME_T.clone().lerp(goalT, 0.85); goalD = homeD() * 0.5; }   // close enough to read the print on it
     } else {
       goalT = HOME_T.clone(); goalD = homeD();
     }

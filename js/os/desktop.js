@@ -18,13 +18,21 @@ const TOOLS = [
 ];
 const MENU = '<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span>';
 
+// title-bar button glyphs, drawn on a 10 × 10 pixel grid so they stay sharp and centred
+const glyph = d => `<svg viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges"><path d="${d}"/></svg>`;
+const GLYPH = {
+  min: glyph('M1 7h6v2H1z'),
+  max: glyph('M0 0h10v9H0zM1 2v6h8V2z'),
+  close: glyph('M1 1h2v1h1v1h2V2h1V1h2v1H8v1H7v1H6v1h1v1h1v1h1v1H7V7H6V6H4v1H3v1H1V7h1V6h1V5h1V4H3V3H2V2H1z'),
+};
+
 export function createDesktop(screenEl, hooks) {
   const root = document.createElement('div');
   root.className = 'ks'; root.hidden = true;
   root.innerHTML = `
     <div class="ks-wall" aria-hidden="true">KS/OS<small>VERSION 1.0</small></div>
     <nav class="ks-icons" aria-label="Desktop">
-      ${SECTIONS.map(s => `<a class="ks-ic" href="#/${s.slug}" data-part="${s.id}" title="${esc(s.title)} · ${esc(s.part)}">${icon(s.desk.icon)}<span>${s.desk.label}</span></a>`).join('')}
+      ${SECTIONS.map(s => `<a class="ks-ic" href="#/${s.slug}" data-slug="${s.slug}" title="${esc(s.title)}">${icon(s.desk.icon)}<span>${s.desk.label}</span></a>`).join('')}
       ${TOOLS.map(t => `<button class="ks-ic" type="button" data-app="${t.id}">${icon(t.ico)}<span>${t.label}</span></button>`).join('')}
     </nav>
     <div class="ks-wins"></div>
@@ -77,7 +85,7 @@ export function createDesktop(screenEl, hooks) {
     el.classList.toggle('max', compact() && !modal);
     el.setAttribute('aria-label', title);
     el.onClose = onClose;
-    el.innerHTML = `<div class="ks-wbar">${icon(ico)}<b>${esc(title)}</b>${modal ? '' : '<button class="ks-wb" type="button" data-w-act="min" aria-label="Minimise">_</button><button class="ks-wb" type="button" data-w-act="max" aria-label="Maximise">□</button>'}<button class="ks-wb" type="button" data-w-act="close" aria-label="Close">×</button></div>${menu ? `<div class="ks-wmenu">${menu}</div>` : ''}<div class="ks-wbody">${body}</div>${status ? `<div class="ks-wstatus">${status}</div>` : ''}`;
+    el.innerHTML = `<div class="ks-wbar">${icon(ico)}<b>${esc(title)}</b>${modal ? '' : `<button class="ks-wb" type="button" data-w-act="min" aria-label="Minimise">${GLYPH.min}</button><button class="ks-wb" type="button" data-w-act="max" aria-label="Maximise">${GLYPH.max}</button>`}<button class="ks-wb" type="button" data-w-act="close" aria-label="Close">${GLYPH.close}</button></div>${menu ? `<div class="ks-wmenu">${menu}</div>` : ''}<div class="ks-wbody">${body}</div>${status ? `<div class="ks-wstatus">${status}</div>` : ''}`;
     const tb = tasks.querySelector(`[data-w="${id}"]`); if (tb) tb.innerHTML = `${icon(ico)}<span>${esc(title)}</span>`;
     focusWin(el);
     return el;
@@ -131,7 +139,7 @@ export function createDesktop(screenEl, hooks) {
     if (s.slug === 'cv') return openDriveA(s, fromUser);
     open({ id: 'doc', ico: s.desk.icon, title: `${s.desk.file} - Notepad`, x: 84, y: 14, w: 462, h: 384, menu: MENU, onClose: goHome,
       body: `<div class="ks-doc ks-sunk" tabindex="0"><h2 tabindex="-1">${esc(s.heading)}</h2>${s.blocks.map(blockHTML).join('')}</div>`,
-      status: `<span>Part: ${esc(s.part)}</span><span><button type="button" data-act="prev">◂ Prev</button> <button type="button" data-act="next">Next ▸</button></span>` });
+      status: `<span>${SECTIONS.indexOf(s) + 1} / ${SECTIONS.length}</span><span><button type="button" data-act="prev">◂ Prev</button> <button type="button" data-act="next">Next ▸</button></span>` });
   }
   function openExplorer(s) {
     open({ id: 'doc', ico: 'folder', title: 'C:\\PROJECTS', x: 70, y: 18, w: 500, h: 360, menu: MENU.replace('<u>S</u>earch', '<u>V</u>iew'), onClose: goHome,
@@ -241,7 +249,7 @@ export function createDesktop(screenEl, hooks) {
   function renderStart() {
     start.innerHTML = `<div class="ks-band"><b>KS</b>/OS 1.0${sys.cheat ? ' · +30 lives' : ''}</div><ul>
       <li><button class="ks-mi" type="button" role="menuitem" data-sub>${icon('folder')}Sections<i>▸</i></button>
-        <div class="ks-sub" hidden><ul>${SECTIONS.map(s => `<li><a class="ks-mi" role="menuitem" href="#/${s.slug}">${icon(s.desk.icon)}${esc(s.title)}<small>${esc(s.part)}</small></a></li>`).join('')}</ul></div></li>
+        <div class="ks-sub" hidden><ul>${SECTIONS.map(s => `<li><a class="ks-mi" role="menuitem" href="#/${s.slug}">${icon(s.desk.icon)}${esc(s.title)}</a></li>`).join('')}</ul></div></li>
       <li><button class="ks-mi" type="button" role="menuitem" data-sub>${icon('chip')}Programs<i>▸</i></button>
         <div class="ks-sub" hidden><ul>${TOOLS.map(t => `<li><button class="ks-mi" type="button" role="menuitem" data-app="${t.id}">${icon(t.ico)}${t.label}</button></li>`).join('')}
           <li><button class="ks-mi" type="button" role="menuitem" data-app="saver">${icon('saver')}Screen saver</button></li></ul></div></li>
@@ -287,7 +295,7 @@ export function createDesktop(screenEl, hooks) {
   sys.on('cheat', () => {
     if (root.hidden) return;
     open({ id: 'cheat', ico: 'info', title: 'Cheat enabled', x: 170, y: 150, w: 300, h: 'auto', cls: 'ks-dlg', modal: true,
-      body: `<div class="ks-msg">${icon('info')}<p><b>+30 lives.</b><br>Turbo locked at 99 MHz. The BIOS will remember.</p></div><div class="ks-row"><button class="ks-b" type="button" data-w-act="close">Sweet</button></div>` });
+      body: `<div class="ks-msg">${icon('info')}<p><b>+30 lives.</b><br>CPU overclocked to 300 MHz. The BIOS will remember.</p></div><div class="ks-row"><button class="ks-b" type="button" data-w-act="close">Sweet</button></div>` });
   });
 
   /* -------------------------------------------------------------- effects */
@@ -351,11 +359,10 @@ export function createDesktop(screenEl, hooks) {
     el: root,
     show(on) { root.hidden = !on; if (on) idle(); },
     /** Match the windows to the address. fromUser: false on the first render (deep links skip the drive A: joke). */
-    sync(route, { preview = null, docked = false, dockable = false, fromUser = true } = {}) {
+    sync(route, { docked = false, dockable = false, fromUser = true } = {}) {
       const tray = $('[data-tray="zoom"]'); tray.hidden = !dockable; tray.title = docked ? 'Zoom out' : 'Zoom in';
       tray.setAttribute('aria-label', docked ? 'Zoom out from the monitor' : 'Zoom in on the monitor');
-      const lit = route.section?.id || preview?.id;
-      $$('.ks-icons [data-part]').forEach(a => a.classList.toggle('sel', a.dataset.part === lit));
+      $$('.ks-icons [data-slug]').forEach(a => a.classList.toggle('sel', a.dataset.slug === route.section?.slug));
       const doc = route.section?.slug || null, proj = route.project?.slug || null;
       if (doc !== shown.doc) {
         shown.doc = doc;
