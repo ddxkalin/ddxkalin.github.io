@@ -169,6 +169,28 @@ export function buildRoom(scene, { flat, reduce = false }) {
   add(poster, new THREE.PlaneGeometry(22, 30.5), std({ map: posterTex, roughness: 0.8 }), 0, 0, 0).castShadow = false;
   [[-10, 14], [10, 14]].forEach(([x, y]) => add(poster, new THREE.SphereGeometry(0.5, 10, 8), 0xd23b3b, x, y, 0.3));
 
+  /* ---------------------------------------------------- manuals by the lamp */
+  const manuals = new THREE.Group(); manuals.position.set(-51, 0, -12.5); manuals.rotation.y = 0.72; manuals.scale.setScalar(0.88); room.add(manuals);
+  const pages = std({ map: paint(128, 64, (g, w, h) => {
+    g.fillStyle = '#e6dcc0'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(90,70,40,.25)';
+    for (let y = 2; y < h; y += 5) g.fillRect(0, y, w, 1);
+  }) });
+  let pile = 0;
+  [['TCP/IP at 3 AM', 'Third sleepless edition', '#1f5a3c', '#f2e9c9', 3.6, 17, 0.04],
+    ['Regex for the Brave', '^(?:abandon)\\s+hope$', '#23408f', '#ffe873', 3, 16, -0.1],
+    ['Pointers & Pain', 'Now with segmentation faults', '#8f2424', '#fff3d6', 3.4, 15.4, 0.12]].forEach(([name, sub, bg, fg, h, w, turn]) => {
+    const spine = std({ roughness: 0.6, map: paint(1024, Math.round(1024 * h / w), (g, W, H) => {
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      g.fillStyle = fg; g.fillRect(34, 0, 10, H); g.fillRect(W - 44, 0, 10, H);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '700 88px "IBM Plex Sans", Arial, sans-serif'; g.fillText(name, W / 2, H * 0.4);
+      g.font = '600 34px "IBM Plex Sans", Arial, sans-serif'; g.fillText(sub, W / 2, H * 0.8);
+    }) });
+    const cover = std({ color: bg, roughness: 0.6 });
+    add(manuals, new THREE.BoxGeometry(w, h, 11.5), [pages, pages, cover, cover, spine, pages], 0, pile + h / 2, 0).rotation.y = turn;
+    pile += h;
+  });
+
   /* -------------------------------------------------------------- desk lamp */
   const lamp = new THREE.Group(); lamp.position.set(-44, 0, -24); lamp.rotation.y = 0.7; room.add(lamp);
   const black = 0x1d1f22;
@@ -365,6 +387,32 @@ export function buildRoom(scene, { flat, reduce = false }) {
   }
 
   if (!flat) {
+    // a mixtape: the cassette on the desk, its case leaning on the left speaker
+    const cardTex = paint(640, 410, (g, w, h) => {
+      g.fillStyle = '#f4efdf'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#d14b3c'; g.fillRect(0, 0, w, 26); g.fillStyle = '#2d4ea3'; g.fillRect(0, 26, w, 12);
+      g.fillStyle = '#1d2b5c'; g.textAlign = 'center'; g.font = `700 92px ${penned}`;
+      g.save(); g.translate(w / 2, 156); g.rotate(-0.04); g.fillText('coding mix', 0, 0); g.fillText('’98', 20, 92); g.restore();
+      g.strokeStyle = '#9fb0cf'; g.lineWidth = 2;
+      for (let y = 300; y < h; y += 34) { g.beginPath(); g.moveTo(40, y); g.lineTo(w - 40, y); g.stroke(); }
+      g.font = `700 30px ${penned}`; g.fillText('do not tape over!!', w / 2, 330);
+    });
+    const tapeTex = paint(640, 410, (g, w, h) => {
+      g.fillStyle = '#26282c'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#f4efdf'; g.fillRect(40, 34, w - 80, 250); g.fillStyle = '#d14b3c'; g.fillRect(40, 230, w - 80, 54);
+      g.fillStyle = '#1d2b5c'; g.textAlign = 'center'; g.font = `700 54px ${penned}`; g.fillText('coding mix ’98', w / 2, 100);
+      g.fillStyle = '#26282c'; g.beginPath(); g.roundRect(150, 128, w - 300, 90, 40); g.fill();
+      for (const x of [215, w - 215]) { g.fillStyle = '#e9e4d6'; g.beginPath(); g.arc(x, 173, 32, 0, 7); g.fill(); g.fillStyle = '#26282c'; g.beginPath(); g.arc(x, 173, 17, 0, 7); g.fill(); }
+      g.fillStyle = '#3a3d43'; g.beginPath(); g.moveTo(130, h); g.lineTo(160, 316); g.lineTo(w - 160, 316); g.lineTo(w - 130, h); g.fill();
+      g.fillStyle = '#f4efdf'; g.font = '700 34px "IBM Plex Sans", Arial, sans-serif'; g.fillText('A', 70, 80);
+    });
+    const black = std({ color: 0x26282c, roughness: 0.5 }), clear = std({ color: 0xb9c4c8, roughness: 0.25 });
+    const box10 = (front, mat, d) => new THREE.Mesh(new THREE.BoxGeometry(9, 5.8, d), [mat, mat, mat, mat, std({ map: front, roughness: 0.55 }), mat]);
+    const sleeve = box10(cardTex, clear, 1.1), tape = box10(tapeTex, black, 0.8);
+    sleeve.position.set(28.6, 2.55, 3.9); sleeve.rotation.set(-0.5, 0.3, 0, 'YXZ');
+    tape.position.set(29.5, 0.42, 10); tape.rotation.set(-Math.PI / 2, 0.42, 0, 'YXZ');
+    [sleeve, tape].forEach(m => { m.castShadow = m.receiveShadow = true; room.add(m); });
+
     // keyboard in front of the monitor
     const kb = new THREE.Group(); kb.position.set(50, 0, 15); kb.rotation.y = 0.15; room.add(kb);
     const base = box(kb, 31, 1.8, 11.5, C.BEIGE, 0, 0.9, 0); base.rotation.x = 0.05;   // back edge higher
@@ -427,8 +475,18 @@ export function buildRoom(scene, { flat, reduce = false }) {
 
     // mouse on a pad
     box(room, 14, 0.25, 11, std({ color: 0x232a55, roughness: 1 }), 73, 0.12, 15).castShadow = false;
-    const mouse = add(room, new THREE.SphereGeometry(2, 18, 12), std({ color: 0xe6dfc8, roughness: 0.5 }), 73, 0.9, 15);
-    mouse.scale.set(1, 0.55, 1.45);
+    // …upside down, its ball out, halfway through a cleaning
+    const mouse = new THREE.Group(); mouse.position.set(73, 0.3, 14.6); mouse.rotation.set(0.05, -0.25, 0.04); room.add(mouse);
+    const beige = std({ color: 0xe6dfc8, roughness: 0.5 });
+    add(mouse, new THREE.SphereGeometry(2.3, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), beige, 0, 1.3, 0).scale.set(1, 0.56, 1.45);
+    cyl(mouse, 2.3, 0.22, std({ color: 0xd5cdb4, roughness: 0.6 }), 0, 1.38, 0).scale.set(1, 1, 1.45);      // the underside
+    cyl(mouse, 1.12, 0.05, 0xb5ac90, 0, 1.5, 0.5); cyl(mouse, 0.86, 0.06, 0x14130f, 0, 1.52, 0.5);            // the empty socket
+    const rollA = cyl(mouse, 0.13, 1.1, 0xc9ced2, -0.55, 1.5, 0.5); rollA.rotation.x = Math.PI / 2;
+    const rollB = cyl(mouse, 0.13, 1.1, 0xc9ced2, 0, 1.5, 0); rollB.rotation.z = Math.PI / 2;
+    [-2.7, 2.75].forEach(z => box(mouse, 1.7, 0.08, 0.4, 0x2b2b2b, 0, 1.52, z).castShadow = false);         // feet
+    box(mouse, 2, 0.05, 1, 0xf2efe4, 0, 1.51, -1.5).castShadow = false;                                       // label
+    cyl(room, 0.95, 0.12, 0xcfc6ad, 77, 0.32, 13.2).rotation.y = 0.4; cyl(room, 0.6, 0.14, 0x8e8469, 77, 0.33, 13.2);      // retaining ring
+    add(room, new THREE.SphereGeometry(0.92, 24, 16), std({ color: 0x55585c, roughness: 0.75 }), 77.2, 1.16, 17);           // the ball
     tube(room, [[73, 1, 12], [72, 0.5, 6], [64, 0.5, -4], [58, 0.6, -14]], 0.22, 0xcfc6ad);
 
     // CRT spill: the screen tints the desk in front of it

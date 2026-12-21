@@ -84,8 +84,21 @@ export function openHomepage(wm) {
       <form class="ks-gb"><input name="n" placeholder="Your name" maxlength="60" aria-label="Your name" required><textarea name="m" rows="2" placeholder="Your message" maxlength="400" aria-label="Your message" required></textarea><button class="ks-b" type="submit">Sign the guestbook</button></form>
       <p class="ks-gbout" aria-live="polite"></p>
       <hr>
+      <div class="ks-ring"><b>${esc(H.ring.name)}</b><br>${esc(H.ring.about)}
+        <p class="ks-ringsite" aria-live="polite"></p>
+        <button class="ks-b" type="button" data-ring="-1">&lt;&lt; Prev</button> <button class="ks-b" type="button" data-ring="0">Random</button> <button class="ks-b" type="button" data-ring="1">Next &gt;&gt;</button></div>
+      <hr>
       <p><small>Made with Notepad. Best viewed with any browser. © ${esc(PROFILE.name)}</small></p>
     </div>`, status: '<span>Document: Done</span><span>Secure: no, it is 1999</span>' });
+  const sites = H.ring.sites, stop = el.querySelector('.ks-ringsite');
+  let at = 0;
+  const showSite = () => { const [name, url, line] = sites[at]; stop.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a><br><small>${esc(line)} · site ${at + 1} of ${sites.length}</small>`; };
+  showSite();
+  el.querySelector('.ks-ring').addEventListener('click', e => {
+    const b = e.target.closest('[data-ring]'); if (!b) return;
+    const d = +b.dataset.ring || 1 + Math.floor(Math.random() * Math.max(1, sites.length - 1));      // random never lands on the same site
+    at = (at + d + sites.length) % sites.length; sfx.click(); showSite();
+  });
   el.querySelector('.ks-gb').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target), name = String(f.get('n') || '').trim(), msg = String(f.get('m') || '').trim();

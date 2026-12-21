@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--
+   _  __ ____      __ ___  ____
+  | |/ // ___|    / // _ \/ ___|
+  | ' / \___ \   / /| | | \___ \
+  | . \  ___) | / / | |_| |___) |
+  |_|\_\|____/ /_/   \___/|____/   1.0
+
+  Hi, fellow developer. You opened the source, so the Easter eggs are for you:
+  the Konami code, ten quick clicks on the CPU, or "dir /s" in the Terminal.
+
+  Built with Three.js and plain ES modules. No framework, no bundler.
+  Code: https://github.com/ddxkalin/ddxkalin.github.io
+-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalin Stoev — Head of Engineering</title>
 <meta name="description" content="Kalin Stoev, Head of Engineering based in Balchik, Bulgaria. Co-founder of xHeal and ApplauseLab: agentic AI, system architecture and AI adoption. Portfolio, projects, experience and contact, on the desktop of a 90s PC.">
@@ -174,15 +187,35 @@
   // Phones and portrait tablets: the machine on top, the screen as a panel below. Everything else: the monitor.
   if (matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1100px)').matches) document.documentElement.classList.add('flat');
 </script>
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/site.css?v=2f561c96">
+<link rel="stylesheet" href="css/os.css?v=0c95b655">
 <script type="importmap">
-{ "imports": {
-  "three": "./vendor/three/three.module.min.js",
-  "three/addons/": "./vendor/three/addons/"
-} }
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js?v=3e690ac7",
+    "three/addons/": "./vendor/three/addons/",
+    "./js/content.js": "./js/content.js?v=679a6a21",
+    "./js/intro.js": "./js/intro.js?v=dcbed1eb",
+    "./js/os/apps.js": "./js/os/apps.js?v=47ecdd2d",
+    "./js/os/blocks.js": "./js/os/blocks.js?v=a7a9b801",
+    "./js/os/desktop.js": "./js/os/desktop.js?v=441d9485",
+    "./js/os/icons.js": "./js/os/icons.js?v=f20403c3",
+    "./js/os/terminal.js": "./js/os/terminal.js?v=d69fc487",
+    "./js/scene/camera.js": "./js/scene/camera.js?v=c4c4be40",
+    "./js/scene/hand.js": "./js/scene/hand.js?v=f65d58bc",
+    "./js/scene/helpers.js": "./js/scene/helpers.js?v=f0858d1b",
+    "./js/scene/machine.js": "./js/scene/machine.js?v=da9ad164",
+    "./js/scene/modem.js": "./js/scene/modem.js?v=957aed54",
+    "./js/scene/monitor.js": "./js/scene/monitor.js?v=a7259162",
+    "./js/scene/pet.js": "./js/scene/pet.js?v=3b1e9abb",
+    "./js/scene/room.js": "./js/scene/room.js?v=05cef4ea",
+    "./js/scene/stage.js": "./js/scene/stage.js?v=d7ff409b",
+    "./js/screen.js": "./js/screen.js?v=b7efa49e",
+    "./js/system.js": "./js/system.js?v=1b6e6135"
+  }
+}
 </script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=0c49c53f"></script>
 </head>
 <body>
 

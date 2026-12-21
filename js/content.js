@@ -13,6 +13,7 @@
  * A value of null renders as "to be added".
  *
  * After editing, run `node scripts/build-agent-files.mjs` to refresh llms.txt, llms-full.txt and sitemap.xml.
+ * Run it after changing any js or css file too: it updates the version numbers in index.html.
  */
 
 export const PROFILE = {
@@ -49,6 +50,12 @@ export const DESKTOP = {
     title: 'Welcome to Kalin’s Homepage!',
     marquee: '*** Thanks for stopping by! *** Best viewed at 800 × 600 in 256 colours *** Sign my guestbook before you leave! ***',
     guestbook: 'Leave your name and one line. It goes straight to my inbox, and I read every entry.',
+    // the webring: [name, address, one line]. Add or swap sites freely.
+    ring: { name: 'The Balchik Ring', about: 'Sites I build or help run.', sites: [
+      ['xHeal', 'https://xheal.ai', 'your health, explained early'],
+      ['ApplauseLab', 'https://applauselab.ai', 'AI workflows with people in control'],
+      ['Show-Off', 'https://showoff.applauselab.ai', 'app tours for React Native'],
+    ] },
   },
 };
 

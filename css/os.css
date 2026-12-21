@@ -192,6 +192,9 @@ body.is-docked .screen.crt .ks-page iframe { pointer-events: auto; }
 .ks .ks-gb input, .ks .ks-gb textarea { font: 14px "Courier New", monospace; border: 2px inset #ccc; padding: 2px 4px; background: #fff; color: #000; }
 .ks .ks-gb .ks-b { justify-self: start; }
 
+.ks .ks-ring { width: fit-content; max-width: 100%; margin: 10px auto; padding: 8px 14px 10px; border: 3px ridge #c0c0c0; text-align: center; }
+.ks .ks-ring p { margin: 8px 0; }
+
 /* screen saver, crash screen, "safe to turn off" */
 .ks .ks-saver { position: absolute; inset: 0; z-index: 85; width: 100%; height: 100%; background: #000; display: none; cursor: none; }
 .ks .ks-saver.on { display: block; }
@@ -227,7 +230,7 @@ body.is-docked .screen.crt .ks-page iframe { pointer-events: auto; }
 .screen:not(.crt) .ks-icons .ks-trash { grid-row: auto; }
 .screen:not(.crt) .ks-wall { display: none; }
 .screen:not(.crt).is-desk .guide { bottom: 44px; }
-.flat .screen.is-desk .guide { position: fixed; bottom: 44px; right: 10px; }
+.flat .screen.is-desk .guide { position: absolute; }     /* in the empty corner of the panel, clear of the icons */
 @media (max-width: 600px) { .ks .ks-tray .ks-clock { display: none; } .ks .ks-tasks .ks-b { max-width: 90px; } }
 
 @media (prefers-reduced-motion: reduce) { .ks *, .ks *::before, .ks *::after, .screen.is-wobble > * { animation: none !important; } }

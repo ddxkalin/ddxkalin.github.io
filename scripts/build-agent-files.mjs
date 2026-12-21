@@ -5,7 +5,8 @@
 //   index.html      the JSON-LD block and the no-JavaScript fallback, between <!-- agent:… --> markers
 // Everything comes from js/content.js. Run from the repository root after editing it:
 //   node scripts/build-agent-files.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { PROFILE, SECTIONS, PROJECTS } from '../js/content.js';
 
 const SITE = 'https://ddxkalin.github.io/';
@@ -133,6 +134,17 @@ const fallback = `<p class="wh">${esc(PROFILE.name)} — ${esc(PROFILE.role)}, $
         ${SECTIONS.map(s => `<h2>${esc(s.title)}</h2>${s.blocks.map(blockHtml).join('')}`).join('\n        ')}`;
 
 let html = readFileSync('index.html', 'utf8');
+/* Version numbers: ?v=<content hash> on every script and stylesheet, so a browser can never mix files from two
+   releases. Modules keep importing each other by plain path; the import map adds the version. */
+const ver = f => `${f}?v=${createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
+const modules = readdirSync('js', { recursive: true }).map(f => `js/${f}`).filter(f => f.endsWith('.js') && f !== 'js/main.js').sort();
+const imports = {
+  three: `./${ver('vendor/three/three.module.min.js')}`,
+  'three/addons/': './vendor/three/addons/',
+  ...Object.fromEntries(modules.map(f => [`./${f}`, `./${ver(f)}`])),
+};
+html = html.replace(/(<script type="importmap">)[\s\S]*?(<\/script>)/, `$1\n${JSON.stringify({ imports }, null, 2)}\n$2`)
+  .replace(/(?<=(?:href|src)=")((?:css|js)\/[\w/.-]+\.(?:css|js))(?:\?v=\w+)?(?=")/g, (_, f) => ver(f));
 const swap = (name, body, indent = '') => {
   const re = new RegExp(`(<!-- agent:${name} -->)[\\s\\S]*?(<!-- /agent:${name} -->)`);
   if (!re.test(html)) throw new Error(`index.html is missing the <!-- agent:${name} --> markers`);

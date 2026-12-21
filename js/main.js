@@ -95,6 +95,7 @@ const ACTIONS = {
   degauss: { tip: () => 'Degauss → fix the colours', run: () => screen.degauss() },
   monpower: { tip: () => (screenOff ? 'Monitor power → turn on' : 'Monitor power → turn off'), run: () => monitorPower() },
   dialup: { tip: () => 'U.S. Robotics Sportster 56K → Contact', run: () => go('#/contact') },
+  pet: { tip: () => view.pet.tip(), run: () => view.pet.feed() },
   cvdisk: { tip: () => 'Floppy disk → CV', run: () => go('#/cv') },
 };
 let cpuHeat = 0, cpuCool = 0;
@@ -201,6 +202,15 @@ function reboot() {
 }
 sys.on('turbo', on => view?.turbo(on, sys.mhz));
 sys.on('modem', on => view?.modem(on));
+
+/* ---------------------------------------- a word for whoever opens devtools */
+console.log(`%c KS/OS 1.0 %c Hi, fellow developer.
+
+Three.js, plain ES modules, no framework and no bundler.
+Try: ↑ ↑ ↓ ↓ ← → ← → B A, the Turbo button, or "dir /s" in the Terminal.
+
+Code   ${PROFILE.github}/ddxkalin.github.io
+Hello  ${PROFILE.email}`, 'background:#0000aa;color:#ffff55;font:700 14px monospace;padding:2px 6px', 'font:13px/1.5 monospace');
 
 /* ------------------------------------------------- diagnostics (?debug) */
 if (new URLSearchParams(location.search).has('debug')) {
