@@ -16,7 +16,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const sectionUrl = s => `${SITE}#/${s.slug}`;
 const projectUrl = p => `${SITE}#/projects/${p.slug}`;
 const companies = ['xHeal', 'ApplauseLab'];
-const summary = `${PROFILE.name} is a ${PROFILE.role} based in ${PROFILE.city}. Co-founder of xHeal (an AI health companion) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.`;
+const summary = `${PROFILE.name} is a ${PROFILE.role} based in ${PROFILE.city}. Co-founder of xHeal (an AI workspace for health practices) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.`;
 
 /* ------------------------------------------------------------ Markdown */
 function blockMd(b) {

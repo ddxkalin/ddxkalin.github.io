@@ -52,7 +52,7 @@ export const DESKTOP = {
     guestbook: 'Leave your name and one line. It goes straight to my inbox, and I read every entry.',
     // the webring: [name, address, one line]. Add or swap sites freely.
     ring: { name: 'The Balchik Ring', about: 'Sites I build or help run.', sites: [
-      ['xHeal', 'https://xheal.ai', 'your health, explained early'],
+      ['xHeal', 'https://xheal.ai', 'the AI workspace for health practices'],
       ['ApplauseLab', 'https://applauselab.ai', 'AI workflows with people in control'],
       ['Show-Off', 'https://showoff.applauselab.ai', 'app tours for React Native'],
     ] },
@@ -68,7 +68,7 @@ export const SECTIONS = [
     heading: 'Who is running this machine',
     blocks: [
       { p: 'This machine is run by Kalin Stoev: start-up mind, founder ambition, too much coffee. Its main job is to find work people repeat every day and turn it into one-click automations that AI runs and humans approve. Uptime since the first start-up.' },
-      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'An AI health companion (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)']] },
+      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'An AI workspace for health practices (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)']] },
     ],
   },
   {
@@ -78,7 +78,7 @@ export const SECTIONS = [
     heading: 'What I am working on now',
     blocks: [
       { h: 'xHeal' },
-      { p: 'An AI-powered health app that makes health understandable before it becomes critical, so people act early instead of reacting late. Live on the App Store in the US and EU.' },
+      { p: 'An AI workspace for health practices, connected to the app their clients use. The team sees what changed since the last visit, and clients choose what they share. Provider Workspace runs on the web; the client app is on the App Store and Google Play.' },
       { h: 'ApplauseLab' },
       { p: 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.' },
       { h: 'Latest products' },
@@ -136,7 +136,7 @@ export const SECTIONS = [
     blocks: [
       { jobs: [
         { role: 'Co-Founder & Head of Engineering', org: 'xHeal.ai', now: true, dates: 'Jun 2025 – now', place: 'Miami · remote',
-          note: 'Designed and built xHeal from the ground up: AI-powered wellness, live in the US and EU.' },
+          note: 'Designed and built xHeal from the ground up: an AI workspace for health practices and the app their clients use, live in the US and EU.' },
         { role: 'Co-Founder & Head of Engineering', org: 'ApplauseLab', now: true, dates: 'Jan 2025 – now', place: 'Varna · remote',
           note: 'Lead engineering of Atelier (app.atlr.ai), the AI operating system we build AI-native companies on, plus AgentPacks, integrations, evaluation systems and security. Consulted many client businesses on adopting AI: where it pays off, which workflow to start with and how to keep people in control.' },
         { role: 'Founder & CEO', org: 'BrainTech', now: true, dates: 'Sep 2022 – now', place: 'Sofia · remote',

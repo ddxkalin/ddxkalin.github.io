@@ -1,6 +1,6 @@
 # Kalin Stoev
 
-> Kalin Stoev is a Head of Engineering based in Balchik, Bulgaria. Co-founder of xHeal (an AI health companion) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.
+> Kalin Stoev is a Head of Engineering based in Balchik, Bulgaria. Co-founder of xHeal (an AI workspace for health practices) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.
 
 This is the personal portfolio of Kalin Stoev. The site is an interactive 3D scene of a 90s PC: its monitor runs KS/OS, a small desktop where each icon opens a section. The links below reach the same content as plain text.
 
