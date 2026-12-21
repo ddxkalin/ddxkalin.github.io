@@ -12,7 +12,7 @@ const stageEl = document.getElementById('stage');
 const screenEl = document.getElementById('screen');
 const tip = document.getElementById('tip');
 const specEl = document.getElementById('spec');
-const screen = createScreen(screenEl, { go: h => go(h), reboot: () => reboot(), render: () => render() });
+const screen = createScreen(screenEl, { go: h => go(h), reboot: () => reboot(), render: () => render(), closer: () => lookCloser(), onDesk: () => !!view, showPart: id => showPart(id) });
 
 let view = null;
 let route = { section: null, project: null };
@@ -20,7 +20,6 @@ let dockedBefore = false;    // was the monitor already zoomed in when a project
 let skipClick = false;       // this click only skipped the boot: it must not zoom in as well
 let kbd = false;             // last input was the keyboard: move focus into the screen
 let booting = null;
-let firstRender = true;      // a deep link opens its window directly (no drive A: joke on arrival)
 
 /* ---------------------------------------------------------------- routing */
 function parse() {
@@ -35,8 +34,7 @@ function render() {
   if (booting) return;
   const docked = !!view?.docked;
   document.body.classList.toggle('is-docked', docked);
-  screen.desktop(route, { docked, dockable: !!view?.hasMonitor, fromUser: !firstRender });
-  firstRender = false;
+  screen.desktop(route, { docked, dockable: !!view?.hasMonitor });
 }
 
 function apply() {
@@ -83,7 +81,7 @@ addEventListener('keydown', e => {
   if (screen.key(e)) return;
   // arrows belong to whatever has focus on the desktop: icons, menus, the game, text fields
   if (e.key === 'Escape') return back();
-  if (e.target.closest?.('.spec, input, textarea, select, .ks-icons, .ks-start, .ks-grid, .ks-explorer')) return;
+  if (e.target.closest?.('.spec, input, textarea, select, .ks-icons, .ks-start, .ks-grid, .ks-explorer, .ks-drop')) return;
   if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
 });
@@ -136,6 +134,11 @@ function showSpec(id) {
       <div class="spec-nav"><button type="button" data-spec="prev">◂ Previous</button><button type="button" data-spec="next">Next part ▸</button></div>`;
   }
   render();
+}
+/** My PC → Show it on the desk: step back from the monitor and lift the part out. */
+function showPart(id) {
+  spec = null; showSpec(id);
+  if (!view?.hasMonitor) stageEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
 specEl.addEventListener('click', e => {
   const act = e.target.closest('[data-spec]')?.dataset.spec; if (!act) return;

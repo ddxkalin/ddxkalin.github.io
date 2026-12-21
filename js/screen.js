@@ -119,7 +119,7 @@ export function createScreen(el, hooks) {
 
   /* KS/OS */
   let mode = 'boot', lastKey = null;
-  const desk = createDesktop(el, { ...hooks, classic: () => classic() });
+  const desk = createDesktop(el, { ...hooks, classic: () => classic(), askGuide: () => setOpen(true) });
   function setMode(m) {
     mode = m;
     el.classList.toggle('is-desk', m === 'desk');

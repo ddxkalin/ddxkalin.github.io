@@ -21,6 +21,7 @@ export function createTerminal(el, ctx) {
       '  dir [/s|/w]    list files           cd DIR         change directory',
       '  type FILE      print a file         start FILE     open it in a window',
       '  tree           folder tree          a:             the floppy drive',
+      '  find TEXT      search everything',
       '  whoami  ver  mem  date  time        ping HOST      tracert HOST',
       '  cv  mail  github  linkedin  dev     play  web  log  trash  saver',
       '  turbo [on|off] sound [on|off]       degauss  bios  shutdown',
@@ -52,7 +53,7 @@ export function createTerminal(el, ctx) {
       const s = findFile(arg);
       if (s === 'cv') { ctx.go('#/cv'); return 'Starting A:\\CV.PDF...'; }
       if (s) { ctx.go(`#/${s.slug}`); return `Starting ${s.desk.file}...`; }
-      const app = { terminal: 'terminal', sweeper: 'sweeper', bugsweep: 'sweeper', web: 'homepage', homepage: 'homepage', changes: 'changelog', 'changes.log': 'changelog', trash: 'trash' }[arg.toLowerCase()];
+      const app = { terminal: 'terminal', sweeper: 'sweeper', bugsweep: 'sweeper', web: 'homepage', homepage: 'homepage', changes: 'changelog', 'changes.log': 'changelog', trash: 'trash', find: 'find', mypc: 'mypc', programs: 'programs', display: 'display' }[arg.toLowerCase()];
       if (app) { ctx.open(app); return ''; }
       return 'Bad command or file name';
     } },
@@ -87,6 +88,7 @@ export function createTerminal(el, ctx) {
     github: { about: 'GitHub profile', run: () => link(PROFILE.github, PROFILE.github) },
     linkedin: { about: 'LinkedIn profile', run: () => link(PROFILE.linkedin, PROFILE.linkedin) },
     dev: { about: 'DEV Community posts', run: () => link(PROFILE.devto, PROFILE.devto) },
+    find: { about: 'search the whole site', usage: 'find temporal', run: arg => { ctx.open('find', arg); return 'Searching...'; } },
     play: { about: 'Bug Sweeper', run: () => { ctx.open('sweeper'); return 'Loading BUGSWEEP.EXE...'; } },
     web: { about: 'my 1999 homepage', run: () => { ctx.open('homepage'); return 'Dialing in...'; } },
     log: { about: 'this site’s change log', run: () => { ctx.open('changelog'); return 'Opening CHANGES.LOG...'; } },
@@ -107,7 +109,7 @@ export function createTerminal(el, ctx) {
     vim: () => 'There is no vim. There is only EDIT.COM, and you cannot quit that either.',
     vi: () => 'There is no vim. There is only EDIT.COM, and you cannot quit that either.',
     emacs: () => 'Out of memory. (It is 1997, and that is emacs.)',
-    nano: () => `Bad command or file name. Try ${y('start about')}, it opens in Notepad.`,
+    nano: () => `Bad command or file name. Try ${y('start about')}, it opens in a window.`,
     man: () => `No manual entry. Try ${y('help')}.`,
     git: () => `git: Bad command or file name. Version control arrives in 2005. Try ${y('log')}.`,
     npm: () => 'npm: Bad command or file name. node_modules is already 1,204,331 files. See the Trash.',

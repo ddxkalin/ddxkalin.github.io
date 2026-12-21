@@ -7,6 +7,8 @@ const PAL = {
 };
 
 const ART = {
+  picture: ['................', 'kkkkkkkkkkkkkkkk', 'kwwwwwwwwwwwwwwk', 'kwCCCCCCCCCCCCwk', 'kwCCCCCCCCyyCCwk', 'kwCCCCCCCCyyCCwk', 'kwCCCnCCCCCCCCwk', 'kwCCnnnCCCCCCCwk', 'kwCnnnnnCCnCCCwk', 'kwnnnnnnnnnnCCwk', 'kwBBBBBBBBBBBBwk', 'kwBBBBBBBBBBBBwk', 'kwwwwwwwwwwwwwwk', 'kkkkkkkkkkkkkkkk'],
+  tower: ['...kkkkkkkkkk...', '...kssssssssk...', '...kskkkkkksk...', '...kskggggksk...', '...kskkkkkksk...', '...kssssssssk...', '...kskkkkkksk...', '...kssssssssk...', '...ksGsrsSSsk...', '...kssssssssk...', '...ksSSSSSSsk...', '...kssssssssk...', '...ksSSSSSSsk...', '...kssssssssk...', '...kkkkkkkkkk...'],
   plane: ['................', '.......kk.......', '......kwwk......', '......kwwk......', '......kwwk......', '.....kkwwkk.....', '...kkwwwwwwkk...', '.kkwwwwwwwwwwkk.', 'kwwwwwwwwwwwwwwk', 'kkkkkkwwwwkkkkkk', '......kwwk......', '......kwwk......', '.....kwwwwk.....', '....kwwrrwwk....', '....kkkkkkkk....', '................'],
   heart: ['................', '..kkkk....kkkk..', '.krrrrk..krrrrk.', 'krwwrrrkkrrrrrrk', 'krwrrrrrrrrrrrrk', 'krrrrrrrrrrrrrrk', 'krrrrrrrrrrrrrRk', '.krrrrrrrrrrrRk.', '..krrrrrrrrrRk..', '...krrrrrrrRk...', '....krrrrrRk....', '.....krrrRk.....', '......krRk......', '.......kk.......'],
   wave: ['................', '...........yy...', '......kkk.yyyy..', '....kkwwwkyyyy..', '...kwwBBBwkyy...', '..kwBBBkBBwk....', '..kBBBk.kBk.....', '.kBBBBk..k......', '.kBBBBBkk...kkk.', 'kBBBBBBBBkkkBBBk', 'kBBCCBBBBBBBBCBk', 'kBCBBCCBBCCBCBBk', 'kBBBBBBCCBBCBBBk', 'kkkkkkkkkkkkkkkk'],

@@ -19,7 +19,7 @@ This is the personal portfolio of Kalin Stoev. The site is an interactive 3D sce
 - [Education](https://ddxkalin.github.io/#/education): What everything else builds on: his degree, certificates and the Anthropic courses, each with a verify link.
 - [How I work](https://ddxkalin.github.io/#/how-i-work): How Kalin runs a project: start with one workflow, pilot it, then grow it.
 - [What drives me](https://ddxkalin.github.io/#/what-drives-me): What keeps him going, in three lines.
-- [Interests](https://ddxkalin.github.io/#/interests): The things he plays on repeat away from the keyboard.
+- [Interests](https://ddxkalin.github.io/#/interests): What he enjoys away from the keyboard, in four pictures.
 - [Recommendations](https://ddxkalin.github.io/#/recommendations): What other people say: recommendations from people who worked with and for Kalin.
 - [Contact](https://ddxkalin.github.io/#/contact): This one dials out. GitHub, LinkedIn, DEV, email and phone are all here.
 - [CV](https://ddxkalin.github.io/#/cv): The CV is on the floppy: take it with you as a PDF. That is the end of the tour!
@@ -30,7 +30,7 @@ This is the personal portfolio of Kalin Stoev. The site is an interactive 3D sce
 - [ApplauseLab](https://applauselab.ai): AI-native workflows with human control: repeatable work runs as a system, people approve the decisions.
 - [Atelier](https://app.atlr.ai/): The AI operating system for an organisation: website, CRM, ERP, AI agents and workflow automation on one governed data spine.
 - [Show-Off](https://showoff.applauselab.ai): An open-source library for guided onboarding tours in React Native and Expo apps.
-- [worktreeTrim](https://github.com/ddxkalin/worktreeTrim): A desktop app and terminal tool that show what each Git worktree is running.
+- [worktreeTrim](https://worktreetrim.vercel.app/): A desktop app and terminal tool that show what each Git worktree is running.
 - [Hamal](https://applauselab.ai/blog/hamal-agentic-harness/): A local agentic harness for coding agents: durable runs, typed capabilities and explicit safety boundaries.
 - [Apple Sleep Chart (npm)](https://www.npmjs.com/package/react-native-apple-sleep-chart): An open-source React Native component that draws sleep stages the way the iOS Health app does. Anyone can install it from npm.
 - [Personal Assistants](https://ddxkalin.github.io/#/projects/assistants): AI personal assistants, built on Hermes agents, that run a charity’s whole online presence from one place.

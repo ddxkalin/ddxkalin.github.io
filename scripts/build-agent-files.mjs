@@ -7,7 +7,8 @@
 //   node scripts/build-agent-files.mjs
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { PROFILE, SECTIONS, PROJECTS } from '../js/content.js';
+import { PROFILE, SECTIONS, PROJECTS, PROJECT_GROUPS } from '../js/content.js';
+import { redrawCvPreview } from './cv-preview.mjs';
 
 const SITE = 'https://ddxkalin.github.io/';
 const today = new Date().toISOString().slice(0, 10);
@@ -15,6 +16,12 @@ const abs = href => (/^(https?:|mailto:|tel:)/.test(href) ? href : SITE + href.r
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const sectionUrl = s => `${SITE}#/${s.slug}`;
 const projectUrl = p => `${SITE}#/projects/${p.slug}`;
+// a new project or skill area must not go missing from its window
+const same = (what, all, grouped) => { const a = [...all].sort().join(), g = [...grouped].sort().join(); if (a !== g) throw new Error(`${what}: the groups in js/content.js do not match the list`); };
+same('Projects', PROJECTS.map(p => p.slug), PROJECT_GROUPS.flatMap(g => g[1]));
+const skills = SECTIONS.flatMap(s => s.blocks).find(b => b.stack);
+same('Skills', skills.stack.map(s => s[0]), skills.groups.flatMap(g => g[2]));
+redrawCvPreview(PROFILE.cv, PROFILE.cvPreview);
 const companies = ['xHeal', 'ApplauseLab'];
 const summary = `${PROFILE.name} is a ${PROFILE.role} based in ${PROFILE.city}. Co-founder of xHeal (an AI workspace for health practices) and ApplauseLab (human-supervised AI workflows for businesses), where he leads engineering of Atelier, the AI operating system the company builds on.`;
 
@@ -25,7 +32,9 @@ function blockMd(b) {
   if (b.dl) return b.dl.filter(([, v]) => v).map(([k, v]) => `- **${k}:** ${v}`).join('\n');
   if (b.list) return b.list.filter(([, r]) => r).map(([l, r, href]) => `- ${l}: ${href ? `[${r.replace(/\s*↗$/, '')}](${abs(href)})` : r}`).join('\n');
   if (b.steps) return b.steps.map(([, t, d], i) => `${i + 1}. **${t}:** ${d}`).join('\n');
-  if (b.cards || b.tracks) return (b.cards || b.tracks).map(([, t, d]) => `- **${t}:** ${d}`).join('\n');
+  if (b.cards) return b.cards.map(([, t, d]) => `- **${t}:** ${d}`).join('\n');
+  if (b.pictures) return b.pictures.map(([, t, d]) => `- ${t}${d ? ` (${d})` : ''}`).join('\n');
+  if (b.tasks) return b.tasks.map(([n, st, d]) => `- **${n}** (${st.toLowerCase()}): ${d}`).join('\n');
   if (b.stack) return b.stack.map(([l, items]) => `- **${l}:** ${items}`).join('\n');
   if (b.jobs) return b.jobs.map(j => `- **${j.role}**, ${j.org}${j.dates ? ` (${j.dates}${j.place ? `, ${j.place}` : ''})` : ''}${j.note ? `. ${j.note}` : ''}`).join('\n');
   if (b.quotes) return b.quotes.map(q => `> ${q.text}\n>\n> — ${q.name}, ${q.title} (${q.relation}, ${q.date})`).join('\n\n');
@@ -125,7 +134,9 @@ const blockHtml = b => {
   if (b.dl) return `<ul>${b.dl.filter(([, v]) => v).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join('')}</ul>`;
   if (b.list) return `<ul>${b.list.filter(([, r]) => r).map(([l, r, h]) => `<li>${esc(l)}: ${h ? `<a href="${esc(abs(h))}">${esc(r.replace(/\s*↗$/, ''))}</a>` : esc(r)}</li>`).join('')}</ul>`;
   if (b.steps) return `<ol>${b.steps.map(([, t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join('')}</ol>`;
-  if (b.cards || b.tracks) return `<ul>${(b.cards || b.tracks).map(([, t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join('')}</ul>`;
+  if (b.cards) return `<ul>${b.cards.map(([, t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join('')}</ul>`;
+  if (b.pictures) return `<ul>${b.pictures.map(([, t, d]) => `<li>${esc(t)}${d ? ` (${esc(d)})` : ''}</li>`).join('')}</ul>`;
+  if (b.tasks) return `<ul>${b.tasks.map(([n, st, d]) => `<li>${esc(n)} (${esc(st.toLowerCase())}): ${esc(d)}</li>`).join('')}</ul>`;
   if (b.stack) return `<ul>${b.stack.map(([l, i]) => `<li>${esc(l)}: ${esc(i)}</li>`).join('')}</ul>`;
   if (b.jobs) return `<ul>${b.jobs.map(j => `<li>${esc(j.role)}, ${esc(j.org)}${j.dates ? ` (${esc(j.dates)})` : ''}${j.note ? `. ${esc(j.note)}` : ''}</li>`).join('')}</ul>`;
   if (b.quotes) return b.quotes.map(q => `<blockquote>${esc(q.text)} — ${esc(q.name)}, ${esc(q.title)}</blockquote>`).join('');

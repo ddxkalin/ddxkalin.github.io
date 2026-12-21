@@ -8,7 +8,8 @@ import { esc } from './blocks.js';
 export function openSweeper(wm) {
   const N = 9, BUGS = 10;
   let best = +localStorage.getItem('ks-sweeper-best') || 0;
-  const el = wm.open({ id: 'sweeper', ico: 'bug', title: 'Bug Sweeper', x: 190, y: 30, w: 240, h: 'auto', menu: '<span><u>G</u>ame</span><span><u>H</u>elp</span>',
+  const el = wm.open({ id: 'sweeper', ico: 'bug', title: 'Bug Sweeper', x: 190, y: 30, w: 240, h: 'auto',
+    menus: [['Game', () => [['New game', () => reset()], ['Close', () => wm.close('sweeper')]]], ['Help', () => [['How to play', () => { note.textContent = 'Open every square without a bug. A number says how many bugs touch it. Right-click or long-press flags one.'; }]]]],
     body: `<div class="ks-sweep"><div class="ks-hud ks-sunk"><span class="ks-seg" data-left>010</span><button class="ks-b ks-face" type="button" data-new aria-label="New game">${icon('coffee')}</button><span class="ks-seg" data-time>000</span></div>
       <div class="ks-grid ks-sunk" role="grid" aria-label="Bug Sweeper board"></div><span class="ks-note" aria-live="polite">${best ? `Best: ${best} s` : 'Right-click or long-press flags a bug'}</span></div>` });
   const grid = el.querySelector('.ks-grid'), note = el.querySelector('.ks-note'), left = el.querySelector('[data-left]'), time = el.querySelector('[data-time]');
@@ -111,13 +112,13 @@ export function openHomepage(wm) {
 
 /* ------------------------------------------------------------------ CHANGES.LOG: this site's real git history */
 let commits = null;
+const repo = 'https://github.com/ddxkalin/ddxkalin.github.io';
 export async function openChangelog(wm) {
   const el = wm.open({ id: 'changelog', ico: 'log', title: 'CHANGES.LOG - Notepad', x: 56, y: 36, w: 540, h: 362,
-    menu: '<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span>',
+    menus: [['File', () => [['Open on GitHub', () => window.open(`${repo}/commits/master`, '_blank', 'noopener')], ['Close', () => wm.close('changelog')]]], ['View', () => [wm.larger()]], ['Help', () => [wm.about()]]],
     body: '<div class="ks-doc ks-sunk" tabindex="0"><h2>CHANGES.LOG · ddxkalin.github.io</h2><p class="dim">Reading the change history<span class="cursor"></span></p></div>',
     status: '<span>git log --oneline</span>' });
   const doc = el.querySelector('.ks-doc');
-  const repo = 'https://github.com/ddxkalin/ddxkalin.github.io';
   try {
     commits ||= await fetch('https://api.github.com/repos/ddxkalin/ddxkalin.github.io/commits?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });

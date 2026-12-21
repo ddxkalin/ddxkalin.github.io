@@ -10,22 +10,19 @@ This machine is run by Kalin Stoev: start-up mind, founder ambition, too much co
 
 - **Role:** Head of Engineering
 - **Base:** Balchik, Bulgaria
-- **Building:** An AI workspace for health practices (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)
+
+### Building now
+
+- **xHeal:** An AI workspace for health practices
+- **ApplauseLab:** Supervised AI workflows for businesses
+- **Hamal:** Agentic developer tooling
 
 ## Now
 
-### xHeal
-
-An AI workspace for health practices, connected to the app their clients use. The team sees what changed since the last visit, and clients choose what they share. Provider Workspace runs on the web; the client app is on the App Store and Google Play.
-
-### ApplauseLab
-
-Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.
-
-### Latest products
-
-- Show-Off: [App tours for React Native and Expo](https://showoff.applauselab.ai)
-- worktreeTrim: [Git worktree resource monitor](https://github.com/ddxkalin/worktreeTrim)
+- **xHeal** (running): An AI workspace for health practices, connected to the app their clients use. The team sees what changed since the last visit, and clients choose what they share. Provider Workspace runs on the web; the client app is on the App Store and Google Play.
+- **ApplauseLab** (running): Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.
+- **Show-Off** (shipped): App tours for React Native and Expo.
+- **worktreeTrim** (shipped): Git worktree resource monitor.
 
 - **Focus:** Agentic AI, system architecture
 
@@ -123,10 +120,10 @@ Supervised AI operations for growing companies. I lead the engineering of Atelie
 
 ## Interests
 
-- **Coffee:** See the mug on the desk
-- **Helping people into IT:** BalchikCon: talks, workshops and mentors
-- **Adrenaline sports:** DopeZoo: riders and freerunners
-- **The sea:** Balchik, on the Black Sea
+- Coffee
+- Helping people into IT (BalchikCon, our IT event)
+- Adrenaline sports (DopeZoo, extreme sports)
+- The sea (Balchik, on the Black Sea)
 
 ## Recommendations
 
@@ -258,6 +255,7 @@ See which checkout owns a process, a listening port or a Docker Compose service.
 
 Stack: Rust, Ratatui, GPUI
 
+- [Visit worktreeTrim](https://worktreetrim.vercel.app/)
 - [View on GitHub](https://github.com/ddxkalin/worktreeTrim)
 
 ### Hamal

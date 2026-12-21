@@ -1,5 +1,5 @@
 // Turns the section blocks in content.js into HTML (for windows) or plain text (for the terminal).
-import { PROFILE } from '../content.js';
+import { PROFILE, PROJECTS } from '../content.js';
 import { icon } from './icons.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -30,7 +30,9 @@ export function sectionText(s) {
     if (b.list) return b.list.map(([l, r]) => `  ${l.padEnd(20)} ${r ?? ''}`).join('\n');
     if (b.steps) return b.steps.map(([, t, d], i) => `  ${i + 1}. ${t}: ${d}`).join('\n');
     if (b.cards) return b.cards.map(([, t, d]) => `  * ${t}: ${d}`).join('\n');
-    if (b.tracks) return b.tracks.map(([, t, d], i) => `  ${String(i + 1).padStart(2, '0')}  ${t} (${d})`).join('\n');
+    if (b.pictures) return b.pictures.map(([, t, d]) => `  * ${t}${d ? ` (${d})` : ''}`).join('\n');
+    if (b.tasks) return b.tasks.map(([n, st, d]) => `${n} [${st}]\n  ${d}`).join('\n\n');
+    if (b.projects) return PROJECTS.map(p => `* ${p.name}\n  ${p.summary}`).join('\n');
     if (b.jobs) return b.jobs.map(j => `* ${j.role} · ${j.org}${j.dates ? `  (${j.dates})` : ''}${j.note ? `\n  ${j.note}` : ''}`).join('\n');
     if (b.stack) return b.stack.map(([l, i]) => `[${l}]\n  ${i}`).join('\n');
     if (b.quotes) return b.quotes.map(q => `"${q.text}"\n  — ${q.name}, ${q.title}`).join('\n\n');

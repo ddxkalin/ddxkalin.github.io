@@ -8,12 +8,14 @@
  *   { list: [[left, right, href?], …] }   two-column rows, optional link
  *   { steps: [[icon, title, text], …] }   a numbered flow, left to right
  *   { cards: [[icon, title, text], …] }   one panel each, icon on the left
- *   { tracks: [[icon, title, text], …] }  the CD player's track list
+ *   { pictures: [[picture, title, text], …] }  the Interests folder; pictures are drawn in js/os/pictures.js
+ *   { tasks: [[name, 'Running' or 'Shipped', text, project slug], …] }  the Now window
+ *   { stack: [[area, items], …], groups: [[group, icon, [area, …]], …] }  the Skills window; every area belongs to one group
  *   { projects: true }            the project folder list
  *   { download: 'cv' }            CV download button (uses PROFILE.cv)
  * guide: what Floppy, the on-screen tour guide, says about the section.
  * desk: the section's icon on the KS/OS desktop: pixel icon name (js/os/icons.js), label, and its 8.3 file name in the terminal.
- * view (optional): a window of its own instead of Notepad: { title, w } or { player: true }.
+ * Most sections have a window of their own in js/os/views.js. The others use view: { title, w }.
  * A value of null renders as "to be added".
  *
  * After editing, run `node scripts/build-agent-files.mjs` to refresh llms.txt, llms-full.txt and sitemap.xml.
@@ -29,7 +31,8 @@ export const PROFILE = {
   devto: 'https://dev.to/ddxkalin',
   email: 'kstoev9316@gmail.com',
   phone: '+359 882 289 991',
-  cv: 'media/Kalin_Stoev_CV.pdf',
+  cv: 'media/Kalin_Stoev_CV.pdf',              // replace the file, then run the build script: it redraws the preview
+  cvPreview: 'media/Kalin_Stoev_CV.webp',
 };
 
 // Floppy, the on-screen tour guide: what it says outside the sections.
@@ -37,7 +40,7 @@ export const GUIDE = {
   menu: 'Hi, I\'m Floppy! Each item on this menu opens one part of Kalin’s story. Want me to walk you through them one by one?',
   boot: 'Booting up. Give me a second…',
   project: 'This is one project from the Projects folder. Back and Forward flip through the others; × goes back to the folder.',
-  desktop: 'Welcome to KS/OS! Each icon is a chapter of Kalin’s story: click one to open it. Old-school? Open the Terminal and type help.',
+  desktop: 'Welcome to KS/OS! Each icon is a chapter of Kalin’s story: click one to open it. Looking for something? Press / to search.',
 };
 
 // KS/OS, the desktop that loads after the BIOS: the extras that are not sections.
@@ -72,7 +75,13 @@ export const SECTIONS = [
     heading: 'Who is running this machine',
     blocks: [
       { p: 'This machine is run by Kalin Stoev: start-up mind, founder ambition, too much coffee. Its main job is to find work people repeat every day and turn it into one-click automations that AI runs and humans approve. Uptime since the first start-up.' },
-      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city], ['Building', 'An AI workspace for health practices (xHeal), human-supervised AI workflows for businesses (ApplauseLab) and agentic developer tooling (Hamal)']] },
+      { dl: [['Role', PROFILE.role], ['Base', PROFILE.city]] },
+      { h: 'Building now' },
+      { cards: [
+        ['heart', 'xHeal', 'An AI workspace for health practices'],
+        ['gear', 'ApplauseLab', 'Supervised AI workflows for businesses'],
+        ['terminal', 'Hamal', 'Agentic developer tooling'],
+      ] },
     ],
   },
   {
@@ -81,14 +90,11 @@ export const SECTIONS = [
     guide: 'What he is working on right now: xHeal, ApplauseLab and the latest products he has shipped.',
     heading: 'What I am working on now',
     blocks: [
-      { h: 'xHeal' },
-      { p: 'An AI workspace for health practices, connected to the app their clients use. The team sees what changed since the last visit, and clients choose what they share. Provider Workspace runs on the web; the client app is on the App Store and Google Play.' },
-      { h: 'ApplauseLab' },
-      { p: 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.' },
-      { h: 'Latest products' },
-      { list: [
-        ['Show-Off', 'App tours for React Native and Expo ↗', 'https://showoff.applauselab.ai'],
-        ['worktreeTrim', 'Git worktree resource monitor ↗', 'https://github.com/ddxkalin/worktreeTrim'],
+      { tasks: [
+        ['xHeal', 'Running', 'An AI workspace for health practices, connected to the app their clients use. The team sees what changed since the last visit, and clients choose what they share. Provider Workspace runs on the web; the client app is on the App Store and Google Play.', 'xheal'],
+        ['ApplauseLab', 'Running', 'Supervised AI operations for growing companies. I lead the engineering of Atelier, the operating system behind our work, plus AgentPacks, integrations, evaluation and security. I also advise client businesses on adopting AI, from the first workshop to a workflow running in production.', 'applauselab'],
+        ['Show-Off', 'Shipped', 'App tours for React Native and Expo.', 'show-off'],
+        ['worktreeTrim', 'Shipped', 'Git worktree resource monitor.', 'worktreetrim'],
       ] },
       { dl: [['Focus', 'Agentic AI, system architecture']] },
     ],
@@ -129,6 +135,12 @@ export const SECTIONS = [
         ['Practice', 'System architecture, Mermaid diagrams, Agile, Scrum, Kanban, Jira, Git'],
         ['Consulting & pre-sales', 'AI adoption consulting for businesses, pre-sales, product demos, client workshops'],
         ['How I run', 'Start-up driven: two start-ups behind me, data-driven decisions, fully remote, B2B contracts preferred'],
+      ], groups: [
+        ['AI and agents', 'chip', ['Agents', 'Agent protocols', 'Harnesses & AI coding', 'Models I work with', 'Model engineering', 'Retrieval & documents']],
+        ['Back end and data', 'gear', ['Back end', 'Data & workflows', 'Security & compliance']],
+        ['Front end and mobile', 'computer', ['TypeScript', 'Vercel stack', 'Mobile']],
+        ['Cloud and quality', 'net', ['Cloud & platforms', 'Observability', 'Testing']],
+        ['Leadership', 'flag', ['Leadership', 'Practice', 'Consulting & pre-sales', 'How I run']],
       ] },
     ],
   },
@@ -244,15 +256,15 @@ export const SECTIONS = [
   },
   {
     slug: 'interests', title: 'Interests',
-    desk: { icon: 'cd', label: 'Interests', file: 'INTEREST.TXT' }, view: { player: true },
-    guide: 'The things he plays on repeat away from the keyboard.',
-    heading: 'Now playing',
+    desk: { icon: 'picture', label: 'Interests', file: 'INTEREST.TXT' },
+    guide: 'What he enjoys away from the keyboard, in four pictures.',
+    heading: 'Away from the keyboard',
     blocks: [
-      { tracks: [
-        ['coffee', 'Coffee', 'See the mug on the desk'],
-        ['computer', 'Helping people into IT', 'BalchikCon: talks, workshops and mentors'],
-        ['bolt', 'Adrenaline sports', 'DopeZoo: riders and freerunners'],
-        ['wave', 'The sea', 'Balchik, on the Black Sea'],
+      { pictures: [
+        ['coffee', 'Coffee', ''],
+        ['talk', 'Helping people into IT', 'BalchikCon, our IT event'],
+        ['bike', 'Adrenaline sports', 'DopeZoo, extreme sports'],
+        ['sea', 'The sea', 'Balchik, on the Black Sea'],
       ] },
     ],
   },
@@ -338,6 +350,13 @@ export const HARDWARE = {
  * embedOrigins: where the site allows framing; anywhere else (e.g. a local preview) the recording plays instead.
  * The list order is the folder order: xHeal, ApplauseLab and Atelier always stay first; add new projects after them.
  */
+// How the Projects window groups them. Every project belongs to one group.
+export const PROJECT_GROUPS = [
+  ['Now', ['xheal', 'applauselab', 'atelier', 'hamal', 'assistants']],
+  ['Tools you can install', ['show-off', 'worktreetrim', 'sleepchart']],
+  ['Earlier', ['mindnest', 'fdaas', 'balchikcon', 'moviedb', 'meow', 'datingapp', 'dopezoo']],
+];
+
 export const PROJECTS = [
   {
     slug: 'xheal', name: 'xHeal',
@@ -399,13 +418,16 @@ export const PROJECTS = [
     url: 'https://showoff.applauselab.ai', urlLabel: 'Visit Show-Off',
     links: [['View on npm', 'https://www.npmjs.com/package/@applauselab/show-off']],
     install: 'npm install @applauselab/show-off',
+    poster: 'media/projects/show-off/poster.jpg',
   },
   {
     slug: 'worktreetrim', name: 'worktreeTrim',
     summary: 'A desktop app and terminal tool that show what each Git worktree is running.',
     about: 'See which checkout owns a process, a listening port or a Docker Compose service. Compare resource usage across worktrees and review what will stop before you clean up.',
     stack: ['Rust', 'Ratatui', 'GPUI'],
-    url: 'https://github.com/ddxkalin/worktreeTrim', urlLabel: 'View on GitHub',
+    url: 'https://worktreetrim.vercel.app/', urlLabel: 'Visit worktreeTrim',
+    links: [['View on GitHub', 'https://github.com/ddxkalin/worktreeTrim']],
+    poster: 'media/projects/worktreetrim/poster.jpg',
   },
   {
     slug: 'hamal', name: 'Hamal',
@@ -464,7 +486,7 @@ export const PROJECTS = [
       'Led the engineering team from first version to production',
     ],
     stack: ['Python', 'FastAPI', 'Temporal', 'Go', 'Kubernetes', 'AWS'],
-    url: 'https://mindnestai.com/', embed: true, recording: null, poster: null,
+    url: 'https://mindnestai.com/', embed: true, recording: null, poster: 'media/projects/mindnest/poster.jpg',
   },
   {
     slug: 'fdaas', name: 'FDAAS',
@@ -493,7 +515,7 @@ export const PROJECTS = [
       'Brought in speakers, mentors and partners from the local tech scene',
     ],
     stack: [],
-    url: null, embed: false, recording: null, poster: null,
+    url: null, embed: false, recording: null, poster: 'media/projects/balchikcon/poster.svg',
   },
   {
     slug: 'moviedb', name: 'MovieDB',
