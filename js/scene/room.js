@@ -310,23 +310,6 @@ export function buildRoom(scene, { flat, reduce = false }) {
   ember.castShadow = false;
   const emberWorld = new THREE.Vector3(0, -2.2, 0); room.updateMatrixWorld(true); lit.localToWorld(emberWorld);
 
-  // a half-litre bottle of water between the lamp and the PC, already started
-  const bottle = new THREE.Group(); bottle.position.set(-28, 0, -24.5); bottle.rotation.y = 2.05; room.add(bottle);
-  const turn = (pts, mat) => { const m = add(bottle, new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 40), mat, 0, 0, 0); m.castShadow = false; return m; };
-  const pet = new THREE.MeshPhysicalMaterial({ color: 0xcfeeff, transparent: true, opacity: 0.3, roughness: 0.08, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
-  const ribs = [[0, 0.3], [1.6, 0], [2.9, 0.2], [3.1, 0.8]];
-  for (let y = 1.6; y < 5.6; y += 1) ribs.push([3.1, y], [2.88, y + 0.5]);
-  turn([[0, 0.45], [2.8, 0.5], [2.95, 5.8], [2.95, 12.2], [0, 12.2]], new THREE.MeshPhysicalMaterial({ color: 0x7cc4ea, transparent: true, opacity: 0.42, roughness: 0.05, depthWrite: false })).renderOrder = 1;     // the water
-  turn([...ribs, [3.1, 6], [3.1, 11.6], [2.9, 12], [3.1, 12.5], [3, 14], [2.4, 16], [1.5, 17.6], [1.15, 18.4], [1.15, 19.2]], pet).renderOrder = 2;
-  cyl(bottle, 1.45, 0.25, 0x2f7fd0, 0, 18.7, 0); cyl(bottle, 1.32, 1.5, 0x2f7fd0, 0, 19.7, 0);                              // collar and cap
-  const wrap = paint(1024, 280, (g, w, h) => {
-    g.fillStyle = '#1f63b5'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4faff'; g.fillRect(0, 26, w, h - 82);
-    g.fillStyle = '#58b7e6'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 8) g.lineTo(x, 200 + Math.sin(x / w * Math.PI * 8) * 14); g.lineTo(w, h); g.fill();
-    g.textAlign = 'center'; g.fillStyle = '#1f4f95';
-    for (const x of [w * 0.25, w * 0.75]) { g.font = '700 96px "IBM Plex Sans", Arial, sans-serif'; g.fillText('WATER', x, 122); g.font = '600 32px "IBM Plex Sans", Arial, sans-serif'; g.fillText('still · 0.5 L', x, 168); }
-  });
-  add(bottle, new THREE.CylinderGeometry(3.14, 3.14, 5, 40, 1, true), std({ map: wrap, roughness: 0.5 }), 0, 8.8, 0);
-
   // a pack of Parliament Aqua Blue and one loose cigarette; brand set in plain type, no crest
   const pack = new THREE.Group(); pack.position.set(-33.4, 0, 17.6); pack.rotation.y = 0.42; room.add(pack);
   const packTex = paint(440, 704, (g, w, h) => {
