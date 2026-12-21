@@ -98,7 +98,7 @@
 .ks .ks-doc .lead { color: #000080; }
 .ks .ks-doc dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 12px; margin: 0 0 8px; }
 .ks .ks-doc dt::after { content: " :"; }
-.ks .ks-doc dd { margin: 0; }
+.ks .ks-doc dd { margin: 0; color: inherit; }
 .ks .ks-doc .rows, .ks .ks-doc .jobs, .ks .ks-doc .stack { list-style: none; margin: 0 0 8px; padding: 0; }
 .ks .ks-doc .rows li { display: flex; justify-content: space-between; gap: 12px; padding: 0 4px; }
 .ks .ks-doc .rows li span:last-child { text-align: right; color: inherit; }

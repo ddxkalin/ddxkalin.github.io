@@ -15,9 +15,12 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
   // …then a glance left at the PC's power button
   const REACH = flat ? { at: V(2, 24, 62), look: V(-10, 5, 14) } : { at: V(24, 28, 78), look: V(2, 6, 10) };
 
-  let aspect = 1.6, placed = false, idle = !reduce, fly = false, last = 0, turning = false, pov = false;
+  let aspect = 1.6, placed = false, idle = !reduce, fly = false, turning = false, pov = false;
   let mode = { kind: 'home' }, goalT = HOME_T.clone(), goalD = BASE_D, goalDir = null;
   const off = new THREE.Vector3();
+  const FLY_MS = 900, from = { target: V(0, 0, 0), dir: V(0, 0, 1), len: 1 };
+  let flyT = null, flyMs = FLY_MS;
+  const inOut = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 
   const widen = () => Math.max(1, BASE_ASPECT / aspect);
   const homeD = () => BASE_D * widen();
@@ -27,7 +30,8 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
     return Math.max(h / t, w / (t * aspect));
   }
 
-  function aim(next) {
+  /** Move to a framing in a fixed time. The view is locked during the move, and for as long as it is on the monitor. */
+  function aim(next, snap = false) {
     const wasDocked = mode.kind === 'dock';
     const fromPov = pov; pov = false;
     mode = next; idle = false; fly = true; goalDir = null;
@@ -44,7 +48,12 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
     // turn back from the screen; a turn still in progress must finish even if the target changes again
     turning = mode.kind !== 'dock' && (wasDocked || turning || fromPov);
     if (turning) goalDir = HOME_DIR.clone();
+    from.target.copy(controls.target);
+    off.copy(camera.position).sub(controls.target); from.len = off.length(); from.dir.copy(off).normalize();
+    flyT = null; flyMs = reduce || snap ? 0 : fromPov ? FLY_MS * 1.6 : FLY_MS;
+    controls.enabled = false;
   }
+  function land() { fly = turning = false; controls.enabled = mode.kind !== 'dock'; }
 
   function place() {
     controls.target.copy(HOME_T);
@@ -54,12 +63,13 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
 
   return {
     get docked() { return mode.kind === 'dock'; },
+    get settled() { return mode.kind === 'dock' && !fly; },     // on the monitor and no longer moving
     home: () => aim({ kind: 'home' }),
     part: group => aim({ kind: 'part', group }),
     dock: () => aim({ kind: 'dock' }),
-    interrupt() { idle = false; fly = false; turning = false; pov = false; },
+    interrupt() { idle = false; pov = false; },              // a stray scroll or click never leaves a move half done
     /** Cut straight to the home framing (used when the opening shot is skipped). */
-    homeNow() { pov = false; fly = false; turning = false; idle = false; mode = { kind: 'home' }; place(); },
+    homeNow() { pov = false; idle = false; mode = { kind: 'home' }; land(); place(); },
     /** Opening shot. k: 0 = head still lowered, 1 = looking straight at the desk. Holds until home(). */
     pov(k, turn = 0) {                                 // turn: 0 = eyes on the desk, 1 = eyes on the power button
       pov = true; idle = false; fly = false; placed = true;
@@ -74,25 +84,24 @@ export function createRig(camera, controls, { flat, reduce, screen }) {
       controls.maxDistance = homeD() * 1.45;
       if (pov) return;                                 // the opening shot owns the camera until it ends
       if (!placed || idle) place();
-      if (!idle) aim(mode);                            // re-fit the current framing to the new shape
+      if (!idle) aim(mode, !fly);                      // re-fit the current framing to the new shape
     },
 
     update(t) {
-      const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t;
       if (idle) {
         const D = homeD(), hz = Math.sqrt(1 - HOME_DIR.y ** 2);
         const az = Math.atan2(HOME_DIR.x, HOME_DIR.z) + 0.16 * Math.sin(t / 3800);
         camera.position.set(HOME_T.x + D * hz * Math.sin(az), HOME_T.y + D * HOME_DIR.y, HOME_T.z + D * hz * Math.cos(az));
       }
       if (fly) {
-        const k = reduce ? 1 : 1 - Math.exp(-dt * 4.5);       // frame-rate independent ease
-        off.copy(camera.position).sub(controls.target);
-        let len = off.length();
-        controls.target.lerp(goalT, k);
-        len += (goalD - len) * k;
-        if (goalDir) off.normalize().lerp(goalDir, k).normalize();
-        camera.position.copy(controls.target).addScaledVector(off.setLength(len), 1);
-        if (controls.target.distanceTo(goalT) < 0.02 && Math.abs(len - goalD) < 0.05 && (!goalDir || off.angleTo(goalDir) < 0.005)) fly = turning = false;
+        flyT ??= t;
+        const p = flyMs ? Math.min(1, (t - flyT) / flyMs) : 1, k = inOut(p);
+        controls.target.lerpVectors(from.target, goalT, k);
+        off.copy(from.dir); if (goalDir) off.lerp(goalDir, k).normalize();
+        camera.position.copy(controls.target).addScaledVector(off, from.len + (goalD - from.len) * k);
+        if (p === 1) land();
+      } else if (mode.kind === 'dock') {                     // hold still: leftover momentum must not drift the picture
+        controls.target.copy(goalT); camera.position.copy(goalT).addScaledVector(goalDir, goalD);
       }
       controls.update();
     },

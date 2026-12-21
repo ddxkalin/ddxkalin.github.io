@@ -111,7 +111,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     const again = cpuAt && performance.now() - cpuAt.t < 2500 && Math.hypot(e.clientX - cpuAt.x, e.clientY - cpuAt.y) < 12;
     const id = again ? 'cpu' : pick(e);
     cpuAt = id === 'cpu' ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
-    if (id === 'monitor') onMonitor(); else if (id) onPick(id);
+    if (id === 'monitor' || (!id && rig.docked)) onMonitor(); else if (id) onPick(id);     // zoomed in, a click anywhere outside the screen steps back
     if (id === 'turbo' || id === 'degauss' || id === 'monpower') press3d(id);
   });
 
@@ -123,11 +123,24 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     o.position.z = TURBO_Z - 0.18; clearTimeout(pressed[id]); pressed[id] = setTimeout(() => { o.position.z = TURBO_Z - (turbo ? 0.1 : 0); }, 140);
   }
 
+  // Browsers draw a 3D-transformed page slightly blurred. Once the camera rests on the monitor the screen faces it
+  // squarely, so the same picture is drawn with a plain 2D scale instead, which keeps text and icons sharp.
+  let sharp = null;
+  function sharpen() {
+    const root = monitor.cssRenderer.domElement, r = screenEl.getBoundingClientRect(), o = root.getBoundingClientRect();
+    const chain = []; for (let n = screenEl; n !== root; n = n.parentElement) chain.push(n);
+    sharp = [...chain, root].map(n => [n, n.style.cssText]);
+    chain.slice(1).concat(root).forEach(n => Object.assign(n.style, { transform: 'none', transformStyle: 'flat', perspective: 'none' }));
+    const snap = v => Math.round(v * devicePixelRatio) / devicePixelRatio;
+    Object.assign(screenEl.style, { left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${snap(r.left - o.left)}px, ${snap(r.top - o.top)}px) scale(${r.width / screenEl.offsetWidth})` });
+  }
+  function soften() { sharp?.forEach(([n, css]) => { n.style.cssText = css; }); sharp = null; }
+
   /* sizing and visibility */
   let visible = true;
   new ResizeObserver(() => {
     const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); monitor?.cssRenderer.setSize(w, h);
+    soften(); renderer.setSize(w, h, false); monitor?.cssRenderer.setSize(w, h);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     rig.resize(w / h);
   }).observe(stageEl);
@@ -155,9 +168,11 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     room.update(t, lit);
     rig.update(t);
     renderer.render(scene, camera);
-    if (monitor) {
+    if (monitor && !(sharp && rig.settled)) {
+      soften();
       screenEl.style.visibility = toScreen.copy(camera.position).sub(monitor.center).dot(monitor.normal) > 2 ? 'visible' : 'hidden';
       monitor.cssRenderer.render(scene, camera);
+      if (rig.settled) sharpen();
     }
   });
 

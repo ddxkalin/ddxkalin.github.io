@@ -17,6 +17,7 @@ const screen = createScreen(screenEl, { go: h => go(h), reboot: () => reboot(), 
 let view = null;
 let route = { section: null, project: null };
 let dockedBefore = false;    // was the monitor already zoomed in when a project opened?
+let skipClick = false;       // this click only skipped the boot: it must not zoom in as well
 let kbd = false;             // last input was the keyboard: move focus into the screen
 let booting = null;
 let firstRender = true;      // a deep link opens its window directly (no drive A: joke on arrival)
@@ -45,7 +46,7 @@ function apply() {
   if (view && !!route.project !== !!was.project) {              // projects are read up close; leaving one steps back
     if (route.project) { dockedBefore = view.docked; showSpec(null); view.setDock(true); }
     else view.setDock(dockedBefore);
-  }
+  } else if (route.section && route.section !== was.section) lookCloser();
   render();
   document.title = route.project ? `${route.project.name} — ${PROFILE.name}`
     : route.section ? `${route.section.title} — ${PROFILE.name}` : `${PROFILE.name} — ${PROFILE.role}`;
@@ -68,9 +69,12 @@ function back() {
 }
 function toggleDock() { if (!view) return; const on = !view.docked; if (on) showSpec(null); view.setDock(on); render(); }
 
+/** Using the screen brings it up close, so windows open at a readable size. */
+function lookCloser() { if (view?.hasMonitor && !view.docked && !screenOff) toggleDock(); }
+
 /* ------------------------------------------------------------------ input */
 addEventListener('hashchange', apply);
-addEventListener('pointerdown', () => { kbd = false; }, true);
+addEventListener('pointerdown', () => { kbd = false; skipClick = !!booting; }, true);
 addEventListener('keydown', e => {
   kbd = true;
   if (booting) { if (!booting.locked) { stopBoot(); render(); } return; }
@@ -83,6 +87,7 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
 });
+screenEl.addEventListener('click', e => { if (!booting && !skipClick && !e.target.closest('[data-tray], .ks-overlay')) lookCloser(); }, true);
 screenEl.addEventListener('click', e => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act === 'prev') step(-1);
@@ -108,6 +113,7 @@ function onHover(id, x, y) {
   tip.style.left = `${x}px`; tip.style.top = `${y}px`;
 }
 function onPick(id) {
+  if (skipClick) return;
   if (ACTIONS[id]) { ACTIONS[id].run(); tip.textContent = ACTIONS[id].tip(); return; }
   if (id === 'cpu') {                                  // click the CPU ten times and it overheats
     cpuHeat++; clearTimeout(cpuCool); cpuCool = setTimeout(() => { cpuHeat = 0; }, 6000);
@@ -234,7 +240,7 @@ async function start() {
     const { createStage } = await load().catch(load);          // one retry for a dropped request
     view = createStage(stageEl, screenEl, {
       flat: narrow.matches, reduce, onHover, onPick,
-      onMonitor: () => (route.project ? go('#/projects') : toggleDock()),
+      onMonitor: () => { if (skipClick) return; if (route.project) go('#/projects'); else toggleDock(); },
     });
     view.turbo(sys.turbo, sys.mhz);
   } catch (err) {
