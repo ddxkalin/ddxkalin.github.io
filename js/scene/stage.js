@@ -7,7 +7,6 @@ import { createRig } from './camera.js';
 import { buildRoom, ROOM_BG } from './room.js';
 import { buildHand } from './hand.js';
 import { buildModem } from './modem.js';
-import { buildPet } from './pet.js';
 
 const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const outCubic = k => 1 - (1 - k) ** 3, inCubic = k => k * k * k, inOut = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
@@ -33,7 +32,6 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
   const { parts, shell, fan, caseFan, hddLed, powerLed, powerBtn, turboBtn, turboLed, mhz } = buildMachine(scene);
   const monitor = flat ? null : buildMonitor(scene, shell, screenEl, stageEl);
   const modem = buildModem(scene);
-  const pet = monitor && buildPet(monitor.head, { reduce });
 
   const camera = new THREE.PerspectiveCamera(35, 1, 1, 600);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -162,7 +160,7 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
     if (press) stepPress(t);
     if (!reduce && powered) caseFan.rotation.z -= 0.22 / spd;
     if (!reduce && powered) fan.rotation.y -= (selected === 'cpu' || hover === 'cpu' ? 0.5 : 0.16) / spd;
-    modem.update(t, spd); pet?.update(t);
+    modem.update(t, spd);
     const blink = t % 1700;
     hddLed.material.emissiveIntensity = powered && (blink < 120 || (blink > 400 && blink < 520)) ? 1.2 : 0.1;
     room.update(t, lit);
@@ -200,7 +198,6 @@ export function createStage(stageEl, screenEl, { flat, reduce, onHover, onPick, 
 
   return {
     hasMonitor: !!monitor,
-    pet,
     get docked() { return rig.docked; },
     /** Lift a part and frame it, or put it back (null). */
     select(id) {

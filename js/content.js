@@ -331,14 +331,14 @@ export const HARDWARE = {
 export const PROJECTS = [
   {
     slug: 'xheal', name: 'xHeal',
-    summary: 'A personal health companion that makes health understandable before it becomes critical.',
-    role: 'Co-Founder & Head of Engineering', status: 'Live on the App Store and Google Play · US and EU',
-    about: 'xHeal brings health records, wearable data and daily notes into one place. People ask questions about their health, see patterns over time and arrive at appointments with a clear, doctor-ready history. A provider side lets practices follow their patients.',
+    summary: 'An AI practice workspace built on the health data clients choose to share, with an app that keeps their health in one place.',
+    role: 'Co-Founder & Head of Engineering', status: 'Live · Provider Workspace on the web, client app on the App Store and Google Play',
+    about: 'xHeal connects a practice with the health picture its clients build in their own app. In Provider Workspace, the team opens a record and sees what changed since the last visit: labs, wearables, journal and routine. One workspace covers the client CRM, biomarkers, an AI scribe, xHeal AI with sources listed for every answer, care plans, booking and analytics. Clients choose what they share, and the agreed plan becomes a routine in their app.',
     did: [
       'Designed and built the platform from the ground up as co-founder',
-      'Mobile apps for iOS and Android, a web app and a provider portal',
-      'Health data ingestion from wearables, Apple Health, lab reports and photos',
-      'AI chat and agent workflows over each person’s own health history',
+      'Provider Workspace for clinics and practices, and the iOS and Android app their clients use',
+      'Health data ingestion from wearables, Apple Health, lab reports and DEXA scans',
+      'AI chat and agent workflows over the records each client shares',
       'Cloud infrastructure, observability and HIPAA, GDPR and SOC 2 readiness',
     ],
     stack: ['React Native', 'React', 'Python', 'FastAPI', 'Temporal', 'PostgreSQL', 'LLMs', 'AWS', 'Kubernetes', 'Grafana'],

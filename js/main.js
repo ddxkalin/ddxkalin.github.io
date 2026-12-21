@@ -100,7 +100,6 @@ const ACTIONS = {
   degauss: { tip: () => 'Degauss → fix the colours', run: () => screen.degauss() },
   monpower: { tip: () => (screenOff ? 'Monitor power → turn on' : 'Monitor power → turn off'), run: () => monitorPower() },
   dialup: { tip: () => 'U.S. Robotics Sportster 56K → Contact', run: () => go('#/contact') },
-  pet: { tip: () => view.pet.tip(), run: () => view.pet.feed() },
   cvdisk: { tip: () => 'Floppy disk → CV', run: () => go('#/cv') },
 };
 let cpuHeat = 0, cpuCool = 0;

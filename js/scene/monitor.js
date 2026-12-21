@@ -52,5 +52,5 @@ export function buildMonitor(scene, shell, screenEl, stageEl) {
   box(shell, 1.7, 1.1, 1.4, 0x2a5db0, SLOTS[3], 5.2, -20.7);
   tube(shell, [[SLOTS[3], 5.2, -21.3], [-12, 1.2, -25], [-6, 0.5, -29], [20, 0.5, -31], [40, 0.5, -31], [46.5, 3, -30], [47, 13, -26.5]], 0.45, 0x8a8f92);
 
-  return { mon, head, css, cssRenderer, center, normal, glass, led };
+  return { mon, css, cssRenderer, center, normal, glass, led };
 }

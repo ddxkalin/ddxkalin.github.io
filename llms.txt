@@ -26,7 +26,7 @@ This is the personal portfolio of Kalin Stoev. The site is an interactive 3D sce
 
 ## Projects
 
-- [xHeal](https://xheal.ai): A personal health companion that makes health understandable before it becomes critical.
+- [xHeal](https://xheal.ai): An AI practice workspace built on the health data clients choose to share, with an app that keeps their health in one place.
 - [ApplauseLab](https://applauselab.ai): AI-native workflows with human control: repeatable work runs as a system, people approve the decisions.
 - [Atelier](https://app.atlr.ai/): The AI operating system for an organisation: website, CRM, ERP, AI agents and workflow automation on one governed data spine.
 - [Show-Off](https://showoff.applauselab.ai): An open-source library for guided onboarding tours in React Native and Expo apps.

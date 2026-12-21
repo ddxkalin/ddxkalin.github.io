@@ -192,18 +192,25 @@ export function buildRoom(scene, { flat, reduce = false }) {
   });
 
   /* -------------------------------------------------------------- desk lamp */
-  const lamp = new THREE.Group(); lamp.position.set(-44, 0, -24); lamp.rotation.y = 0.7; room.add(lamp);
-  const black = 0x1d1f22;
-  cyl(lamp, 4.2, 1.2, black, 0, 0.6, 0);
-  const a1 = cyl(lamp, 0.45, 20, black, 0, 10, 2.5); a1.rotation.x = 0.28;
-  cyl(lamp, 0.9, 1.6, black, 0, 19.6, 5.2).rotation.z = Math.PI / 2;
-  const a2 = cyl(lamp, 0.45, 18, black, 0, 22, 13.5); a2.rotation.x = 1.25;
-  const shade = add(lamp, new THREE.ConeGeometry(4.2, 6, 24, 1, true), std({ color: 0x9b2f2f, side: THREE.DoubleSide, roughness: 0.5 }), 0, 22.5, 22);
-  shade.rotation.x = -0.6;
-  add(lamp, new THREE.SphereGeometry(1.4, 16, 12), glow(0xffd58a, 2.5), 0, 21.2, 23).castShadow = false;
-  const lampLight = new THREE.SpotLight(0xffb565, 900, 120, 0.75, 0.6, 1.6);
-  lampLight.position.set(0, 21, 23); lamp.add(lampLight);
-  lampLight.target.position.set(0, -10, 34); lamp.add(lampLight.target);
+  // The future as 1969 saw it: a flying-saucer shade on a chrome tulip foot, a ring of light around the stem.
+  const lamp = new THREE.Group(); lamp.position.set(-44, 0, -25); room.add(lamp);
+  const lathe = (pts, mat) => add(lamp, new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 56), mat, 0, 0, 0);
+  const chrome = std({ color: 0xc3cbd0, metalness: 0.35, roughness: 0.22 });
+  const lacquer = new THREE.MeshPhysicalMaterial({ color: 0xe8541c, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12, side: THREE.DoubleSide });
+  lathe([[0, 0], [5.6, 0], [5.8, 0.35], [5.3, 0.8], [3.2, 1.5], [1.7, 2.8], [1, 5], [0.75, 8], [0.75, 12], [1.1, 14], [2.4, 15.4]], chrome);
+  lathe([[9.4, 16], [9.1, 16.9], [7.9, 18.2], [6, 19.4], [3.8, 20.2], [2.2, 20.5]], lacquer);
+  lathe([[2.3, 20.4], [2.2, 21], [1.4, 21.5], [0, 21.7]], chrome);
+  add(lamp, new THREE.TorusGeometry(9.4, 0.22, 10, 64), chrome, 0, 16, 0).rotation.x = Math.PI / 2;
+  add(lamp, new THREE.SphereGeometry(8.7, 40, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), glow(0xffc983, 1.5), 0, 16, 0).scale.y = 0.26;   // opal glass underneath
+  add(lamp, new THREE.TorusGeometry(6.1, 0.16, 10, 64), chrome, 0, 19.36, 0).rotation.x = Math.PI / 2;                    // trim halfway up
+  cyl(lamp, 0.12, 3.4, chrome, 0, 23.2, 0); add(lamp, new THREE.SphereGeometry(0.55, 20, 14), glow(0x59e6ff, 1.7), 0, 25.2, 0);   // antenna
+  add(lamp, new THREE.TorusGeometry(2.7, 0.2, 10, 48), glow(0x59e6ff, 1.7), 0, 9, 0).rotation.x = Math.PI / 2;
+  [0, 1, 2].forEach(i => { const s = cyl(lamp, 0.09, 2, chrome, Math.cos(i * 2.094) * 1.7, 9, Math.sin(i * 2.094) * 1.7); s.rotation.set(0, -i * 2.094, Math.PI / 2); });
+  lamp.traverse(o => { o.castShadow = false; });
+  const lampLight = new THREE.SpotLight(0xffb565, 1100, 120, 1.05, 0.7, 1.6);
+  lampLight.position.set(0, 13.5, 0); lamp.add(lampLight);
+  lampLight.target.position.set(9, -10, 16); lamp.add(lampLight.target);
+  const lampGlow = new THREE.PointLight(0xffa04d, 160, 45, 1.6); lampGlow.position.set(0, 25, -4); lamp.add(lampGlow);      // spill on the wall
 
   /* ------------------------------------------------------------------ props */
   // coffee mug
@@ -303,6 +310,23 @@ export function buildRoom(scene, { flat, reduce = false }) {
   ember.castShadow = false;
   const emberWorld = new THREE.Vector3(0, -2.2, 0); room.updateMatrixWorld(true); lit.localToWorld(emberWorld);
 
+  // a pack of Parliament Aqua Blue and one loose cigarette; brand set in plain type, no crest
+  const pack = new THREE.Group(); pack.position.set(-33.4, 0, 17.6); pack.rotation.y = 0.42; room.add(pack);
+  const packTex = paint(440, 704, (g, w, h) => {
+    g.fillStyle = '#f7f9fa'; g.fillRect(0, 0, w, h);
+    const aqua = g.createLinearGradient(0, h * 0.3, 0, h); aqua.addColorStop(0, '#7fd0ea'); aqua.addColorStop(1, '#1b7fc0');
+    g.fillStyle = aqua; g.beginPath(); g.moveTo(0, h * 0.42); g.lineTo(w / 2, h * 0.31); g.lineTo(w, h * 0.42); g.lineTo(w, h); g.lineTo(0, h); g.fill();
+    g.strokeStyle = '#b9c6cd'; g.lineWidth = 7; g.beginPath(); g.moveTo(0, h * 0.4); g.lineTo(w / 2, h * 0.29); g.lineTo(w, h * 0.4); g.stroke();
+    g.strokeStyle = 'rgba(20,50,80,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h * 0.24); g.lineTo(w, h * 0.24); g.stroke();      // edge of the lid
+    g.textAlign = 'center'; g.fillStyle = '#12386b'; g.font = '700 58px Georgia, "Times New Roman", serif'; g.fillText('Parliament', w / 2, h * 0.17);
+    g.fillStyle = '#ffffff'; g.font = '600 52px "IBM Plex Sans", Arial, sans-serif'; g.fillText('AQUA', w / 2, h * 0.6); g.fillText('BLUE', w / 2, h * 0.69);
+    g.font = '500 24px "IBM Plex Sans", Arial, sans-serif'; g.fillText('20 CIGARETTES', w / 2, h * 0.92);
+  });
+  const packWhite = std({ color: 0xeef2f4, roughness: 0.45 }), packBlue = std({ color: 0x2f8fc8, roughness: 0.45 });
+  add(pack, new THREE.BoxGeometry(5.6, 2.2, 8.9), [packBlue, packBlue, std({ map: packTex, roughness: 0.4 }), packWhite, packBlue, packWhite], 0, 1.1, 0);
+  const loose = new THREE.Group(); loose.position.set(-25.5, 0.52, 27.4); loose.rotation.set(0, 0.5, Math.PI / 2); room.add(loose);
+  cyl(loose, 0.27, 5.6, paperMat, 0, 0, 0); cyl(loose, 0.275, 2.4, std({ color: 0xfafafa, roughness: 0.7 }), 0, 4, 0); cyl(loose, 0.28, 0.12, 0x2f8fc8, 0, 2.7, 0);
+
   // smoke: soft sprites drifting up from the ember and fading out
   const puff = paint(64, 64, (g, w) => {
     const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
@@ -387,32 +411,6 @@ export function buildRoom(scene, { flat, reduce = false }) {
   }
 
   if (!flat) {
-    // a mixtape: the cassette on the desk, its case leaning on the left speaker
-    const cardTex = paint(640, 410, (g, w, h) => {
-      g.fillStyle = '#f4efdf'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#d14b3c'; g.fillRect(0, 0, w, 26); g.fillStyle = '#2d4ea3'; g.fillRect(0, 26, w, 12);
-      g.fillStyle = '#1d2b5c'; g.textAlign = 'center'; g.font = `700 92px ${penned}`;
-      g.save(); g.translate(w / 2, 156); g.rotate(-0.04); g.fillText('coding mix', 0, 0); g.fillText('’98', 20, 92); g.restore();
-      g.strokeStyle = '#9fb0cf'; g.lineWidth = 2;
-      for (let y = 300; y < h; y += 34) { g.beginPath(); g.moveTo(40, y); g.lineTo(w - 40, y); g.stroke(); }
-      g.font = `700 30px ${penned}`; g.fillText('do not tape over!!', w / 2, 330);
-    });
-    const tapeTex = paint(640, 410, (g, w, h) => {
-      g.fillStyle = '#26282c'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#f4efdf'; g.fillRect(40, 34, w - 80, 250); g.fillStyle = '#d14b3c'; g.fillRect(40, 230, w - 80, 54);
-      g.fillStyle = '#1d2b5c'; g.textAlign = 'center'; g.font = `700 54px ${penned}`; g.fillText('coding mix ’98', w / 2, 100);
-      g.fillStyle = '#26282c'; g.beginPath(); g.roundRect(150, 128, w - 300, 90, 40); g.fill();
-      for (const x of [215, w - 215]) { g.fillStyle = '#e9e4d6'; g.beginPath(); g.arc(x, 173, 32, 0, 7); g.fill(); g.fillStyle = '#26282c'; g.beginPath(); g.arc(x, 173, 17, 0, 7); g.fill(); }
-      g.fillStyle = '#3a3d43'; g.beginPath(); g.moveTo(130, h); g.lineTo(160, 316); g.lineTo(w - 160, 316); g.lineTo(w - 130, h); g.fill();
-      g.fillStyle = '#f4efdf'; g.font = '700 34px "IBM Plex Sans", Arial, sans-serif'; g.fillText('A', 70, 80);
-    });
-    const black = std({ color: 0x26282c, roughness: 0.5 }), clear = std({ color: 0xb9c4c8, roughness: 0.25 });
-    const box10 = (front, mat, d) => new THREE.Mesh(new THREE.BoxGeometry(9, 5.8, d), [mat, mat, mat, mat, std({ map: front, roughness: 0.55 }), mat]);
-    const sleeve = box10(cardTex, clear, 1.1), tape = box10(tapeTex, black, 0.8);
-    sleeve.position.set(28.6, 2.55, 3.9); sleeve.rotation.set(-0.5, 0.3, 0, 'YXZ');
-    tape.position.set(29.5, 0.42, 10); tape.rotation.set(-Math.PI / 2, 0.42, 0, 'YXZ');
-    [sleeve, tape].forEach(m => { m.castShadow = m.receiveShadow = true; room.add(m); });
-
     // keyboard in front of the monitor
     const kb = new THREE.Group(); kb.position.set(50, 0, 15); kb.rotation.y = 0.15; room.add(kb);
     const base = box(kb, 31, 1.8, 11.5, C.BEIGE, 0, 0.9, 0); base.rotation.x = 0.05;   // back edge higher
